@@ -75,7 +75,13 @@ A band list you want to keep can be saved under a name with the save button in t
 
 ### Headphone profiles (AutoEq)
 
-[AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes measured correction profiles for thousands of headphones. To use one:
+[AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes measured correction profiles for thousands of headphones. There are two ways to use one.
+
+**Search from Nokkvi.** In the Parametric view, choose **AutoEq…**, type your headphones' name and pick a row (or press `Enter` for the highlighted one). Nokkvi downloads that profile and loads it.
+
+This is the only place Nokkvi talks to GitHub, and only when you open that search: it fetches AutoEq's list of headphones, then the one profile you pick. Nothing about you or your library is sent. The list is kept for a week and each profile you load is kept, under `~/.cache/nokkvi/autoeq/`.
+
+**Or import a file.**
 
 1. Find your headphones in the [AutoEq results](https://github.com/jaakkopasanen/AutoEq/tree/master/results) and download the file ending in `ParametricEQ.txt`.
 2. In the Parametric view, choose **Import…** and pick the file.
