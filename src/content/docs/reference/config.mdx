@@ -509,13 +509,33 @@ These settings drive the internal audio engine and the UI sound effects layer. T
 {/* config-table:start id="audio-engine" */}
 | Key | Default | Description |
 | :--- | :--- | :--- |
-| `eq_enabled` | `false` | Global bypass for the 10-band equalizer. |
+| `eq_enabled` | `false` | Turns the [equalizer](/guides/audio/#equalizer) on or off, whichever view plays. |
+| `eq_mode` | `"graphic"` | Which equalizer view plays: `graphic` (the ten sliders in `eq_gains`) or `parametric` (the band list in `eq_bands`). |
 | `eq_gains` | `[0.0, ...]` | List of 10 gain values in dB (one per band: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz). Range −12.0 to +12.0 per band. |
 | `custom_eq_presets` | `[]` | User-saved EQ presets. Each preset is a `{ name, gains }` object; managed through the in-app EQ panel. |
+| `eq_bands` | `[]` | The parametric band list, at most 32 bands. Each band is a `[[settings.eq_bands]]` table (see below); managed through the in-app EQ panel. |
+| `eq_profiles` | `[]` | Saved parametric profiles. Each one is a `[[settings.eq_profiles]]` table with a `name` and its own `bands`; managed through the in-app EQ panel. |
 | `sound_effects_enabled` | `false` | Global toggle for UI sound effects. |
 | `sfx_volume` | `0.68` | Volume for UI sound effects (0.0 to 1.0). |
 {/* config-table:end */}
 
 <Aside type="caution" title="eq_gains must have exactly 10 values">
   `eq_gains` is typed `[f32; 10]`. Providing fewer or more values is a deserialize hard error — the whole `[settings]` section fails to load and Nokkvi falls back to defaults for every field in it. Use the in-app EQ panel to manage presets safely; it will write the correct array for you.
+</Aside>
+
+A parametric band looks like this:
+
+```toml
+[[settings.eq_bands]]
+kind = "peak"       # peak, low_shelf, high_shelf, low_pass or high_pass
+freq = 3200.0       # Hz, 10 to 22000
+gain = 4.1          # dB, -30 to 30 (leave it out for a low_pass or high_pass)
+q = 2.2             # 0.1 to 20
+enabled = true      # optional, a band is on unless this says false
+```
+
+Values outside those ranges are pulled back into them when the file loads, and bands past the 32nd are dropped.
+
+<Aside type="note" title="Going back to an older Nokkvi">
+  Versions before the parametric equalizer don't know `eq_mode`, `eq_bands` and `eq_profiles`. They ignore these keys, and remove them the next time they save a setting. Your sliders and presets are kept. If you switch back and forth, **Export…** your band lists first.
 </Aside>
