@@ -71,13 +71,13 @@ With an empty list, **Copy from Graphic** fills it with your ten sliders as band
 
 ### Saved profiles
 
-A band list you want to keep can be saved under a name with the save button in the header, the same way presets work for the sliders. Saved profiles sit in the picker next to it, so switching between, say, your headphones and your speakers is one click. The picker shows a profile's name while the bands still match it, and **Custom** once you change something.
+A band list you built yourself can be saved under a name with the save button in the header, the same way presets work for the sliders. A profile you load from AutoEq or import from a file is saved for you, under the headphone's or the file's name. Saved profiles sit in the picker next to the button, so switching between, say, your headphones and your speakers is one click. The picker shows a profile's name while the bands still match it, and **Custom** once you change something.
 
 ### Headphone profiles (AutoEq)
 
 [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes measured correction profiles for thousands of headphones. There are two ways to use one.
 
-**Search from Nokkvi.** In the Parametric view, choose **AutoEq…**, type your headphones' name and pick a row (or press `Enter` for the highlighted one). Nokkvi downloads that profile and loads it.
+**Search from Nokkvi.** In the Parametric view, choose **AutoEq…**, type your headphones' name and pick a row (or press `Enter` for the highlighted one). Nokkvi downloads that profile, loads it and adds it to your saved profiles.
 
 This is the only place Nokkvi talks to GitHub, and only when you open that search: it fetches AutoEq's list of headphones, then the one profile you pick. Nothing about you or your library is sent. The list is kept for a week and each profile you load is kept, under `~/.cache/nokkvi/autoeq/`.
 
@@ -86,7 +86,7 @@ This is the only place Nokkvi talks to GitHub, and only when you open that searc
 1. Find your headphones in the [AutoEq results](https://github.com/jaakkopasanen/AutoEq/tree/master/results) and download the file ending in `ParametricEQ.txt`.
 2. In the Parametric view, choose **Import…** and pick the file.
 
-The profile becomes ordinary bands you can keep editing, and the save button offers the file's name if you want to keep it as a profile. **Export…** writes the current band list back out in the same format, which [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) and other players read too.
+The profile becomes ordinary bands you can keep editing, and it joins your saved profiles under the file's name. Importing a file of the same name again replaces that profile. **Export…** writes the current band list back out in the same format, which [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) and other players read too.
 
 Nokkvi reads the peak, shelf and pass filters these files use. A file with another filter type, with separate filters per channel, or with more than 32 filters is refused with a message instead of being half applied.
 
