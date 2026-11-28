@@ -27,10 +27,10 @@ You type your password once. Nokkvi signs in with it and keeps a session instead
 
 What's saved, and where:
 
-- **`config.toml`**: the server URL and your username. Nokkvi resumes a saved session only while these still name the server and user it belongs to; change either one and you'll get the login screen.
-- **`app.redb`** (`~/.local/state/nokkvi/`): the session. That's a JWT for Navidrome's own API (browsing, playlists) plus a second credential for the Subsonic API, which streaming, artwork, ratings and scrobbles go through.
+- **`config.toml`**: the server URL and username of the account in use. A launch resumes that account's saved session; change either value to an account Nokkvi has no session for and you'll get the login screen.
+- **`app.redb`** (`~/.local/state/nokkvi/`): the list of [saved accounts](#saved-accounts) and one session for each. That's a JWT for Navidrome's own API (browsing, playlists) plus a second credential for the Subsonic API, which streaming, artwork, ratings and scrobbles go through.
 
-Each time Nokkvi uses Navidrome's own API, Navidrome hands back a fresh JWT. Nokkvi keeps using the newest one and saves a fresh copy before the saved one gets close to running out, so a session you keep using doesn't expire. To switch servers or users, go to **Settings → General → Account** and select **Logout**.
+Each time Nokkvi uses Navidrome's own API, Navidrome hands back a fresh JWT. Nokkvi keeps using the newest one and saves a fresh copy before the saved one gets close to running out, so a session you keep using doesn't expire. To use another server or user, see [Saved accounts](#saved-accounts) below.
 
 ### The Subsonic credential
 
@@ -57,6 +57,36 @@ Navidrome limits sign-ins: its login allows 5 attempts from one address in 20 se
 
 By default, Navidrome sessions expire after 48 hours without use. The `SessionTimeout` setting in the recommended config below extends this.
 
+## Saved accounts
+
+Every server and user you log in to is saved as an account: its server URL and username, plus its own session. No password is saved. If you already used Nokkvi before this existed, your current account is on the list from the first launch, and so are servers you logged in to earlier (those ask for their password once).
+
+Each account keeps its own queue, its "Playing From" playlist and its [library selection](/guides/multi-library/), so switching puts each one back the way you left it.
+
+### Switching
+
+- **In the app**: open the menu (☰) and pick **Switch Account…**, or press `Shift+U`. The switcher lists your accounts with the current one marked. Type to filter, press `Enter` or click a row to switch.
+- **On the login screen**: your saved accounts are listed above the form. Click one to log in to it.
+- **From a terminal**: `nokkvi switch-account user@server` (see the [CLI guide](/guides/cli/#accounts)).
+
+A switch stops the music (the queue and the stream belong to the account you're leaving), keeps that account's session for the switch back, and checks the other account's saved session with its server before showing it, the same check a launch runs. Switching back and forth costs no failed logins.
+
+The next launch opens the account you used last.
+
+### "password needed"
+
+An account shows **password needed** when Nokkvi has no usable session for it: you logged out of it, the server ended the session, or the session sat unused past the server's `SessionTimeout` (48 hours by default; Navidrome ends a session that isn't used for that long, and only the password brings it back). Picking such an account opens the login form with its server and username filled in.
+
+If you switch between servers less often than every two days, raise `SessionTimeout` on them (see below) and the switch stays one click.
+
+### Adding and removing
+
+- **Add**: pick **Add account…** at the bottom of the switcher. Your current session is kept, and an empty login form opens. Logging in from the login screen with a new server or username adds it too.
+- **Remove**: click the **X** on an account's row (in the switcher or on the login screen) and confirm. That forgets the account's saved session on this computer. Its queue is kept, so adding the account again brings the queue back. The account in use can't be removed: log out of it first.
+- **Logout** (Settings → General → Account) ends the current account's session and, on servers with API keys, removes Nokkvi's key from the server. The account stays on the list as **password needed**.
+
+Removing an account does not remove Nokkvi's API key for it from the server. To take the key off as well, log out of that account before removing it, or delete its **nokkvi (…)** player under **Players & API keys** in Navidrome's web UI.
+
 ## Recommended navidrome.toml for Nokkvi
 
 Below is a reference configuration tuned for use with Nokkvi. Artwork-specific settings (`ImageCacheSize`, `EnableWebPEncoding`) are covered in [Artwork & Performance](/guides/artwork/#navidrome-server-settings).
@@ -68,6 +98,8 @@ Below is a reference configuration tuned for use with Nokkvi. Artwork-specific s
 ```toml
 SessionTimeout = "8760h"
 ```
+
+This is also what decides how long a [saved account](#saved-accounts) you aren't using stays one click away: a session that goes unused for longer than this needs its password again.
 
 <Aside type="caution" title="Security Tradeoff">
   A long session timeout means a compromised device stays authenticated longer. Use a duration that fits your security needs.

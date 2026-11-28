@@ -60,8 +60,17 @@ These are pure reads — they print JSON and change nothing.
 
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
-| `status` | — | Print playback state, track, album, position, duration, volume, the three modes plus `autoplay`, whether Theater Mode is on (`theater`), the visualizer mode (`visualizer`), the MilkDrop preset on screen (`preset`, or null) and the stream that plays as JSON: `codec`, `bitrate` (the decoder's live kbps), `sample_rate`, `delivery` (`sized`, `unsized` or `live`), `origin` (`file` for the song's own file, `transcode`, or `unknown`), `seekable`, and `seek_kind` (`range`, `reopen` or `none`) |
+| `status` | — | Print playback state, track, album, position, duration, volume, the three modes plus `autoplay`, whether Theater Mode is on (`theater`), the visualizer mode (`visualizer`), the MilkDrop preset on screen (`preset`, or null) and the stream that plays as JSON: `codec`, `bitrate` (the decoder's live kbps), `sample_rate`, `delivery` (`sized`, `unsized` or `live`), `origin` (`file` for the song's own file, `transcode`, or `unknown`), `seekable`, and `seek_kind` (`range`, `reopen` or `none`); plus `account`, the account in use as `user@host` (null on the login screen) |
 | `selection` | — | Print the focused view's centered item as JSON: view, kind, name, artist, rating, starred; kind is null when nothing is selectable |
+
+### Accounts
+
+Both verbs work on the login screen and inside a session. See [Saved accounts](/guides/navidrome/#saved-accounts).
+
+| Verb | Arg | Action |
+| :--- | :--- | :--- |
+| `accounts` | — | Print the saved accounts as JSON: `current` (the account in use as `user@host`, or null), `screen` (`login` or `home`), `busy` (true while a login or switch is running) and `accounts`, one entry each with `account` (`user@host`), `username`, `server` (its URL), `current` and `password_needed`. Never a token or a password |
+| `switch-account` | `<user@server>` | Switch to a saved account, named the way `accounts` lists it (`foogs@music.example.com`). Prints `{"account":…,"switch":…}`, where `switch` says what was started: `resuming` (its saved session is being resumed), `password-needed` (the login form is open, filled in for it) or `current` (it's already the account in use). Run `accounts` afterwards to see where it ended up. Errors: `not_found` (the reply lists the saved accounts), `invalid_args` (not `user@server`), `ambiguous` (the same host is saved over both http and https: give the full URL, `user@https://host`), `busy` (a login or switch is already running) |
 
 ### Playing track
 
