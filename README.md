@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev` pulls the latest [nokkvi](https://github.com/f-o-o-g-s/nokkvi) repo into `./nokkvi/` (so the docs can reference its config schema and source) and serves the site at <http://localhost:4321>.
+`npm run dev` clones the [nokkvi](https://github.com/f-o-o-g-s/nokkvi) repo into `./nokkvi/` on the first run (so the docs can reference its config schema and source) and leaves an existing checkout as is after that. The site is served at <http://localhost:4321/nokkvi-docs/>.
 
 There's also a Docker setup if you'd rather not install Node locally:
 

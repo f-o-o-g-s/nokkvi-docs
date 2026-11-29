@@ -9,7 +9,7 @@ This is the documentation site for **Nokkvi**, a music player application. It's 
 ## Development Commands
 
 ```bash
-# Start local dev server on http://localhost:4321 (scripts/pull runs first and leaves an existing nokkvi/ checkout as is)
+# Start local dev server on http://localhost:4321/nokkvi-docs/ (scripts/pull runs first and leaves an existing nokkvi/ checkout as is)
 npm run dev
 
 # Build production site to ./dist/
@@ -30,10 +30,10 @@ Local dev normally runs in Docker: `docker compose up` serves the dev server wit
 
 ### Content & Routing
 
-- **Content source**: `/src/content/docs/` — Markdown/MDX files become pages automatically based on filename
+- **Content source**: `src/content/docs/` — Markdown/MDX files become pages automatically based on filename
 - **Sidebar structure**: Defined in `astro.config.mjs` under the `sidebar` option. Guides are manually configured; Reference section uses `autogenerate` to index all `.mdx` files in that directory
-- **Assets**: Images go in `/src/assets/` and are embedded in Markdown with relative paths
-- **Static files**: Favicon and other static assets go in `/public/`
+- **Assets**: Images go in `src/assets/` and are embedded in Markdown with relative paths
+- **Static files**: Favicon and other static assets go in `public/`
 
 ### Custom Components & Styling
 
