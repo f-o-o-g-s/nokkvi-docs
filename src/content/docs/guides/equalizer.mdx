@@ -1,0 +1,73 @@
+---
+title: Equalizer
+description: Ten sliders or a parametric band list, saved profiles, and AutoEq headphone corrections.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Shape the sound to your taste, or correct your headphones with a measured profile. Open it with [`Q`](/reference/hotkeys/#playback) or the EQ button in the player bar. It has two views, and each keeps its own settings while the other plays:
+
+- **Graphic**: ten sliders, one per octave (31Hz, 62Hz, 125Hz, 250Hz, 500Hz, 1kHz, 2kHz, 4kHz, 8kHz, 16kHz), each ±12 dB. Pick a built-in preset or save your own.
+- **Parametric**: a free list of up to 32 bands. Each band has a type (peak, low shelf, high shelf, low pass, high pass), a frequency, a gain and a Q (how narrow it is).
+
+<Tabs>
+  <TabItem label="Parametric">
+    ![The equalizer's Parametric view with a Sennheiser HD 600 profile loaded: ten numbered points on the response curve, and the band table below it](../../../assets/eq-parametric.webp)
+  </TabItem>
+  <TabItem label="Graphic">
+    ![The equalizer's Graphic view: ten sliders, one per octave](../../../assets/eq-graphic.webp)
+  </TabItem>
+</Tabs>
+
+The **Enabled / Disabled** button switches the whole equalizer, whichever view is showing. Changes fade in over a few milliseconds, so adjusting it while music plays never clicks.
+
+## Parametric view
+
+The curve at the top shows what the whole band list does to the sound. Every band is a numbered point on it:
+
+- **Drag** a point to move its frequency and gain. Pass filters only move sideways.
+- **Scroll** over a point to make the band wider or narrower (its Q).
+- **Double-click** an empty spot to add a band there.
+
+The table below the curve lists the same bands. Every number can be typed (`1k` and `2.5k` work for frequencies), `Tab` and `Shift+Tab` move between the fields, `Enter` confirms a value, and `Up` / `Down` nudge the field you are in. Each row can be switched off without deleting it, or removed. The reset button in the header sets every band's gain back to 0 and keeps the bands.
+
+With an empty list, **Copy from Graphic** fills it with your ten sliders as bands, which is a handy starting point.
+
+## Saved profiles
+
+A band list you built yourself can be saved under a name with the save button in the header, the same way presets work for the sliders. A profile you load from AutoEq or import from a file is saved for you, under the headphone's or the file's name. Saved profiles sit in the picker next to the button, so switching between, say, your headphones and your speakers is one click. The picker shows a profile's name while the bands still match it, and **Custom** once you change something.
+
+## Headphone profiles (AutoEq)
+
+[AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes measured correction profiles for thousands of headphones. There are two ways to use one.
+
+**Search from Nokkvi.** In the Parametric view, choose **AutoEq…**, type your headphones' name and pick a row (or press `Enter` for the highlighted one). Nokkvi downloads that profile, loads it and adds it to your saved profiles.
+
+![The AutoEq search: typing "hd 600" lists the matching headphone profiles and who measured each one](../../../assets/eq-autoeq.webp)
+
+This is the only place Nokkvi talks to GitHub, and only when you open that search: it fetches AutoEq's list of headphones, then the one profile you pick. Nothing about you or your library is sent. The list is kept for a week and each profile you load is kept, under `~/.cache/nokkvi/autoeq/`.
+
+**Or import a file.**
+
+1. Find your headphones in the [AutoEq results](https://github.com/jaakkopasanen/AutoEq/tree/master/results) and download the file ending in `ParametricEQ.txt`.
+2. In the Parametric view, choose **Import…** and pick the file.
+
+The profile becomes ordinary bands you can keep editing, and it joins your saved profiles under the file's name. Importing a file of the same name again replaces that profile. **Export…** writes the current band list back out in the same format, which [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) and other players read too.
+
+Nokkvi reads the peak, shelf and pass filters these files use. A file with another filter type, with separate filters per channel, or with more than 32 filters is refused with a message instead of being half applied.
+
+## No clipping from boosts
+
+Boosting a band makes the loudest parts of a song louder than the format allows, which distorts. So the equalizer turns the whole signal down by as much as its curve boosts at its highest point (the **Preamp** shown in the Parametric view). A curve that only cuts changes nothing. If a boosting preset sounds quieter than no equalizer, that is why: turn the volume up a little.
+
+## In the config file
+
+- [`eq_enabled`](/reference/config/#audio-engine-internal): the on/off switch.
+- [`eq_mode`](/reference/config/#audio-engine-internal): which view plays, `graphic` or `parametric`.
+- [`eq_gains`](/reference/config/#audio-engine-internal) and [`custom_eq_presets`](/reference/config/#audio-engine-internal): the ten sliders and your saved presets.
+- [`eq_bands`](/reference/config/#audio-engine-internal): the parametric band list.
+- [`eq_profiles`](/reference/config/#audio-engine-internal): your saved parametric profiles.
+
+---
+
+Next: [Audio Engine](/guides/audio/) for gapless playback, crossfade, volume normalization and bit-perfect output.

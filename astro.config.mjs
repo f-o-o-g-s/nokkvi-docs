@@ -191,6 +191,7 @@ export default defineConfig({
             { label: "Multi-library filter", slug: "guides/multi-library" },
             { label: "Artwork & Performance", slug: "guides/artwork" },
             { label: "Audio Engine", slug: "guides/audio" },
+            { label: "Equalizer", slug: "guides/equalizer" },
             { label: "Lyrics", slug: "guides/lyrics" },
             { label: "Theater Mode", slug: "guides/theater-mode" },
             { label: "MilkDrop", slug: "guides/milkdrop" },

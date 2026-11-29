@@ -53,6 +53,10 @@ auto_sensitivity = true
 led_bars = true
 ```
 
+## Values Nokkvi can't read
+
+If one value in `[settings]`, `[hotkeys]` or `[views]` has the wrong type (text where a number belongs, for example), that value keeps what it already was and everything else in the section loads. When you edit the file while Nokkvi runs, a warning names the value; at startup it is only in the log. `[visualizer]` is still read as a whole.
+
 ## Top-level keys
 
 These live at the root of `config.toml`, *not* under `[settings]`.
@@ -154,7 +158,7 @@ All keys in this section live under `[settings]`.
 | Key | Default | Description |
 | :--- | :--- | :--- |
 | `show_tray_icon` | `false` | Register a StatusNotifierItem tray icon on the session bus. When off, no tray icon is shown. |
-| `close_to_tray` | `false` | When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. |
+| `close_to_tray` | `false` | When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on. |
 {/* config-table:end */}
 
 ## Interface Settings
@@ -165,6 +169,7 @@ All keys in this section live under `[settings]`.
 | `light_mode` | `false` | Use the light variant of the active theme. |
 | `nav_layout` | `"top"` | Placement of view tabs. Options: `top` (horizontal bar), `side` (vertical sidebar), `none` (hidden — only the active view and player bar render). |
 | `nav_display_mode` | `"text_only"` | Content of tabs. Options: `text_only`, `text_and_icons`, `icons_only`. |
+| `nav_tab_order` | `[]` | The order of the view tabs in the top bar and sidebar, set by dragging a tab. Keys: `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radio`. Unknown keys are dropped and missing tabs go last; empty is the built-in order. See [Navigation tabs](/guides/library-basics/#navigation-tabs). |
 | `track_info_display` | `"player_bar_above"` | Placement of the metadata strip. Options: `off`, `player_bar` (24 px strip in the player bar, below the transport row), `player_bar_above` (the same strip in the player bar, above the transport row), `top_bar` (merged into the right side of the nav row in top-nav layout; sits as its own row above the slot list in side-nav / no-nav), `top_bar_under` (its own row directly below the top nav bar; falls back to `top_bar` in side-nav / no-nav layouts), `mini_player` (artwork + title/artist/album column inside the player bar; auto-hides when the artwork/metadata column can no longer fit beside the transport controls — the exact width depends on which mini-player controls are enabled, the nav layout, and `rounded_mode`). |
 | `slot_row_height` | `"compact"` | Row density in lists. Options: `compact` (50px), `default` (70px), `comfortable` (90px), `spacious` (110px). |
 | `font_family` | `""` | Font family override. Leave empty to use system default sans-serif. |
@@ -509,7 +514,7 @@ These settings drive the internal audio engine and the UI sound effects layer. T
 {/* config-table:start id="audio-engine" */}
 | Key | Default | Description |
 | :--- | :--- | :--- |
-| `eq_enabled` | `false` | Turns the [equalizer](/guides/audio/#equalizer) on or off, whichever view plays. |
+| `eq_enabled` | `false` | Turns the [equalizer](/guides/equalizer/) on or off, whichever view plays. |
 | `eq_mode` | `"graphic"` | Which equalizer view plays: `graphic` (the ten sliders in `eq_gains`) or `parametric` (the band list in `eq_bands`). |
 | `eq_gains` | `[0.0, ...]` | List of 10 gain values in dB (one per band: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz). Range −12.0 to +12.0 per band. |
 | `custom_eq_presets` | `[]` | User-saved EQ presets. Each preset is a `{ name, gains }` object; managed through the in-app EQ panel. |
@@ -520,7 +525,7 @@ These settings drive the internal audio engine and the UI sound effects layer. T
 {/* config-table:end */}
 
 <Aside type="caution" title="eq_gains must have exactly 10 values">
-  `eq_gains` is typed `[f32; 10]`. Providing fewer or more values is a deserialize hard error — the whole `[settings]` section fails to load and Nokkvi falls back to defaults for every field in it. Use the in-app EQ panel to manage presets safely; it will write the correct array for you.
+  A list with fewer or more values can't be read, so Nokkvi keeps the gains it already had (see [Values Nokkvi can't read](#values-nokkvi-cant-read)). The in-app EQ panel always writes the correct list.
 </Aside>
 
 A parametric band looks like this:

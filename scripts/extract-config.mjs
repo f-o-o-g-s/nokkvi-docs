@@ -384,7 +384,7 @@ const queueSortModeSrc = read(FILES.queueSortMode);
 const viewColumnsSrc = read(FILES.viewColumns);
 const eqSrc = read(FILES.eq);
 
-const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc) };
+const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc) };
 const fns = { ...parseSimpleFns(vizSrc), ...parseSimpleFns(tomlSrc) };
 // eqSrc carries EQ_BAND_COUNT (used by `eq_gains: [0.0; EQ_BAND_COUNT]`).
 const consts = { ...parseConsts(enumSrc), ...parseConsts(vizSrc), ...parseConsts(tomlSrc), ...parseConsts(eqSrc) };

@@ -25,6 +25,23 @@ For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Sho
 
 **Center on Playing.** When the playing track is already visible in the current results, `Shift + C` just centers it and leaves your search query alone. When it isn't visible, the search clears and the library pages forward until the track appears, then centers it. There's also a Center on Playing button in the view header — hidden in the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) side panel (`Ctrl + E`) where the narrower 45% pane reclaims the space for sort, refresh, columns, and search; the keyboard shortcut still works there.
 
+## Navigation tabs
+
+Drag a tab along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
+
+![Dragging the Genres tab to the left in the top bar: the Songs tab has stepped aside to make room](../../../assets/nav-tab-drag.webp)
+
+- A tab opens when you release the mouse button, so a drag never switches views. Press `Escape` while dragging to put the tab back.
+- The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit.
+- The menu button, Harbour, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs.
+- **Settings → Interface → Reset Tab Order** restores the original order. In the config file it is [`nav_tab_order`](/reference/config/#interface-settings).
+
+## App menu
+
+![The app menu: Light Mode and Switch Account, then Settings and About, then Close to Tray and Quit](../../../assets/app-menu.webp)
+
+The menu button (☰) sits at the start of the top bar or sidebar. With `nav_layout = "none"` it moves to the player bar. **Switch Account…** opens the [account switcher](/guides/navidrome/#switching). **Close to Tray** is listed while the [tray icon](/reference/config/#system-tray) is on, and closes the window to the tray whatever `close_to_tray` says.
+
 ## Inline expansion
 
 `Shift + Enter` (or clicking the count on the focused row, e.g. "*N* songs" / "*N* albums") expands the focused item so its contents render indented below it — albums under an artist, tracks under an album or playlist, albums under a genre. Only one parent can be expanded at a time; changing sort or search collapses it.

@@ -65,6 +65,8 @@ Each account keeps its own queue, its "Playing From" playlist and its [library s
 
 ### Switching
 
+![The account switcher: three saved accounts on two servers, the current one marked, one marked password needed](../../../assets/account-switcher.webp)
+
 - **In the app**: open the menu (☰) and pick **Switch Account…**, or press `Shift+U`. The switcher lists your accounts with the current one marked. Type to filter, press `Enter` or click a row to switch.
 - **On the login screen**: your saved accounts are listed above the form. Click one to log in to it.
 - **From a terminal**: `nokkvi switch-account user@server` (see the [CLI guide](/guides/cli/#accounts)).
@@ -74,6 +76,8 @@ A switch stops the music (the queue and the stream belong to the account you're 
 The next launch opens the account you used last.
 
 ### "password needed"
+
+![The login screen's saved accounts above the form, with one marked password needed and its server and username filled in](../../../assets/login-accounts.webp)
 
 An account shows **password needed** when Nokkvi has no usable session for it: you logged out of it, the server ended the session, or the session sat unused past the server's `SessionTimeout` (48 hours by default; Navidrome ends a session that isn't used for that long, and only the password brings it back). Picking such an account opens the login form with its server and username filled in.
 
