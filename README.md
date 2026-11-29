@@ -26,7 +26,7 @@ This mounts the sibling `../nokkvi/` directory into the container so the same wo
 | Path | Purpose |
 | :--- | :------ |
 | `src/content/docs/` | Markdown / MDX page sources |
-| `src/components/` | Custom Astro components (Hero, SiteTitle) |
+| `src/components/` | Custom Astro components (Header, SiteTitle, Hero) |
 | `src/styles/custom.css` | Svalbard theme overrides |
 | `astro.config.mjs` | Sidebar structure and Starlight config |
 | `scripts/` | Config-schema extraction and drift-checking against nokkvi |
@@ -40,7 +40,7 @@ Every push to `master` triggers `.github/workflows/deploy.yml`, which:
 2. Runs `astro build`
 3. Publishes the result to GitHub Pages
 
-Pushes to nokkvi that touch `assets/`, `CHANGELOG.md`, or `CONTRIBUTING.md` also trigger a rebuild via a `repository_dispatch` webhook — see `.github/workflows/docs_deploy.yml` in the nokkvi repo.
+Pushes to nokkvi that touch `assets/`, `CHANGELOG.md`, or `CONTRIBUTING.md` also trigger a rebuild via a `repository_dispatch` webhook. See `.github/workflows/docs_deploy.yml` in the nokkvi repo.
 
 ## Contributing
 
