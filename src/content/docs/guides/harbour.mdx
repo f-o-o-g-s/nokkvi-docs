@@ -13,7 +13,7 @@ Harbour is Nokkvi's home view and where it opens by default: a landing page with
 
 Harbour isn't a numbered nav tab. Reach it any of these ways:
 
-- The pinned **longship button** — on the far right of the top nav bar, or at the very bottom of the sidebar when [`nav_layout`](/reference/config/#interface-settings) is `side`.
+- The **longship button** at one end of the top nav bar or the sidebar (see [Which end the buttons sit at](/guides/library-basics/#which-end-the-buttons-sit-at)), or among a [Navigation pane](/guides/layout/#panels)'s items.
 - The `8` [hotkey](/reference/hotkeys/#views).
 - `nokkvi switch-view harbour` from the [CLI](/guides/cli/#view-names).
 - On launch: Harbour is the default **start view**. To open somewhere else, set [`start_view`](/reference/config/#general-settings) (Settings → General → **Start View**) to another view.
@@ -28,7 +28,7 @@ Right under the Trawl row sits **Instant Mix**: one press gets you a queue of so
 
 Either way `Enter` takes you to the Queue, like every other Harbour play. `Shift + A` adds the same mix to the end of the queue instead, leaving out songs that are already in it.
 
-What goes into the mix: Nokkvi asks your Navidrome server for songs similar to each seed, and when a seed comes back thin it fills in with random songs from the seed's genre, then songs by the seed's artist. Songs under a minute and songs you rated one star are left out, and so are the seeds themselves. A mix holds up to 50 songs. Building one can take a few seconds when your server asks Last.fm or Deezer for similar songs, so the row reads *Building…* until it's ready, and pressing it again meanwhile does nothing. If nothing similar turns up, or every song in the mix is already queued, a toast tells you.
+What goes into the mix: Nokkvi asks your Navidrome server for songs similar to each seed, and when a seed comes back thin it fills in with random songs from the seed's genre, then songs by the seed's artist. Songs under a minute and songs you rated one star are left out, and so are the seeds themselves. A mix holds up to 50 songs. Building one can take a few seconds when your server asks Last.fm or Deezer for similar songs, so the row reads *Building…* and a toast stays up until it's ready, and pressing it again meanwhile does nothing. Your queue, its Playing From header and a playing station stay as they are until the mix plays, and a mix that's ready after you started something else is dropped. If nothing similar turns up, or every song in the mix is already queued, a toast tells you.
 
 ## Discovery shelves
 

@@ -7,9 +7,9 @@ The queue is Nokkvi's active play queue — everything you hear flows through it
 
 ## Adding to the Queue
 
-### Enter behavior
+### Enter / Click Behavior
 
-Pressing `Enter` on a focused album or track is the most common way to start playing. What it does depends on the [`enter_behavior`](/reference/config/#playback-settings) setting:
+Pressing `Enter` on a focused album or track, or clicking the highlighted row, is the most common way to start playing. What it does depends on **Settings → General → Enter / Click Behavior** ([`enter_behavior`](/reference/config/#playback-settings)):
 
 | Value | Behavior |
 | :---- | :------- |
@@ -66,14 +66,14 @@ When you play a playlist, the queue toolbar leads with it: the playlist's cover 
 
 ![The queue toolbar playing from a smart playlist: collapsed to its slim strip (top), and revealed with the playlist's edit button (bottom)](../../../assets/queue-playing-from.webp)
 
-With the [auto-hide toolbar](/reference/config/#interface-settings) collapsed to its slim strip (the default), a small cover and the name start the strip, before the sort label and song count. Reveal the toolbar and they grow, followed by the playlist's own buttons:
+In the [Compact toolbar](/guides/library-basics/#compact-toolbar), or with the auto-hide toolbar collapsed to its slim strip, a small cover and the name start the strip, before the sort label and song count. In the full toolbar they're bigger, followed by the playlist's own buttons:
 
 - **Save Queue as Playlist** opens the save-as-playlist dialog, the same one `Ctrl + S` opens.
 - **Edit Playlist** opens the playlist for editing: the [track editor](/guides/playlists/#editing-playlists) for a regular playlist, the [rules editor](/guides/smart-playlists/#the-rules-editor) for a smart one.
 
 A [smart playlist](/guides/smart-playlists/) shows its sparkles mark after its name in the revealed toolbar, and only the edit button: its tracks come from its rules, so there is nothing to save over.
 
-Rest the pointer on the cover or name for a moment and the playlist's details open under the toolbar: its description, song count, total length, when it was last updated, and whether it's public or private. They close when the pointer leaves.
+In the full toolbar, rest the pointer on the cover or name for a moment and the playlist's details open under it (the Compact toolbar keeps its one height, so it doesn't): its description, song count, total length, when it was last updated, and whether it's public or private. They close when the pointer leaves.
 
 In a narrow window the name shortens first, then the revealed toolbar's song count steps aside, and finally only the cover remains; hover it for the playlist's name. With the `hairline` or `hidden` [collapsed appearance](/reference/config/#interface-settings), the playlist shows once the toolbar is revealed.
 
@@ -166,6 +166,6 @@ Autoplay keeps the queue from running dry. It's off by default. Turn it on with 
 
 ## Artwork panel
 
-The right-hand artwork panel shows the cover for the now-playing track. Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-panel).
+The right-hand artwork panel shows the cover for the now-playing track. Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-panel). In a [pane layout](/guides/layout/#panels), a queue beside other panes is the list alone; put a Cover, Lyrics or Now Playing pane beside it instead.
 
 This cover is also where [lyrics](/guides/lyrics/) display when Lyrics is On (or Auto, for songs that have them), synced ones following the track line by line and plain ones drifting with playback — and where the over-cover [visualizer](/reference/visualizer/) draws. All three coexist: the visualizer keeps playing beneath the words.

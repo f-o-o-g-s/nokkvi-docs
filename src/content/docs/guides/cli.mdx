@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 `nokkvi <verb>` sends a single command to the running Nokkvi instance over a Unix socket and exits. Use it from shell scripts, window manager keybinds, or any external tool — there's no GUI startup cost because the CLI path returns before iced initializes.
 
-The CLI is an alternative to [MPRIS](/guides/mpris/). MPRIS covers the standard transport surface and works with any MPRIS controller; the CLI adds verbs that MPRIS doesn't expose (`switch-view`, `love`, `rate`, `clear-queue`, `consume`, `autoplay`, `queue-push`, `queue-pull`, `theater`, `preset`).
+The CLI is an alternative to [MPRIS](/guides/mpris/). MPRIS covers the standard transport surface and works with any MPRIS controller; the CLI adds verbs that MPRIS doesn't expose (`switch-view`, `love`, `rate`, `clear-queue`, `consume`, `autoplay`, `private`, `instant-mix`, `queue-push`, `queue-pull`, `theater`, `preset`, `layout`, `now-playing`).
 
 ## Verbs
 
@@ -32,8 +32,10 @@ The CLI is an alternative to [MPRIS](/guides/mpris/). MPRIS covers the standard 
 | `repeat` | — | Cycle repeat: off → one → queue |
 | `consume` | — | Toggle consume mode |
 | `autoplay` | — | Toggle [Autoplay](/guides/queue/#autoplay) (add similar songs when the queue runs low). Prints `{"autoplay":bool}`; does nothing during radio |
-| `clear-queue` | — | Empty the queue and stop playback |
+| `private` | — | Toggle [Private Mode](/guides/navidrome/#private-mode), the same as `Ctrl + P`. Prints `{"private":bool}` |
+| `clear-queue` | — | Empty the queue. A queue song stops; a radio station plays on |
 | `add-to-queue` | — | Add the focused list item to the queue — the in-app Shift+A |
+| `instant-mix` | — | Replace the queue with an [Instant Mix](/guides/library-basics/#instant-mix) like the focused list item (or the ticked rows, as one mix) and play it, the same as `Ctrl + M`. Prints `{"building":bool}`: false when the focused row has nothing to mix from or a mix is already being built. The mix plays once it's ready |
 | `remove-from-queue` | — | Remove the centered queue song — Ctrl+D; errors `not_in_queue_view` outside the queue view |
 | `queue-push` | — | Save the queue to the server — the sync menu's **Push** row. Errors `empty_queue`; `unsupported` if the server lacks the `indexBasedQueue` extension; `unavailable` during radio. See [Queue sync](/guides/queue/#queue-sync) |
 | `queue-pull` | — | Restore the server's saved queue without starting playback — the sync menu's **Pull** row. Same guards as `queue-push`, minus the empty-queue check |
@@ -42,7 +44,19 @@ The CLI is an alternative to [MPRIS](/guides/mpris/). MPRIS covers the standard 
 
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
-| `switch-view` | `<view>` | Switch the top pane — see [View names](#view-names) |
+| `switch-view` | `<view>` | Switch the main view (see [View names](#view-names)). A view pinned to a pane of the [layout](/guides/layout/) takes the keyboard instead |
+
+### Layout
+
+See [Pane Layout](/guides/layout/).
+
+| Verb | Arg | Action |
+| :--- | :--- | :--- |
+| `layout` | `<layout>` | Put a layout on screen: a built-in one (`classic`, `queue-side`, `now-playing-side`, `stack`, `columns`, `browser`, `stage`, `blank`), a saved one by its name, or a [written layout](/guides/layout/#writing-a-layout-by-hand) such as `'row(60, main, queue)'`. Also `edit` (open or close the editor), `show` (print the layout), `'save <name>'`, `'delete <name>'`, `'rule <conditions>: <name>'` and `'rule clear <name>'`. Prints the layout as JSON: the spec, the editor's state, the focused and main views, every pane with its rectangle, the bars, and the saved layouts and rules |
+| `focus-pane` | `<direction>` | Move the keyboard to the pane `left`, `right`, `up` or `down` of the focused one, the same as `Ctrl + Arrow` |
+| `pane-tab` | `next` \| `prev` | Show the next or previous tab of a pane that holds several panels, the same as `Ctrl + Tab` |
+
+A layout argument with spaces needs quotes, since the verb takes one argument: `nokkvi layout 'save Desk'`.
 
 ### Navigation
 
@@ -60,7 +74,7 @@ These are pure reads — they print JSON and change nothing.
 
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
-| `status` | — | Print playback state, track, album, position, duration, volume, the three modes plus `autoplay`, whether Theater Mode is on (`theater`), the visualizer mode (`visualizer`), the MilkDrop preset on screen (`preset`, or null) and the stream that plays as JSON: `codec`, `bitrate` (the decoder's live kbps), `sample_rate`, `delivery` (`sized`, `unsized` or `live`), `origin` (`file` for the song's own file, `transcode`, or `unknown`), `seekable`, and `seek_kind` (`range`, `reopen` or `none`); plus `account`, the account in use as `user@host` (null on the login screen) |
+| `status` | — | Print playback state, track, album, position, duration, volume, the three modes plus `autoplay`, whether Theater Mode is on (`theater`), the visualizer mode (`visualizer`), the MilkDrop preset on screen (`preset`, or null) and the stream that plays as JSON: `codec`, `bitrate` (the decoder's live kbps), `sample_rate`, `delivery` (`sized`, `unsized` or `live`), `origin` (`file` for the song's own file, `transcode`, or `unknown`), `seekable`, and `seek_kind` (`range`, `reopen` or `none`); plus `account`, the account in use as `user@host` (null on the login screen), and `private`, whether [Private Mode](/guides/navidrome/#private-mode) is on |
 | `selection` | — | Print the focused view's centered item as JSON: view, kind, name, artist, rating, starred; kind is null when nothing is selectable |
 
 ### Accounts
@@ -87,6 +101,7 @@ These act on whatever's currently playing and exit `1` with a `no_playing_track`
 | :--- | :--- | :--- |
 | `ping` | — | Probe the running instance. Prints `pong` and exits `0`. |
 | `show` | — | Bring the window back: reopens it after it was closed to the tray (`{"window":"opened"}`), flags an open window for attention (`{"window":"already-open"}`), or does nothing while a window is already opening (`{"window":"opening"}`). The same action as MPRIS `Raise`. |
+| `now-playing` | — | Show what's playing as a [desktop notification](/guides/notifications/#show-whats-playing-on-demand) with the cover, whatever the notification settings say. Prints `{"state":…,"title":…,"artist":…,"station":…}`; with nothing playing it says so in the notification. Errors `unavailable` where desktop notifications can't be shown |
 | `theater` | — | Toggle [Theater Mode](/guides/theater-mode/), the same as `F11`. Prints `{"theater":true}` or `{"theater":false}`. Refuses with an `unavailable` error on the login screen or while the window is closed to the tray. |
 | `preset` | `<action>` | Control [MilkDrop](/guides/milkdrop/) presets: `next`, `previous`, `lock`, `unlock`, `favorite`, `unfavorite` or `hide`. Prints `{"preset":…,"loading":…,"locked":bool}`: `preset` is the one on screen (as `status` reports it) and `loading` names a newly requested preset still being prepared (or null). `lock` and `favorite` set the state rather than toggling it, so a script gets the same result every time. Refuses with `unavailable` on the login screen, outside MilkDrop mode, when MilkDrop isn't playing on screen (`next`, `previous`), with no preset on screen (`favorite`, `unfavorite`, `hide`), when every preset is hidden (`next`) or when there's nothing to go back to (`previous`); an unknown action is `invalid_args`. |
 | `-h`, `--help` | — | Print usage and the full verb catalog, then exit `0`. |

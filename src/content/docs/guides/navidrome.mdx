@@ -121,6 +121,8 @@ When that point is reached, Nokkvi tells Navidrome once, and Navidrome trusts it
   The 4-minute arm is fixed and independent of `scrobble_threshold`. Set the threshold to `0.90` and a 20-minute mix still scrobbles after 4 minutes of listening — not 18. The threshold only governs tracks short enough that its percentage is reached before the 4-minute mark.
 </Aside>
 
+Each lap of a song on Repeat One counts as a play of its own, and so does a song played again from its start (its row clicked again, or Stop then Play).
+
 To get Last.fm API credentials, create an API account at [last.fm/api](https://www.last.fm/api/account/create). For ListenBrainz, generate a token from your [profile settings](https://listenbrainz.org/profile/).
 
 ```toml
@@ -135,6 +137,26 @@ Secret = "your_lastfm_secret"
 Enabled = true
 Token = "your_listenbrainz_token"
 ```
+
+## Private Mode
+
+**Private Mode** stops nokkvi reporting what you play. Turn it on from the [app menu](/guides/library-basics/#app-menu), with `Ctrl + P`, from the tray icon's menu, or with `nokkvi private`. While it's on, the app menu button shows a hat and glasses.
+
+While it's on, nothing you play is reported anywhere:
+
+- no scrobbles, so no play counts and nothing sent to Last.fm or ListenBrainz
+- no now-playing updates to Navidrome
+- no [radio scrobbles](/guides/radio/#scrobbling)
+- no [Discord status](/guides/discord/)
+- no rating reminders and no [song change notifications](/guides/notifications/)
+
+A few details:
+
+- It's off at every launch, and it stays on through a logout or an account switch.
+- A song you started hearing in Private Mode stays unreported to its end, even if you turn Private Mode off halfway. Reporting picks up with the next song.
+- Turning it on takes the current song off Navidrome's now-playing list (Navidrome 0.62 or newer). On older servers the entry stays until it runs out on its own.
+- nokkvi still asks your server for streams, covers, lyrics and similar songs, which are needed to play. Those requests don't count as plays.
+- `nokkvi status` reports it as `private`, and `nokkvi now-playing` still shows what's playing when you ask.
 
 ---
 

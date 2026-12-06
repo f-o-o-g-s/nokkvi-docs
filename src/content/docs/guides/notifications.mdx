@@ -1,0 +1,47 @@
+---
+title: Desktop Notifications
+description: Song change notifications, the now-playing command, and rating and love notifications.
+---
+
+nokkvi can pop up desktop notifications through your notification service (mako, dunst, swaync, noctalia, GNOME, KDE and so on). All of them are off by default and live under **Settings → Playback**: the song change one in the Notifications section, the rating and love ones in the Rating Reminder section.
+
+## Song change notification
+
+**Song Change Notification** shows the cover with the title and artist when a new song starts. It has three settings:
+
+| Setting | When it shows |
+| :------ | :------------ |
+| **Off** | Never (the default) |
+| **When Unfocused** | Only while another window has the focus, or nokkvi is closed to the tray |
+| **Always** | For every new song |
+
+- Skipping through a few songs quickly shows one notification, for the song you end on.
+- A song you resume, seek in or that loops back to itself on its own doesn't get a second one.
+- On a radio station it follows the titles the stream sends, with the station's name under them.
+- Each one replaces the last instead of stacking, and it's marked transient, which keeps it out of the notification history on desktops that honour that.
+- [Private Mode](/guides/navidrome/#private-mode) shows none.
+
+In the config file it's `song_change_notification`, in the [Rating Reminder](/reference/config/#rating-reminder) table.
+
+## Show what's playing on demand
+
+`nokkvi now-playing` shows the same notification right away, whatever the setting says and in Private Mode too, since you asked for it. Bind it to a key to check the song without switching windows:
+
+```lua
+-- ~/.config/hypr/keybinds.lua
+hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd("nokkvi now-playing"))
+```
+
+See [Command Line](/guides/cli/) for the other verbs, and [Hyprland keybinds](/guides/cli/#hyprland-keybinds) for the legacy `.conf` syntax.
+
+## Rating and love notifications
+
+These go with rating songs from the keyboard or the command line:
+
+| Setting | What it shows |
+| :------ | :------------ |
+| **Rating Reminder** | A "rate this track" reminder after you've listened to a song. **Reminder Timing** picks when: once the song scrobbles, or once a set share of it has played |
+| **Rating Change Notification** | The new star rating when you rate with a hotkey or `nokkvi rate`. Clicking stars in the window stays silent |
+| **Love Change Notification** | A note when you love or unlove with a hotkey or `nokkvi love`. Clicking the heart stays silent |
+
+Their config keys are in the [Rating Reminder](/reference/config/#rating-reminder) table. Private Mode shows no rating reminders.

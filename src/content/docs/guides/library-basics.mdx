@@ -33,14 +33,25 @@ Drag a tab along the top bar or the sidebar to move it. The order is the same in
 
 - A tab opens when you release the mouse button, so a drag never switches views. Press `Escape` while dragging to put the tab back.
 - The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7` open the first to seventh tab instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
-- The menu button, Harbour, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs.
+- The menu button, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs. Harbour follows the tab order: see [Which end the buttons sit at](#which-end-the-buttons-sit-at).
 - **Settings → Interface → Reset Tab Order** restores the original order. In the config file it is [`nav_tab_order`](/reference/config/#interface-settings).
+- A [Navigation pane](/guides/layout/#panels) shows the same tabs in the same order, and dragging there moves them on the bars too.
+
+### Hiding tabs and buttons
+
+Right-click a tab and pick **Hide Tab**, or untick it under **Settings → Interface → Visible Tabs**. A hidden tab keeps its place in the order, so showing it again puts it back where it was, and its view still opens from its hotkey and from `nokkvi switch-view`. With [number keys following the tab order](#navigation-tabs), the numbers count only the tabs that show.
+
+**Settings → Interface → Visible Buttons** does the same for the Harbour button and the library picker, and the Harbour button's right-click menu has **Hide Button**. A [Navigation pane](/guides/layout/#panels)'s items have the same menus. The app menu button can't be hidden: it's the mouse's way to Settings. In the config file the hidden items are [`nav_hidden_items`](/reference/config/#interface-settings).
+
+### Which end the buttons sit at
+
+The app menu button and the Harbour button each sit at one end of the top bar or the sidebar. Right-click either one for **Move to Other End**. The app menu's end is also **Settings → Interface → App Menu Button at End** ([`nav_menu_at_end`](/reference/config/#interface-settings)). Harbour's end follows its place in the tab order: the bars put it at the start while it comes before every tab that shows, and at the end otherwise. In a Navigation pane you can drag it among the tabs.
 
 ## App menu
 
-![The app menu: Light Mode and Switch Account, then Settings and About, then Close to Tray and Quit](../../../assets/app-menu.webp)
+![The app menu: Light Mode, Switch Account and Private Mode, then Settings, Edit Layout and About, then Close to Tray and Quit](../../../assets/app-menu.webp)
 
-The menu button (☰) sits at the start of the top bar or sidebar. With `nav_layout = "none"` it moves to the player bar. **Switch Account…** opens the [account switcher](/guides/navidrome/#switching). **Close to Tray** is listed while the [tray icon](/reference/config/#system-tray) is on, and closes the window to the tray whatever `close_to_tray` says.
+The menu button (☰) sits at the start of the top bar or sidebar, or at the [other end](#which-end-the-buttons-sit-at). With `nav_layout = "none"` it moves to the player bar, unless a [Navigation pane](/guides/layout/#panels) is showing, which has its own Menu item. **Switch Account…** opens the [account switcher](/guides/navidrome/#switching). **Private Mode** stops nokkvi reporting what you play, and turns the button into a hat and glasses while it's on (see [Private Mode](/guides/navidrome/#private-mode)). **Edit Layout…** opens the [layout editor](/guides/layout/). **Close to Tray** is listed while the [tray icon](/reference/config/#system-tray) is on, and closes the window to the tray whatever `close_to_tray` says.
 
 ## Inline expansion
 
@@ -62,7 +73,7 @@ Navigation steps the focused item up or down by one (`Backspace` / `Tab`, or the
 
 ![The player bar at the bottom of every view — the metadata strip along its top, then transport on the left, the progress bar in the middle, mode toggles and volume on the right](../../../assets/player-bar.webp)
 
-The strip at the bottom of every view is fixed-height and shared across all views. In the default layout a metadata strip runs along its top — the track's format, title, artist, album, and bitrate — over the controls: a three-button transport — previous / play-pause / next — on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers the other layouts, including the mini player, which puts the now-playing cover beside the metadata. Stop isn't a transport button; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
+The strip at the bottom of every view is fixed-height and shared across all views. By default a metadata strip (the track's format, title, artist, album, and bitrate) runs along its top, over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player), a second Player Bar Style that puts the now-playing cover beside the title. Stop isn't a transport button; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
 
 ### Seek bar styles
 
@@ -106,11 +117,27 @@ Navidrome doesn't serve waveform data, so nokkvi works each song's shape out its
 
 On a connection that can't read a song at least four times faster than it plays, nokkvi stops making new shapes for the rest of the session, so playback keeps the bandwidth. Songs it already has still show theirs.
 
+### Mode buttons
+
+**Settings → Interface → Player Bar → Queue Mode Buttons** (Shuffle, Repeat, Consume, Autoplay) and **Audio Mode Buttons** (Crossfade, Bit-Perfect, EQ, Visualizer, SFX, Lyrics) choose which mode buttons sit on the bar. A button you turn off moves into the overflow (⋮) menu, where it still shows whether it's on and still toggles. Turn them all off and the bar keeps only the menu. With fewer buttons on, the rest stay on the bar in a narrower window. **Show Active Mode Buttons** brings a turned-off button back to the bar while its mode is on; otherwise the menu's button shows a dot.
+
+Right-click the player bar for a menu of its own settings: its style, its seek bar style and the mode buttons.
+
 ## Search
 
 `/` focuses the search bar; `Escape` unfocuses it — the query text and filtered results stay. To actually clear a search, use the X button in the search bar, or switch view / change sort.
 
 Search is case-insensitive in every view. The fields each view's search hits vary — see the per-view page when in doubt. Each view searches its own primary field server-side: Albums by album name, Artists by artist name, Songs by track title, Genres by genre name, Playlists by name. The Queue and Radio are the exceptions — they filter client-side: the Queue across title, artist, album, and genre, and Radio across station name and stream URL. So, for example, typing an artist or album name into the Songs view matches song titles only; it won't surface that artist's or album's tracks.
+
+### Compact toolbar
+
+**Settings → Interface → Toolbar Style → Compact** turns the sort and search bar above each list into one slim strip with the same controls: the sort name opens the sort menu, the icons are the header's buttons, and the open stretch before the count is the search field. Click that stretch or press `/` to search; it draws its box while you hover it, type or keep a query. The strip never changes height, so the rows under it never move.
+
+![The Compact toolbar under the top bar: the sort name, its direction arrow and the header icons on the left, the item count on the right](../../../assets/compact-toolbar.webp)
+
+On a narrow strip a search in progress takes the buttons' room and keeps the count, and the buttons come back when the search ends. A strip too narrow for the whole count drops the total play time first. The style applies to every view's header, and in the config file it's [`toolbar_style`](/reference/config/#interface-settings).
+
+The other way to save room is **Auto-hide Toolbar** (off by default), which folds the full bar to a thin line until you hover it or use a sort or search key. It doesn't apply to the Compact toolbar.
 
 ## Sorting
 
@@ -172,10 +199,11 @@ To return to a normal browse state, collapse the expansion (`Shift + Enter` on t
 
 ## Common context menu actions
 
-Most library views share these right-click actions, with the per-view guide listing any extras:
+Right-click menus are grouped by dividers in one order everywhere: what plays now, what adds, what opens a panel, then what's about the row, with deleting a playlist or station last under a divider of its own. Most library views share these actions, with the per-view guide listing any extras:
 
 | Action | What it does |
 | :----- | :----------- |
+| **Instant Mix** | Replace the queue with songs like the item (or selection) and play them. See [Instant Mix](#instant-mix) |
 | **Add to Queue** | Append the focused item (or selection) to the queue |
 | **Add to Playlist** | Open a dialog to append to an existing playlist or create a new one |
 | **Add to Mix** | Drop the focused item (or selection) into the [Trawl](/guides/trawl/) crate as a seed. Available on Albums, Artists, Songs, Genres, Playlists, the Similar tab, and the Queue |
@@ -186,6 +214,18 @@ Most library views share these right-click actions, with the per-view guide list
 **Show in File Manager** requires `local_music_path` to be set in your config (the directory where Nokkvi can find your music files locally) — see [Configuration](/reference/config/).
 
 **Add to Playlist** only lists manual playlists as targets: [smart playlists](/guides/smart-playlists/) are rule-driven, so their tracks are read-only. For the same reason, expanding a smart playlist shows its tracks without a **Remove from Playlist** action.
+
+## Instant Mix
+
+**Instant Mix** sits with the play actions (under Shuffle Play where there is one) in the right-click menus of song, album, artist, genre and playlist rows, an artist's section headers, queue rows and the now-playing strip, and under the All Found rows in Similar results. It builds a mix of up to 50 songs like the row, replaces the queue with it and plays it. `Ctrl + M` does the same for the focused row, and `nokkvi instant-mix` from the command line.
+
+- On one song, that song plays first, then the songs like it.
+- On the song that's playing, it keeps playing and the rest of the queue is replaced. A paused song resumes where it was, with the mix behind it.
+- On a multi-selection, it builds one mix like up to five of the selected rows.
+- Building can take a few seconds while your server asks Last.fm or Deezer for similar songs. A toast says it's being built, and nothing changes until the mix is ready. If you start something else meanwhile, the mix is dropped.
+- A mix that gets no answer from the server within a minute is given up.
+
+How the songs are picked is the same as [Harbour's Instant Mix](/guides/harbour/#instant-mix), except that a single song you picked plays first. Find Similar (also on album rows) is the browse-first twin: it opens the songs in a panel instead of playing them.
 
 ## Columns
 

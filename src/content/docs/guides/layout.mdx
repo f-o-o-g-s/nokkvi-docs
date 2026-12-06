@@ -1,0 +1,222 @@
+---
+title: Pane Layout
+description: Split the window into panes, pin views and panels to them, save layouts and switch them by window size.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Out of the box nokkvi shows one view at a time. The layout editor splits the window into panes, and each pane shows a view or a panel of your choice: the queue beside the albums, the cover and the lyrics in panes of their own, the visualizer along the bottom, the player bar beside a track info pane. You can keep layouts under a name and have nokkvi switch between them as the window changes size.
+
+![A layout with the cover over the queue on the left, the Artists view in the middle, the lyrics on the right and the visualizer along the bottom](../../../assets/layout-stage.webp)
+
+## Opening the editor
+
+- `Ctrl + L`
+- **Edit Layout…** in the [app menu](/guides/library-basics/#app-menu)
+- **Settings → Interface → Edit Layout…**
+- `nokkvi layout edit`
+
+Press **Done**, `Ctrl + L` or `Escape` to close it. While it's open, every pane has a title bar and the bar along the top holds the layouts.
+
+![The layout editor: the layouts along the top, a title bar on every pane with its buttons, and a handle over the player bar](../../../assets/layout-editor.webp)
+
+## Built-in layouts
+
+The editor's bar starts with your [saved layouts](#saved-layouts), then the built-in ones:
+
+| Layout | Key | What it is |
+| :----- | :-- | :--------- |
+| **Classic** | `classic` | One view, the way nokkvi always looked |
+| **Queue Sidebar** | `queue-side` | The main view with the queue on its right |
+| **Now Playing Sidebar** | `now-playing-side` | The main view with the Now Playing panel on its right |
+| **Stack** | `stack` | The main view, with Now Playing over the queue on its right |
+| **Three Columns** | `columns` | The main view, the queue and Now Playing side by side |
+| **Browser** | `browser` | Artists, the main view, then Now Playing over the queue |
+| **Stage** | `stage` | The cover over the queue, the main view beside the lyrics, the visualizer along the bottom |
+| **Blank** | `blank` | One empty pane to build from |
+
+The key is what `nokkvi layout` takes, as in `nokkvi layout stage`.
+
+## The main view and pinned views
+
+One pane can be the **main view**. It follows the nav tabs and the view keys, so it shows Albums when you click Albums, as the whole window used to. Any other pane can **pin** a view (Queue, Albums, Artists, Songs, Genres, Playlists, Radios or Harbour), and that view stays on screen whatever the tabs do. Each view can be on screen once.
+
+- A click in a pane moves the keyboard to it, and so does a nav tab or a view's hotkey (`1` to `8`) for a pinned view. `Ctrl + Arrow` moves the keyboard to the pane on that side. A ring around the focused pane shows for a moment after a key press or a click.
+- A play started from a pane beside the queue keeps the keyboard where it was.
+- Drag a row from a Songs, Albums, Artists or Genres pane into the queue's pane to drop it at that spot.
+- Close the main view's pane and the largest pane showing a pinned view becomes the main view.
+- A layout doesn't need a main view at all ([Blank](#built-in-layouts) starts without one). There, a nav tab opens its view in the largest pane showing a view, which becomes the main view. With no view pane at all, the view opens over the panes, and the same tab again or `Escape` brings the panes back.
+- With no list on screen, the list keys do nothing and no tab is lit. The playback keys still work.
+- Settings and the playlist editor always open over the panes.
+- With the queue in a narrow pane, the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) and Find Similar open full-size, and your panes come back when you close them.
+- In a window too small for its panes, the focused view fills the window until it grows again. The editor still opens there, so you can fix the layout.
+
+## Editing panes
+
+Every pane's title bar has buttons on the right:
+
+| Button | What it does |
+| :----- | :----------- |
+| Split right / Split down | Split the pane in two, with an empty pane beside or under it |
+| Lock | Keep the pane's width or height in pixels when the window resizes (see [Pixel sizes and square panes](#pixel-sizes-and-square-panes)) |
+| Square | On a Cover or Now Playing pane: keep it square |
+| Add a tab | Put another panel in the same pane, behind a tab |
+| Choose another panel | Swap what the pane shows |
+| Close | Remove the pane |
+
+- **Move** a pane by dragging the empty part of its title bar onto another pane. Drop it near the window's edge to put it across the whole window there.
+- **Resize** by dragging the gap between two panes, editor open or not. Turn on **Settings → Interface → Lock Pane Sizes** to allow it only while the editor is open.
+- An empty pane lists every panel it can show. Pick one.
+
+![An empty pane listing what it can show: the main view, the eight views, and the Now Playing, Cover, Visualizer, Lyrics, Track Info, Metadata Strip, Seek Bar, Player Bar and Navigation panels](../../../assets/layout-picker.webp)
+
+A layout holds up to 12 panels, tabs included. An edit that would leave a pane without enough room is refused with a message.
+
+### Tabs
+
+A pane can hold several panels behind tabs and show one at a time. Use **Add a tab** in its title bar, or [write it](#writing-a-layout-by-hand) as `tabs(lyrics, *cover, visualizer)` (the star marks the tab that's up). `Ctrl + Tab` and `Ctrl + Shift + Tab` step through a pane's tabs, and a nav tab for a view kept behind a tab brings that tab up. The tabs show names while the pane is wide enough, and icons in a narrower one.
+
+![A pane on the right holding Lyrics, Cover and Visualizer as tabs over the queue, with the Artists view on the left](../../../assets/layout-tabs.webp)
+
+### Lines between panes
+
+In the editor, a small dot sits on every gap between two panes. Click it to draw a thin line in that gap, like the line under the top bar. Click it again to remove it.
+
+### Pixel sizes and square panes
+
+A pane normally takes a share of the window, so it grows and shrinks with it. The **lock** button keeps its width (or height) at the size it has now, so a sidebar stays the same width in any window.
+
+On a Cover or Now Playing pane, the **square** button keeps the pane exactly as tall as it is wide, so the cover fills it with nothing padded or cropped. When the window doesn't leave the panes beside it enough room, the square pane steps aside and comes back when the window grows.
+
+## Panels
+
+Besides the views, a pane can show:
+
+| Panel | What it shows |
+| :---- | :------------ |
+| **Now Playing** | The playing cover, the visualizer over it and the lyrics, like the Queue's artwork panel |
+| **Cover** | The playing cover alone |
+| **Visualizer** | The visualizer at the pane's full size. While it's on screen, the visualizer stops drawing over the cover and along the bottom of the window |
+| **Lyrics** | The lyrics over the frosted cover. Beside a Cover or Now Playing pane, it drops the frosted cover for a plain backdrop |
+| **Track Info** | The playing song's title, artist, album and format, sized to the pane. A taller pane also lists the song's details, the rows Get Info shows. For a radio station it lists the stream's address, codec, bitrate and sample rate |
+| **Metadata Strip** | The player bar's one-line metadata strip, anywhere in the layout |
+| **Seek Bar** | The seek bar, as wide and as tall as the pane |
+| **Player Bar** | The player bar, so it can sit beside another pane. It grows with its pane, up to twice its size |
+| **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list with icons and labels. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
+
+![Track Info in a pane under a square cover, beside the Artists view](../../../assets/layout-track-info.webp)
+
+Some panels take over from the bars:
+
+- While a **Metadata Strip**, **Seek Bar** or **Player Bar** pane is on screen, no bar draws that part (a Player Bar pane replaces the docked bar), so it's never on screen twice. With the seek bar in its own pane, the player bar has room for more mode buttons. It goes back to the bar wherever the panes aren't shown: in Settings, in Theater Mode, in a window too small for them, or while the panel is behind another tab.
+- While a **Navigation** pane is on screen, the top bar or the sidebar is hidden, whatever [Navigation Layout](/reference/config/#interface-settings) says. It comes back wherever the panes aren't shown. The [library picker](/guides/multi-library/) is only on the bars.
+- A **Queue** in a pane beside other panes shows the list alone, without the cover, lyrics and visualizer column. Put a Cover, Lyrics or Now Playing pane beside it instead.
+- A library view in a pane keeps its artwork column while the pane is wide enough for it.
+
+![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the player bar](../../../assets/layout-navigation-pane.webp)
+
+### Right-click menus
+
+Right-click a panel for the settings that shape what it shows:
+
+- **Cover** and **Now Playing**: how the cover fills the pane: its own shape, cropped to fill, or stretched. It's also **Settings → Interface → Artwork Column → Cover Pane Fit** ([`cover_pane_fit`](/reference/config/#artwork-column)). This is separate from the views' artwork column, so a Cover pane can fill even with the column set to Never.
+- **Lyrics**: alignment, word highlight and cover blur.
+- **Visualizer**: the visualizer mode.
+- **Metadata Strip**: the visible fields, labels, merged mode and the field separator.
+- **Seek Bar**: the seek bar style.
+- **Player Bar** (in a pane or docked): its style, its seek bar style and which [mode buttons](/guides/library-basics/#player-bar) it shows.
+
+Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view.
+
+## Moving the bars
+
+In the editor, the player bar and the top navigation bar each carry a handle. Drag it to the top or bottom edge of the window, or of any pane, and the bar docks there, as wide as that pane. Toasts and a visualizer placed along the bottom follow the player bar. With the side navigation, drag the sidebar to the left or right of the window or of any pane.
+
+- The player bar's handle has **Split right** and **Split down**, which turn the bar into a Player Bar pane with a new empty pane beside or under it.
+- The top bar's handle has **Hide**, which sets the navigation to None. The editor's bar also has **Navigation: Top / Side / None**, the same setting as in Settings. Those choices are hidden while a [Navigation pane](#panels) is showing, since the pane is the navigation then.
+
+## Saved layouts
+
+Click **Save** in the editor to keep the layout on screen under a name. Each saved layout gets a chip at the start of the editor's bar, lit while it's the layout on screen, with a size toggle (see [Layout rules](#layout-rules)) and a delete button beside it. A saved layout brings back its panes and where the bars were docked.
+
+Saving under a name you already used replaces that layout. Names ignore case, can't be a built-in layout's key (like `stage`) or start with a word the `layout` command uses (like `save`), and you can keep up to 24.
+
+From the command line:
+
+```sh
+nokkvi layout 'save Desk'      # save the layout on screen as Desk
+nokkvi layout Desk             # put it on screen
+nokkvi layout 'delete Desk'    # forget it
+```
+
+## Layout rules
+
+A rule says "while the window is like this, use that saved layout". The size toggle beside a saved layout's chip makes the simplest one: it uses the layout while the window is as narrow as it is now, or narrower (the chip shows `≤700`). Click it again to drop the rule.
+
+![The narrow layout in a narrow window: the square Now Playing pane on top, then a row of navigation icons, the metadata strip, the player bar, the seek bar and the Artists view](../../../assets/layout-narrow.webp)
+
+How rules behave:
+
+- The first rule that holds wins. nokkvi switches once the window has stopped resizing, and never while the editor is open (the rules are read when it closes).
+- When no rule holds any more, the layout you had before comes back.
+- Changes you make while a rule's layout is on screen are saved to that layout as you go, with no **Save** needed.
+- Another layout you pick while a rule holds stays until the window's size changes which rule holds.
+- If the window has no room for the layout of the first rule that holds, nokkvi leaves the layout on screen as it is.
+
+<Aside type="tip">
+If only the narrow layout has a rule, picking it in a wide window keeps it there too. To give each size its own layout, add a rule for the wide one as well: `nokkvi layout 'rule w>700: Desk'`.
+</Aside>
+
+Rules take width and height limits, `portrait` and `landscape`, joined with `&`:
+
+```sh
+nokkvi layout 'rule w<=700: Narrow'
+nokkvi layout 'rule w<700 & h>=400: Tiny'
+nokkvi layout 'rule portrait: Tall'
+nokkvi layout 'rule clear Narrow'      # drop every rule for Narrow
+```
+
+Deleting a saved layout drops its rules too. Rules are stored as [`layout_rules`](/reference/config/#interface-settings) in `config.toml`, up to 32.
+
+## Writing a layout by hand
+
+Your layout is saved as one line, [`pane_layout`](/reference/config/#interface-settings) in `config.toml`, and `nokkvi layout` takes the same text. `nokkvi layout show` prints the layout on screen with the size of every pane.
+
+| Written | Meaning |
+| :------ | :------ |
+| `main` | The main view. The other panels are `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radios`, `harbour`, `now-playing`, `cover`, `visualizer`, `lyrics`, `track-info`, `metadata-strip`, `seek-bar`, `player-bar`, `navigation` and `empty` |
+| `row(60, main, queue)` | Side by side, the first taking 60% of the width |
+| `col(40, cover, queue)` | One over the other, the first taking 40% of the height |
+| `row(300px, queue, main)` / `row(-300px, main, queue)` | The first (or, with `-`, the second) side kept 300 pixels wide |
+| `row(square, cover, main)` / `row(-square, main, cover)` | The first (or second) side kept square |
+| `col(10, navigation, main, line)` | A line in the gap between the two sides |
+| `tabs(lyrics, *cover, visualizer)` | Panels as tabs in one pane, the starred one up |
+| `over(queue, nav)` / `under(queue, player-bar)` | The navigation or the player bar docked on the top or bottom edge of that pane. Around the whole layout, it's the window's edge |
+| `left(queue, side-nav)` / `right(queue, side-nav)` | The sidebar on that side of the pane, with the side navigation |
+
+`nav` and `side-nav` are the docked bars; `navigation` is the Navigation pane.
+
+Splits nest, so a layout is one line however many panes it has:
+
+```toml
+[settings]
+pane_layout = "col(72, row(25, col(42, cover, queue), row(62, main, lyrics)), visualizer)"
+saved_layouts = [
+  "Desk: row(-square, col(1, navigation, main, line), under(now-playing, player-bar), line)",
+  "Narrow: col(square, now-playing, col(4.4, col(1, navigation, metadata-strip), col(7.4, player-bar, col(3.9, seek-bar, main, line), line), line), line)",
+]
+layout_rules = ["w<=700: Narrow"]
+```
+
+Numbers like `4.4` are what the editor writes when you drag a gap; you don't need to tune them by hand. An empty `pane_layout` is the plain single view. A `pane_layout` nokkvi can't read keeps the panes as they are and says why, and a saved layout or rule it can't read is skipped.
+
+## Keys
+
+| Key | Action |
+| :-- | :----- |
+| `Ctrl + L` | Open or close the layout editor |
+| `Ctrl + Left` / `Right` / `Up` / `Down` | Move the keyboard to the pane on that side |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Show the next or previous tab of a pane |
+| `Escape` | Close the editor |
+
+`nokkvi focus-pane left|right|up|down` and `nokkvi pane-tab next|prev` do the same from the [command line](/guides/cli/#layout).

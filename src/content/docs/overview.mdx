@@ -13,9 +13,9 @@ Nokkvi is a desktop music client for [Navidrome](https://www.navidrome.org/). It
 
 Every screen shares the same three-part layout:
 
-- **Nav bar** — switches between views. The [`nav_layout`](/reference/config/#interface-settings) setting controls position: `top` (horizontal tabs, default), `side` (vertical sidebar), or `none` (no nav chrome — only the active page and player bar render).
-- **Main content area** — the active view.
-- **Player bar** — always visible at the bottom. Shows the current track, progress scrubber, playback controls, and volume.
+- **Nav bar**: switches between views. The [`nav_layout`](/reference/config/#interface-settings) setting controls position: `top` (horizontal tabs, default), `side` (vertical sidebar), or `none` (no nav chrome — only the active page and player bar render).
+- **Main content area**: the active view, or several views and panels side by side in a [pane layout](/guides/layout/).
+- **Player bar**: at the bottom by default, where a [pane layout](/guides/layout/#moving-the-bars) can move it. Shows the current track, progress scrubber, playback controls, and volume.
 
 ## Views
 
@@ -67,6 +67,11 @@ Press `/` in any browsable view to open the inline search bar. Nokkvi filters th
     title="Queue"
     description="Learn the playback queue, lyrics, Library Browser, and drag-to-queue workflow."
     href={link("/guides/queue/")}
+  />
+  <LinkCard
+    title="Pane Layout"
+    description="Split the window into panes: the queue beside the albums, the cover, lyrics and visualizer in panes of their own."
+    href={link("/guides/layout/")}
   />
   <LinkCard
     title="Harbour"

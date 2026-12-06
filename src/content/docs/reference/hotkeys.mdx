@@ -43,11 +43,13 @@ Switch between the different screens of the application.
 | Next Preset | `N` | [MilkDrop](/guides/milkdrop/): jump to another preset (only while MilkDrop is playing on screen) |
 | Previous Preset | `P` | MilkDrop: go back to the preset before this one |
 | Lock Preset | `Shift + M` | MilkDrop: keep the current preset until pressed again |
+| Choose Preset | `M` | MilkDrop: pick a preset from the full list |
 | Toggle Equalizer | `Q` | Open or close the equalizer |
 | Open Trawl | `t` | Open the [Trawl](/guides/trawl/) mix-builder modal (works in any view except Settings) |
 | Toggle Crossfade | `F` | Enable or disable gapless crossfading between tracks (enabling it turns off bit-perfect) |
 | Toggle Lyrics | `L` | Show or hide [lyrics](/guides/lyrics/) over the Queue cover art; in Auto, for the playing song only |
 | Toggle Bit-Perfect | `B` | Cycle bit-perfect output: off → strict → relaxed (turns off crossfade) |
+| Private Mode | `Ctrl + P` | Stop reporting what you play (scrobbles, play counts, now playing, Discord) until you turn it off or quit. See [Private Mode](/guides/navidrome/#private-mode) |
 | Seek Backward | `Left` | Jump back by the [Seek Step](/reference/config/#behavior-settings) (5s default, 1–60s). Hold to scrub — or step the focused [Trawl](/guides/trawl/#editing-the-controls-from-the-keyboard) control to its previous value |
 | Seek Forward | `Right` | Jump ahead by the Seek Step. Hold to scrub — or step the focused Trawl control to its next value |
 
@@ -68,6 +70,16 @@ The slot list is the scrollable item list in the center of each view.
 | Center on Playing | `Shift + C` | Scroll the list to the currently playing track |
 | Library Browser | `Ctrl + E` | Toggle the library browser panel alongside the Queue |
 
+## Layout
+
+For the [pane layout](/guides/layout/).
+
+| Action | Shortcut | Description |
+| :--- | :--- | :--- |
+| Edit Layout | `Ctrl + L` | Open or close the [layout editor](/guides/layout/) |
+| Focus Pane Left / Right / Up / Down | `Ctrl + Left` / `Right` / `Up` / `Down` | Move the keyboard to the pane on that side ([pane layouts](/guides/layout/)) |
+| Next / Previous Pane Tab | `Ctrl + Tab` / `Ctrl + Shift + Tab` | Show the next or previous tab of a pane that holds several panels |
+
 ## Item Actions
 
 | Action | Shortcut | Description |
@@ -82,6 +94,7 @@ The slot list is the scrollable item list in the center of each view.
 | Find Similar | `Shift + S` | Find songs similar to the currently playing track |
 | Top Songs | `Shift + T` | Show top songs for the playing track's artist |
 | Similar Artists | `Shift + R` | Open the [Similar Artists](/guides/artists/#similar-artists) popup for the focused item's artist. Press it again to close the popup |
+| Instant Mix | `Ctrl + M` | Replace the queue with a mix of songs like the focused item, or like the selection, and play it. See [Instant Mix](/guides/library-basics/#instant-mix) |
 | Move Track Up | `Shift + Up` | Move the focused queue track up by one position |
 | Move Track Down | `Shift + Down` | Move the focused queue track down by one position |
 | Save Queue as Playlist | `Ctrl + S` | Open the save-as-playlist dialog for the current queue |
@@ -103,7 +116,7 @@ The slot list is the scrollable item list in the center of each view.
 
 | Action | Shortcut | Notes |
 | :--- | :--- | :--- |
-| Escape / Back | `Escape` | Close overlays, clear search, or go back — **not rebindable** |
+| Escape / Back | `Escape` | Close overlays and the layout editor, clear search, or go back. **Not rebindable** |
 | Reset to Default | `Delete` | Reset the focused setting to its default value (Settings view only) — **not rebindable** |
 
 ## Media Keys and TV Remotes
@@ -233,11 +246,13 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Next Preset | `next_visualizer_preset` |
 | Previous Preset | `previous_visualizer_preset` |
 | Lock Preset | `toggle_visualizer_preset_lock` |
+| Choose Preset | `choose_visualizer_preset` |
 | Toggle Equalizer | `toggle_eq_modal` |
 | Open Trawl | `open_trawl` |
 | Toggle Crossfade | `toggle_crossfade` |
 | Toggle Lyrics | `toggle_lyrics` |
 | Toggle Bit-Perfect | `toggle_bit_perfect` |
+| Private Mode | `toggle_private_mode` |
 | Seek Backward | `seek_backward` |
 | Seek Forward | `seek_forward` |
 | Slot List Up | `slot_list_up` |
@@ -247,6 +262,13 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Focus Navigation | `focus_navigation` |
 | Shuffle Play | `shuffle_play` |
 | Library Browser | `toggle_browsing_panel` |
+| Edit Layout | `edit_layout` |
+| Focus Pane Left | `focus_pane_left` |
+| Focus Pane Right | `focus_pane_right` |
+| Focus Pane Up | `focus_pane_up` |
+| Focus Pane Down | `focus_pane_down` |
+| Next Pane Tab | `next_pane_tab` |
+| Previous Pane Tab | `prev_pane_tab` |
 | Center on Playing | `center_on_playing` |
 | Love / Unlove | `toggle_star` |
 | Add to Queue | `add_to_queue` |
@@ -259,6 +281,7 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Find Similar | `find_similar` |
 | Top Songs | `find_top_songs` |
 | Similar Artists | `similar_artists` |
+| Instant Mix | `instant_mix` |
 | Move Track Up | `move_track_up` |
 | Move Track Down | `move_track_down` |
 | Save Queue as Playlist | `save_queue_as_playlist` |

@@ -186,6 +186,7 @@ export default defineConfig({
         {
           label: "Guides",
           items: [
+            { label: "Pane Layout", slug: "guides/layout" },
             { label: "Trawl (mix builder)", slug: "guides/trawl" },
             { label: "Smart Playlists", slug: "guides/smart-playlists" },
             { label: "Multi-library filter", slug: "guides/multi-library" },
@@ -197,6 +198,7 @@ export default defineConfig({
             { label: "MilkDrop", slug: "guides/milkdrop" },
             { label: "Customizing Themes", slug: "guides/theming" },
             { label: "Media Controls (MPRIS)", slug: "guides/mpris" },
+            { label: "Desktop Notifications", slug: "guides/notifications" },
             { label: "Discord Status", slug: "guides/discord" },
             { label: "Command Line (nokkvi CLI)", slug: "guides/cli" },
           ],

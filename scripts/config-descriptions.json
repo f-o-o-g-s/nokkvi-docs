@@ -90,7 +90,7 @@
     "description": "What the auto-hide toolbar shows while collapsed. Options: `hairline` (a thin sliver with an optional accent grip — hover to reveal), `hidden` (nothing; the list reclaims the space, but flicking the mouse to the top edge or using a sort/search hotkey still reveals it), `count_strip` (a slim strip echoing the current sort and item count, without controls; in the Queue it also leads with the playing playlist's cover and name). Only applies when `autohide_toolbar` is on."
   },
   "autohide_toolbar": {
-    "description": "Auto-hide the view-header toolbar (sort and search controls) to a thin line until you hover it or use a sort/search shortcut."
+    "description": "Auto-hide the view-header toolbar (sort and search controls) to a thin line until you hover it or use a sort/search shortcut. No effect under `toolbar_style = \"compact\"`."
   },
   "autohide_toolbar_grip": {
     "description": "Show a centered accent grip bar on the collapsed `hairline` sliver. Only applies when `autohide_toolbar` is on and `autohide_collapsed_appearance = \"hairline\"`."
@@ -106,6 +106,9 @@
   },
   "close_to_tray": {
     "description": "When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on."
+  },
+  "cover_pane_fit": {
+    "description": "How Cover and Now Playing panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in the cover pane's right-click menu."
   },
   "crossfade_album_gapless": {
     "description": "When enabled, consecutive tracks from the same album play gapless so authored segues stay tight. Crossfade still applies between different albums, on shuffle, and on compilations."
@@ -144,7 +147,7 @@
     "description": "Build the visualizer gradient from the playing cover's colors (up to four of its hues) instead of the theme's `bar_gradient_colors` / `peak_gradient_colors`. Applies to `bars`, `lines`, `scope`, and Nokkvi's own MilkDrop presets. Independent of `dynamic_accent`. See [Colors from the album art](/guides/theming/#colors-from-the-album-art)."
   },
   "enter_behavior": {
-    "description": "Action when pressing `Enter` on a song. Options: `play_all` (replace queue with the current view), `play_single` (replace queue with just this track), `append_and_play` (add to queue and play)."
+    "description": "What `Enter` or a click on the highlighted row does in the library views (not the Queue). Options: `play_all` (replace the queue with the current list and start at that song), `play_single` (replace the queue with just this song), `append_and_play` (keep the queue, add the item and play it). In Settings it's **General → Enter / Click Behavior**."
   },
   "enter_shuffle": {
     "description": "When enabled, pressing `Enter` (or clicking) to play a collection starts it in a fresh random order instead of list order. `Ctrl + Enter` forces a one-shot shuffle regardless of this setting."
@@ -221,6 +224,9 @@
   "icon_set": {
     "description": "Which icon family the UI renders its glyphs from. Options: `phosphor` (default — Phosphor glyphs at Regular weight, with the transport and rating glyphs forced to Fill so the play button and stars stay solid), `lucide` (the original thin stroked outlines the app first shipped)."
   },
+  "layout_rules": {
+    "description": "Saved layouts the window's size switches to, one `\"<conditions>: <name>\"` string each, such as `\"w<=900: Narrow\"`. Conditions: `w` or `h` with `<=`, `<`, `>=` or `>` and a size in pixels, `portrait`, `landscape`, joined with `&`. The first rule that holds wins. See [Layout rules](/guides/layout/#layout-rules)."
+  },
   "library_page_size": {
     "description": "How many items to fetch per request. Options: `small` (100), `default` (500), `large` (1000), `massive` (5000)."
   },
@@ -229,6 +235,9 @@
   },
   "local_music_path": {
     "description": "Absolute path to your local music library. If set, Nokkvi will try to open files directly (for things like \"Show in File Manager\")."
+  },
+  "lock_pane_sizes": {
+    "description": "Let the gaps between panes resize them only while the layout editor is open. Off: drag a gap at any time."
   },
   "love_change_notification_enabled": {
     "description": "Whether to fire a desktop notification when a track is loved/unloved via the love hotkey or the `nokkvi love` IPC verb (default false)."
@@ -249,22 +258,28 @@
     "description": "How the active line lights up when the lyrics carry word timing (TTML or enhanced LRC). Options: `sweep` (the accent floods each word left to right as it is sung, karaoke-style), `word` (each word lights up whole as its moment comes), `off` (the whole line in accent). Line-synced and plain lyrics look the same whichever you pick."
   },
   "mini_player_seekbar_style": {
-    "description": "How the mini player's seek bar is drawn, kept separate from `seekbar_style`. Same options; the default `capsule` puts the times, format and bitrate inside the bar, and every other style puts them beside it. Only applies when `track_info_display = \"mini_player\"`."
+    "description": "How the mini player's seek bar is drawn, kept separate from `seekbar_style`. Same options; the default `capsule` puts the times, format and bitrate inside the bar, and every other style puts them beside it. Only applies when `player_bar_style = \"mini_player\"`."
   },
   "mini_player_show_artwork": {
-    "description": "Show the album cover at the left of the mini-player bar. Off starts the title, artist and album at the left edge, lined up with the elapsed time above them. Only applies when `track_info_display = \"mini_player\"`."
+    "description": "Show the album cover at the left of the mini-player bar. Off starts the title, artist and album at the left edge, lined up with the elapsed time above them. Only applies when `player_bar_style = \"mini_player\"`."
   },
   "mini_player_show_modes": {
-    "description": "Show the playback-mode toggles (repeat, shuffle, consume, EQ, sound effects, crossfade, bit-perfect, visualizer, lyrics) and their kebab (⋮) overflow in the mini-player bar. Only applies when `track_info_display = \"mini_player\"`."
+    "description": "Show the playback-mode toggles (repeat, shuffle, consume, autoplay, EQ, sound effects, crossfade, bit-perfect, visualizer, lyrics) and their kebab (⋮) overflow in the mini-player bar. Only applies when `player_bar_style = \"mini_player\"`."
   },
   "mini_player_show_volume": {
-    "description": "Show the volume control in the mini-player bar. Only applies when `track_info_display = \"mini_player\"`."
+    "description": "Show the volume control in the mini-player bar. Only applies when `player_bar_style = \"mini_player\"`."
   },
   "nav_display_mode": {
     "description": "Content of tabs. Options: `text_only`, `text_and_icons`, `icons_only`."
   },
+  "nav_hidden_items": {
+    "description": "Tabs and buttons hidden from the top bar, the sidebar and a Navigation pane. Keys: the tab keys of `nav_tab_order`, plus `harbour` (the Harbour button) and `libraries` (the library picker). A hidden tab keeps its place in `nav_tab_order` and its view still opens from its hotkey. The app menu button can't be hidden. Set from **Settings → Interface → Visible Tabs** and **Visible Buttons**, or an item's right-click menu."
+  },
   "nav_layout": {
     "description": "Placement of view tabs. Options: `top` (horizontal bar), `side` (vertical sidebar), `none` (hidden — only the active view and player bar render)."
+  },
+  "nav_menu_at_end": {
+    "description": "Put the app menu button at the right end of the top bar, or the bottom of the sidebar, instead of the start. Also **Move to Other End** in the button's right-click menu."
   },
   "nav_tab_order": {
     "description": "The order of the view tabs in the top bar and sidebar, set by dragging a tab. Keys: `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radio`. Unknown keys are dropped and missing tabs go last; empty is the built-in order. See [Navigation tabs](/guides/library-basics/#navigation-tabs)."
@@ -272,8 +287,23 @@
   "normalization_level": {
     "description": "AGC target level (linear amplitude, not LUFS). Options: `quiet` (0.6), `normal` (1.0), `loud` (1.4). Applies only when `volume_normalization_mode = \"agc\"`."
   },
+  "number_keys_follow_tab_order": {
+    "description": "`1` to `7` open the tab in that place of the order shown instead of a fixed view. A number bound to something other than a tab keeps it, and a tab on any other key keeps that key."
+  },
   "opacity_gradient": {
     "description": "Apply a subtle opacity fade to items that are not in the center of the list."
+  },
+  "pane_layout": {
+    "description": "Your pane layout as a written spec, such as `\"row(60, main, queue)\"`. Empty is the plain single view. Written by the layout editor and `nokkvi layout`, and read back at every launch, so it can be edited by hand. See [Pane Layout](/guides/layout/#writing-a-layout-by-hand)."
+  },
+  "player_bar_menu_modes": {
+    "description": "Mode buttons kept off the player bar and in its overflow (⋮) menu only, where they still show their state and toggle. Keys: `shuffle`, `repeat`, `consume`, `autoplay`, `crossfade`, `bit_perfect`, `eq`, `visualizer`, `sfx`, `lyrics`. Set from **Settings → Interface → Player Bar → Queue Mode Buttons** and **Audio Mode Buttons**."
+  },
+  "player_bar_show_active_modes": {
+    "description": "Bring a mode button listed in `player_bar_menu_modes` back to the player bar while its mode is on. Off: it stays in the overflow menu, whose button shows a dot while a mode in it is on."
+  },
+  "player_bar_style": {
+    "description": "The player bar's shape. Options: `standard` (the transport, the seek bar, the mode buttons and the volume in one row), `mini_player` (a cover with the title, artist and album beside the transport, and the seek bar across the top). The mini player names the song itself, so a `track_info_display` set to the player bar shows no strip with it. See [Mini player](/reference/track-info-display/#mini-player)."
   },
   "playlists_artwork_overlay": {
     "description": "Show a text overlay on the large artwork panel in the Playlists view."
@@ -401,6 +431,9 @@
   "rounded_mode": {
     "description": "Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat)."
   },
+  "saved_layouts": {
+    "description": "Layouts kept under a name, one `\"<name>: <spec>\"` string each, such as `\"Desk: row(60, main, queue)\"`. Up to 24. An entry that can't be read is skipped. See [Saved layouts](/guides/layout/#saved-layouts)."
+  },
   "scrobble_threshold": {
     "description": "Portion of the track you must actually listen to before a scrobble fires (0.25 to 0.90). A scrobble also fires after 4 minutes of listening regardless of this value — whichever comes first."
   },
@@ -414,7 +447,7 @@
     "description": "Seconds the Seek Backward / Seek Forward keys jump (1 to 60). 1s is a fine nudge; 60s leaps through a long mix."
   },
   "seekbar_style": {
-    "description": "How the player bar draws its seek bar, in every metadata strip mode except `mini_player`. Options: `classic` (a track with a drag handle), `line` (a thin track that thickens and shows its handle under the cursor), `capsule` (a solid block with the times inside), `cells` (a row of blocks), `waveform` (the song's shape, worked out once per song in the background and saved; draws `line` until it is ready, and always for radio). Every style but `classic` shows the time under the cursor. See [Seek bar styles](/guides/library-basics/#seek-bar-styles)."
+    "description": "How the player bar draws its seek bar, in the `standard` player bar style. Options: `classic` (a track with a drag handle), `line` (a thin track that thickens and shows its handle under the cursor), `capsule` (a solid block with the times inside), `cells` (a row of blocks), `waveform` (the song's shape, worked out once per song in the background and saved; draws `line` until it is ready, and always for radio). Every style but `classic` shows the time under the cursor. See [Seek bar styles](/guides/library-basics/#seek-bar-styles)."
   },
   "server_url": {
     "description": "The full URL of your Navidrome server (e.g., `https://music.example.com`)."
@@ -463,6 +496,9 @@
   },
   "smooth_track_starts": {
     "description": "Ramp up the first ~20 ms of each track to remove the click when a skip or seek lands mid-waveform. Off restores an instant onset. Bit-perfect streams always start instantly."
+  },
+  "song_change_notification": {
+    "description": "Show a desktop notification with the cover when a new song starts. Options: `off`, `when_unfocused` (only while another window has the focus, or nokkvi is closed to the tray), `always`. Never in Private Mode. See [Song change notification](/guides/notifications/#song-change-notification)."
   },
   "songs_artwork_overlay": {
     "description": "Show a text overlay on the large artwork panel in the Songs view."
@@ -548,11 +584,14 @@
   "theater_window_fullscreen": {
     "description": "When `true`, entering Theater Mode also makes the window fullscreen and leaving restores the previous window mode. When `false`, only the layout changes."
   },
+  "toolbar_style": {
+    "description": "How the sort and search bar above each list is drawn. Options: `full` (the tall bar), `compact` (a one-line strip with the same controls, which never changes height). Under `compact` the `autohide_*` keys have no effect. See [Compact toolbar](/guides/library-basics/#compact-toolbar)."
+  },
   "track_artwork": {
     "description": "Which cover songs show in the queue, song lists and on the now-playing panels. Options: `album_cover` (the album's cover), `own_cover` (the art embedded in each song's file, or the album's when a file has none; fetched once per track). See [Track artwork](/guides/artwork/#track-artwork)."
   },
   "track_info_display": {
-    "description": "Placement of the metadata strip. Options: `off`, `player_bar` (24 px strip in the player bar, below the transport row), `player_bar_above` (the same strip in the player bar, above the transport row), `top_bar` (merged into the right side of the nav row in top-nav layout; sits as its own row above the slot list in side-nav / no-nav), `top_bar_under` (its own row directly below the top nav bar; falls back to `top_bar` in side-nav / no-nav layouts), `mini_player` (artwork + title/artist/album column inside the player bar; auto-hides when the artwork/metadata column can no longer fit beside the transport controls — the exact width depends on which mini-player controls are enabled, the nav layout, and `rounded_mode`)."
+    "description": "Placement of the metadata strip. Options: `off`, `player_bar` (24 px strip in the player bar, below the transport row), `player_bar_above` (the same strip in the player bar, above the transport row), `top_bar` (merged into the right side of the nav row in top-nav layout; sits as its own row above the slot list in side-nav / no-nav), `top_bar_under` (its own row directly below the top nav bar; falls back to `top_bar` in side-nav / no-nav layouts). A `mini_player` value from an older config becomes `player_bar_style = \"mini_player\"` with no strip. While a pane of the [layout](/guides/layout/) shows the Metadata Strip, no bar carries it."
   },
   "username": {
     "description": "Your Navidrome username."
