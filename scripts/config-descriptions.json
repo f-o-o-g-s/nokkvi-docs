@@ -1,6 +1,6 @@
 {
   "albums_artwork_overlay": {
-    "description": "Show a text overlay on the large artwork panel in the Albums view."
+    "description": "Show a text overlay on the large artwork column in the Albums view."
   },
   "albums_ascending": {
     "description": "Ascending order in the Albums view."
@@ -30,7 +30,7 @@
     "description": "Sort mode for the Albums view."
   },
   "artists_artwork_overlay": {
-    "description": "Show a text overlay on the large artwork panel in the Artists view."
+    "description": "Show a text overlay on the large artwork column in the Artists view."
   },
   "artists_ascending": {
     "description": "Ascending order in the Artists view."
@@ -66,7 +66,7 @@
     "description": "Max artwork size in `auto` mode, as a fraction of the window's short axis (0.30–0.70)."
   },
   "artwork_column_mode": {
-    "description": "Visibility and sizing of the large artwork panel shown alongside list views. Options: `auto` (beside the list, a square as tall as the window; auto-hides when the slot list would have less than 800px), `always_native` (user-defined width; image stays square and letterboxed vertically), `always_stretched` (user-defined width; image fills the column non-square per `artwork_column_stretch_fit`), `always_vertical_native` (user-defined height; artwork stacked above the slot list, stays square), `always_vertical_stretched` (user-defined height; artwork stacked above the slot list, fills the rect via `artwork_column_stretch_fit`), `never` (column hidden everywhere)."
+    "description": "Visibility and sizing of the large artwork column shown alongside list views. Options: `auto` (beside the list, a square as tall as the window; auto-hides when the slot list would have less than 800px), `always_native` (user-defined width; image stays square and letterboxed vertically), `always_stretched` (user-defined width; image fills the column non-square per `artwork_column_stretch_fit`), `always_vertical_native` (user-defined height; artwork stacked above the slot list, stays square), `always_vertical_stretched` (user-defined height; artwork stacked above the slot list, fills the rect via `artwork_column_stretch_fit`), `never` (column hidden everywhere)."
   },
   "artwork_column_stretch_fit": {
     "description": "Fit mode used when `artwork_column_mode = \"always_stretched\"`. Options: `cover` (preserve aspect ratio, crop to fill), `fill` (true stretch — distorts album art). Ignored in other modes."
@@ -108,7 +108,7 @@
     "description": "When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on."
   },
   "cover_pane_fit": {
-    "description": "How Cover and Now Playing panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in the cover pane's right-click menu."
+    "description": "How Cover, Now Playing and Artwork panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in the cover pane's right-click menu."
   },
   "crossfade_album_gapless": {
     "description": "When enabled, consecutive tracks from the same album play gapless so authored segues stay tight. Crossfade still applies between different albums, on shuffle, and on compilations."
@@ -306,7 +306,7 @@
     "description": "The player bar's shape. Options: `standard` (the transport, the seek bar, the mode buttons and the volume in one row), `mini_player` (a cover with the title, artist and album beside the transport, and the seek bar across the top). The mini player names the song itself, so a `track_info_display` set to the player bar shows no strip with it. See [Mini player](/reference/track-info-display/#mini-player)."
   },
   "playlists_artwork_overlay": {
-    "description": "Show a text overlay on the large artwork panel in the Playlists view."
+    "description": "Show a text overlay on the large artwork column in the Playlists view."
   },
   "playlists_ascending": {
     "description": "Ascending order in the Playlists view."
@@ -501,7 +501,7 @@
     "description": "Show a desktop notification with the cover when a new song starts. Options: `off`, `when_unfocused` (only while another window has the focus, or nokkvi is closed to the tray), `always`. Never in Private Mode. See [Song change notification](/guides/notifications/#song-change-notification)."
   },
   "songs_artwork_overlay": {
-    "description": "Show a text overlay on the large artwork panel in the Songs view."
+    "description": "Show a text overlay on the large artwork column in the Songs view."
   },
   "songs_ascending": {
     "description": "Ascending order in the Songs view."

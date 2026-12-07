@@ -5,11 +5,11 @@ description: Where Nokkvi shows the now-playing metadata strip, and the mini pla
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The now-playing **metadata strip** (title, artist, album, and the track's format) can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the bottom player bar's controls; the others move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout.
+The now-playing **metadata strip** (title, artist, album, and the track's format) can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the bottom player bar's controls; the others move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout, and a **Track Info** pane shows the playing song's title, artist, album and format at the pane's size, with the song's details below them in a taller pane.
 
 <Tabs syncKey="track-info-display">
   <TabItem label="Player Bar Above">
-    The metadata sits as a strip in the bottom player bar, on top of the transport row, between the list and the controls. Beside the artwork column it's as wide as the player bar: the list's width.
+    The metadata sits as a strip in the bottom player bar, on top of the transport row, between the list and the controls. Beside the artwork column (when one view fills the window) it's as wide as the player bar: the list's width.
 
     ![Metadata strip above the transport row in the bottom player bar](../../../assets/track-info-player-bar-above.webp)
   </TabItem>
@@ -24,7 +24,7 @@ The now-playing **metadata strip** (title, artist, album, and the track's format
     ![Metadata merged into the top navigation row, to the right of the view tabs](../../../assets/track-info-top-bar.webp)
   </TabItem>
   <TabItem label="Top Bar Under">
-    The metadata gets its own row directly beneath the top navigation bar, as wide as the nav bar: beside the artwork column, that's the list's width.
+    The metadata gets its own row directly beneath the top navigation bar, as wide as the nav bar: beside the artwork column (when one view fills the window), that's the list's width.
 
     ![Metadata as its own row beneath the top navigation bar](../../../assets/track-info-top-bar-under.webp)
   </TabItem>
@@ -51,7 +51,7 @@ The scrub has its own [seek bar style](/guides/library-basics/#seek-bar-styles) 
 
 Hide the cover, the volume slider or the mode toggles independently under **Settings → Interface → Player Bar → Visible Controls** (shown while the mini player is the active style), or with [`mini_player_show_artwork`](/reference/config/#interface-settings), [`mini_player_show_volume`](/reference/config/#interface-settings) and [`mini_player_show_modes`](/reference/config/#interface-settings).
 
-The mini player suits a layout without the [artwork panel](/guides/artwork/#the-artwork-panel) (`artwork_column_mode = "never"`): its thumbnail keeps the playing album's cover in sight on every view. With the artwork panel and the list thumbnails already showing the cover, turn the thumbnail off: the title, artist and album then start at the left edge, lined up with the elapsed time above them.
+The mini player suits a layout without the [artwork column](/guides/artwork/#the-artwork-column) (`artwork_column_mode = "never"`): its thumbnail keeps the playing album's cover in sight on every view. In a [pane layout](/guides/layout/), a Cover or Now Playing pane does the same at any size. With the artwork column and the list thumbnails already showing the cover, turn the thumbnail off: the title, artist and album then start at the left edge, lined up with the elapsed time above them.
 
 ![Mini player with the cover hidden: title, artist and album at the left edge, under the elapsed time](../../../assets/track-info-mini-player-no-artwork.webp)
 

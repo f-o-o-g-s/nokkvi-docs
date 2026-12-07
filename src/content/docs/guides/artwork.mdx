@@ -9,7 +9,7 @@ Nokkvi uses a **server-only artwork pipeline** — images are fetched directly f
 
 ## How Artwork Works
 
-When an album comes into view, Nokkvi fetches the image directly from your Navidrome server and decodes it into a GPU texture handle. Two in-memory LRU caches keep recent images warm: a **thumbnail cache** holds up to **1024** slot-row thumbnails, and a **panel cache** holds up to **200** full-size images for the large artwork panel. Browsing a section of your library you visited recently has zero network overhead.
+When an album comes into view, Nokkvi fetches the image directly from your Navidrome server and decodes it into a GPU texture handle. Two in-memory LRU caches keep recent images warm: a **thumbnail cache** holds up to **1024** slot-row thumbnails, and a **panel cache** holds up to **200** full-size images for the large artwork column. Browsing a section of your library you visited recently has zero network overhead.
 
 Thumbnails in list views are populated around the visible viewport — items well outside the visible area aren't pre-loaded.
 
@@ -27,17 +27,21 @@ A 0.64 server describes each album, artist, and playlist cover alongside the row
 
 Older servers still work: they version covers by the entity's `updated_at` instead, show no preview or tint, and fall back to the manual [Refresh Artwork](#updating-artwork).
 
-## The Artwork Panel
+## The Artwork Column
 
-The large artwork panel sits alongside most library views — Albums, Songs, Queue, Artists, Genres, Playlists, Radios, and the Similar tab in the Library Browser (it also appears in the playlist editor). It shows the cover for whichever row is centered, falling back to a 3×3 collage in Genres or Playlists when the focused item spans multiple albums. On the Radios view it shows the [station's artwork](/guides/radio/#artwork).
+The large artwork column sits alongside most library views — Albums, Songs, Queue, Artists, Genres, Playlists, Radios, and the Similar tab in the Library Browser (it also appears in the playlist editor). It shows the cover for whichever row is centered, falling back to a 3×3 collage in Genres or Playlists when the focused item spans multiple albums. On the Radios view it shows the [station's artwork](/guides/radio/#artwork).
 
 A playlist's own cover can be set or reset from the [editor's edit-bar thumbnail](/guides/playlists/#the-cover) once the playlist has been saved.
+
+In a [pane layout](/guides/layout/), the panel can move into an **Artwork pane** of its own. The pane shows what the view you're in would show beside its list, and while it's on screen the views in the other panes leave their own column out. It sizes the cover by **Cover Pane Fit** instead of the modes below, and can be [kept square](/guides/layout/#pixel-sizes-and-square-panes). Its right-click menu has the same **Refresh Artwork** as the column. See [Panels](/guides/layout/#panels).
+
+![The Albums view with Lonerism centered, the queue playing Currents beside it, and an Artwork pane on the right showing Lonerism's cover and details](../../../assets/layout-artwork.webp)
 
 <Tabs syncKey="artwork-layout">
   <TabItem label="Horizontal">
     Artwork sits beside the slot list. Used by `always_native`, `always_stretched`, and `auto` on wide windows.
 
-    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player bar sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). The Library Browser's split view keeps them full width.
+    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player bar sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). The Library Browser's split view keeps them full width. This is only when one view fills the window: in a pane layout the column stays inside its pane, and the bars keep their docked width.
 
     ![Horizontal artwork layout: square cover beside the slot list](../../../assets/artwork-panel-horizontal.webp)
   </TabItem>
@@ -52,7 +56,7 @@ How it sizes and whether it shows up is controlled by [`artwork_column_mode`](/r
 
 | Mode | Behavior |
 | :--- | :------- |
-| `auto` *(default)* | Beside the slot list, the artwork is a square as tall as the window. Hides when the remaining slot-list width would drop below 800 px. On tall windows, artwork stacks vertically above the slot list instead — sized edge-to-edge to the window width (capped at 1000 px). Here `artwork_auto_max_pct` × window height acts as a threshold: the vertical panel only appears when that value is at least the window width (otherwise it would letterbox, so it stays hidden). It also hides when fewer than 400 px of height would remain below it. |
+| `auto` *(default)* | Beside the slot list, the artwork is a square as tall as the window. Hides when the remaining slot-list width would drop below 800 px. On tall windows, artwork stacks vertically above the slot list instead — sized edge-to-edge to the window width (capped at 1000 px). Here `artwork_auto_max_pct` × window height acts as a threshold: the vertical panel only appears when that value is at least the window width (otherwise it would letterbox, so it stays hidden). It also hides when fewer than 400 px of height would remain below it. In a pane of a [pane layout](/guides/layout/), it measures the pane instead of the window, and only ever sits beside the list, never above it. |
 | `always_native` | Always visible at a fixed fraction of window width. The image stays square and letterboxes vertically if the column is taller than wide. |
 | `always_stretched` | Always visible at a fixed fraction of window width. The image fills the column non-square per [`artwork_column_stretch_fit`](/reference/config/#artwork-column) — `cover` crops to fit, `fill` distorts. |
 | `always_vertical_native` | Always visible; artwork stacked above the slot list at a fixed fraction of window height. The image stays square, letterboxed horizontally as needed. |
@@ -122,6 +126,6 @@ Leave this at its default of `false`. Turning it on makes Navidrome encode every
 
 ## Updating Artwork
 
-If you update a cover in Navidrome and want Nokkvi to reflect the change, right-click the artwork panel in the Albums, Songs, or Queue view and select **Refresh Artwork**. This evicts the cached image and fetches the latest version from the server. On **Navidrome 0.64+** you rarely need it — a replaced cover [shows up by itself](#on-navidrome-064) the next time the row comes into view.
+If you update a cover in Navidrome and want Nokkvi to reflect the change, right-click the artwork column in the Albums, Songs, or Queue view (or an Artwork, Cover or Now Playing pane) and select **Refresh Artwork**. This evicts the cached image and fetches the latest version from the server. On **Navidrome 0.64+** you rarely need it — a replaced cover [shows up by itself](#on-navidrome-064) the next time the row comes into view.
 
 Radio stations work differently — right-click a station in the [Radios list](/guides/radio/#artwork) and choose **Refresh Artwork** to forget its remembered stream art and re-capture it.

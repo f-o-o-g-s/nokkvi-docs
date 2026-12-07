@@ -33,6 +33,8 @@ The two interact in one place: with `enter_shuffle` on, activating a *specific* 
 
 While on the Queue view, press `Ctrl + E` to open the **Library Browser** — a side panel with tabs for Songs, Albums, Artists, Genres, and Similar. You can drag tracks from the Library Browser and drop them into the queue at a specific position; a drop indicator shows where they'll land.
 
+In a [pane layout](/guides/layout/), click the queue's pane first. The browser splits that pane, or fills the window while the pane is narrow, and leaves out any tab whose view already has a pane.
+
 ## Similar Songs and Top Songs
 
 Nokkvi can ask your Navidrome server for recommendations powered by Last.fm. Triggering either feature automatically switches to the Queue view and opens the Library Browser on the **Similar** tab.
@@ -146,7 +148,7 @@ All four do nothing while a [radio station](/guides/radio/) plays.
 
 ### Autoplay
 
-Autoplay keeps the queue from running dry. It's off by default. Turn it on with the infinity button in the player bar (it sits right after Consume, or in the ⋮ menu on a narrow window), the `A` key, `nokkvi autoplay`, or **Settings → Playback → Autoplay**.
+Autoplay keeps the queue from running dry. It's off by default. Turn it on with the infinity button in the player bar (it sits right after Consume, or in the ⋮ menu on a narrow bar or when it's off under **Queue Mode Buttons**), the `A` key, `nokkvi autoplay`, or **Settings → Playback → Autoplay**.
 
 **When it adds.** While a queue song is playing or paused and at most one song is left after it, Autoplay adds 10 songs to the end of the queue. It checks all the time, so it doesn't matter how the queue got short: a song ending, you removing rows, or turning Autoplay on near the end. A stopped queue asks for nothing, and neither does one still loading a big Songs play.
 
@@ -164,8 +166,8 @@ Autoplay keeps the queue from running dry. It's off by default. Turn it on with 
 
 **When nothing turns up**, a toast says *Autoplay found nothing new to add* and it tries again 30 seconds later, up to three more times for the same song, then waits for the next one.
 
-## Artwork panel
+## Artwork column
 
-The right-hand artwork panel shows the cover for the now-playing track. Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-panel). In a [pane layout](/guides/layout/#panels), a queue beside other panes is the list alone; put a Cover, Lyrics or Now Playing pane beside it instead.
+The right-hand artwork column shows the cover for the now-playing track. Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-column). In a [pane layout](/guides/layout/#panels), a queue beside other panes is the list alone; put a Now Playing pane beside it instead, or Cover, Lyrics and Visualizer panes of their own. An Artwork pane works too: it shows the playing song while the Queue has the keyboard, and the centered album or artist when you move to another view.
 
 This cover is also where [lyrics](/guides/lyrics/) display when Lyrics is On (or Auto, for songs that have them), synced ones following the track line by line and plain ones drifting with playback — and where the over-cover [visualizer](/reference/visualizer/) draws. All three coexist: the visualizer keeps playing beneath the words.

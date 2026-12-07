@@ -1,11 +1,11 @@
 ---
 title: Lyrics
-description: Lyrics over the Queue cover art — synced and plain, where they come from, how to add your own, and how they stay readable.
+description: Lyrics over the playing cover, on the Queue, in Theater Mode or in a pane of their own. Synced and plain, where they come from, how to add your own, and how they stay readable.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Nokkvi shows lyrics over the Queue view's cover art. **Synced** lyrics follow the playing track line by line. **Plain** (untimed) lyrics from your server display too, drifting with playback instead of pretending to a timing they don't have. Nothing is faked either way.
+Nokkvi shows lyrics over the playing song's cover: on the Queue view, in Theater Mode, and in a [pane layout](/guides/layout/)'s Lyrics pane. **Synced** lyrics follow the playing track line by line. **Plain** (untimed) lyrics from your server display too, drifting with playback instead of pretending to a timing they don't have. Nothing is faked either way.
 
 ## Turning it on
 
@@ -13,19 +13,25 @@ Lyrics are off by default. The **Lyrics** row under Settings → Playback, right
 
 - **Off**: no lyrics, and nothing is looked up.
 - **On**: lyrics over the cover for every song. A song without lyrics shows "No lyrics for this track".
-- **Auto**: lyrics only for songs that have them. Every song you play while the Queue or Theater Mode is open is looked up, and the cover stays plain until a song's lyrics turn up, so a song without any never shows an empty overlay.
+- **Auto**: lyrics only for songs that have them. Every song you play while lyrics have somewhere to show (see [where lyrics show](#where-lyrics-show)) is looked up, and the cover stays plain until a song's lyrics turn up, so a song without any never shows an empty overlay.
 
 Two quicker switches sit outside Settings:
 
-- **The player bar**: the Lyrics toggle (captions icon) sits rightmost in the mode-toggle row, next to the visualizer. It's the first control to fold into the ⋮ overflow when the window narrows.
+- **The player bar**: the Lyrics toggle (captions icon) sits rightmost in the mode-toggle row, next to the visualizer. It's the first control to fold into the ⋮ overflow when the window narrows. It also moves there when it's off under **Audio Mode Buttons**.
 - **The `L` hotkey**: [Toggle Lyrics](/reference/hotkeys/#playback).
 
 In Off and On they flip between the two. In Auto they leave the setting alone and act on the playing song only: they hide lyrics Auto is showing, or show the "No lyrics" overlay on a song without any, and the next song is Auto's call again. The button is lit while lyrics are on screen.
 
 The choice is saved as [`lyrics_enabled`](/reference/config/#playback-settings) in `config.toml` (`false`, `true` or `"auto"`), so it survives restarts.
 
-<Aside type="note" title="Queue and Theater Mode only">
-  Lyrics render on the Queue view's now-playing cover and in [Theater Mode](/guides/theater-mode/), where the text grows with the window. During [radio](/guides/radio/) playback the toggle is inert — stream titles don't carry enough metadata to match a sheet against.
+## Where lyrics show
+
+Lyrics render on the Queue view's now-playing cover and in [Theater Mode](/guides/theater-mode/), where the text grows with the window. In a [pane layout](/guides/layout/#panels) they show in one place at a time: a **Lyrics** pane if there is one, else a **Now Playing** pane, else an **Artwork** pane while it shows the playing song, else the Queue's cover. A Queue in a pane beside other panes is the list alone, so put one of those panes beside it to keep the lyrics on screen.
+
+A Lyrics pane sits over the frosted cover. Beside a Cover or Now Playing pane, which already show the cover, it drops the cover for a plain backdrop. Right-click a Lyrics pane for its [alignment](#alignment), word highlight and [cover blur](#cover-blur).
+
+<Aside type="note" title="Not on radio">
+  During [radio](/guides/radio/) playback the toggle is inert. Stream titles don't carry enough metadata to match a sheet against.
 </Aside>
 
 ## Where lyrics come from
@@ -104,7 +110,7 @@ The blur is computed once per track on a downscaled copy and cached — it's a o
 
 ## Alignment
 
-**Lyrics: Alignment** (Settings → Playback) sets where the lines sit across the cover, on the Queue and in Theater Mode alike. Set [`lyrics_alignment`](/reference/config/#playback-settings):
+**Lyrics: Alignment** (Settings → Playback) sets where the lines sit across the cover, wherever the lyrics show. Set [`lyrics_alignment`](/reference/config/#playback-settings):
 
 | Value | Lines |
 | :---- | :---- |

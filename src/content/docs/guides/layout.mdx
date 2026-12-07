@@ -9,6 +9,25 @@ Out of the box nokkvi shows one view at a time. The layout editor splits the win
 
 ![A layout with the cover over the queue on the left, the Artists view in the middle, the lyrics on the right and the visualizer along the bottom](../../../assets/layout-stage.webp)
 
+## Quick start
+
+1. Press `Ctrl + L`.
+2. Click **Queue Sidebar** in the bar along the top.
+3. Drag the gap between the two panes to taste, then press **Done**.
+
+The same from a terminal: `nokkvi layout queue-side`. To go back to one view, pick **Classic** or run `nokkvi layout classic`. For more starting points, see [Recipes](#recipes).
+
+<Aside type="note" title="Coming from the single view">
+Nothing changes until you open the editor: the default layout is **Classic**, one view as before. Once the Queue shares the window with other panes, it shows the list alone, and its cover, lyrics and visualizer move to panes of their own.
+</Aside>
+
+The words this page uses:
+
+- A **pane** is a rectangle of the window.
+- A **panel** is what a pane shows: a view such as Albums, or something like Cover or Lyrics.
+- The **main view** is the pane that follows the nav tabs. A **pinned** view stays put.
+- The **bars** are the player bar and the navigation. They **dock** on an edge of the window or of a pane.
+
 ## Opening the editor
 
 - `Ctrl + L`
@@ -37,19 +56,34 @@ The editor's bar starts with your [saved layouts](#saved-layouts), then the buil
 
 The key is what `nokkvi layout` takes, as in `nokkvi layout stage`.
 
+## Recipes
+
+Paste a line into a terminal while nokkvi runs, and keep the single quotes. Then `nokkvi layout 'save Desk'` keeps it under a name. Each line is a [written layout](#writing-a-layout-by-hand), so you can tweak the numbers.
+
+```sh
+# The queue beside the library
+nokkvi layout 'row(66, main, queue)'
+# The queue with its cover back, above it
+nokkvi layout 'row(60, main, col(55, now-playing, queue))'
+# A big cover with the lyrics under it, beside the library
+nokkvi layout 'row(-square, main, col(55, cover, lyrics))'
+# One artwork column for every view, beside the queue
+nokkvi layout 'row(-square, row(55, main, queue), artwork)'
+# Lyrics, cover and visualizer as tabs over the queue
+nokkvi layout 'row(60, main, col(50, tabs(*lyrics, cover, visualizer), queue))'
+# The visualizer along the bottom
+nokkvi layout 'col(80, main, visualizer)'
+# The player bar at the top
+nokkvi layout 'over(main, player-bar)'
+```
+
 ## The main view and pinned views
 
-One pane can be the **main view**. It follows the nav tabs and the view keys, so it shows Albums when you click Albums, as the whole window used to. Any other pane can **pin** a view (Queue, Albums, Artists, Songs, Genres, Playlists, Radios or Harbour), and that view stays on screen whatever the tabs do. Each view can be on screen once.
+One pane can be the **main view**. It follows the nav tabs and the view keys, so it shows Albums when you click Albums, as the whole window used to. Any other pane can **pin** a view (Queue, Albums, Artists, Songs, Genres, Playlists, Radios or Harbour), and that view stays on screen whatever the tabs do. Each view can be on screen once. Beside a main view, one view always stays unpinned, so the main view has something to show.
 
-- A click in a pane moves the keyboard to it, and so does a nav tab or a view's hotkey (`1` to `8`) for a pinned view. `Ctrl + Arrow` moves the keyboard to the pane on that side. A ring around the focused pane shows for a moment after a key press or a click.
+- A click in a pane moves the keyboard to it, and so does a nav tab or a view's hotkey (`1` to `8`) for a pinned view. `Ctrl + Arrow` moves the keyboard to the nearest pane showing a view on that side, past panes like Cover or Track Info. A ring around the focused pane shows for a moment after a key press or a click.
 - A play started from a pane beside the queue keeps the keyboard where it was.
 - Drag a row from a Songs, Albums, Artists or Genres pane into the queue's pane to drop it at that spot.
-- Close the main view's pane and the largest pane showing a pinned view becomes the main view.
-- A layout doesn't need a main view at all ([Blank](#built-in-layouts) starts without one). There, a nav tab opens its view in the largest pane showing a view, which becomes the main view. With no view pane at all, the view opens over the panes, and the same tab again or `Escape` brings the panes back.
-- With no list on screen, the list keys do nothing and no tab is lit. The playback keys still work.
-- Settings and the playlist editor always open over the panes.
-- With the queue in a narrow pane, the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) and Find Similar open full-size, and your panes come back when you close them.
-- In a window too small for its panes, the focused view fills the window until it grows again. The editor still opens there, so you can fix the layout.
 
 ## Editing panes
 
@@ -59,22 +93,22 @@ Every pane's title bar has buttons on the right:
 | :----- | :----------- |
 | Split right / Split down | Split the pane in two, with an empty pane beside or under it |
 | Lock | Keep the pane's width or height in pixels when the window resizes (see [Pixel sizes and square panes](#pixel-sizes-and-square-panes)) |
-| Square | On a Cover or Now Playing pane: keep it square |
+| Square | On a Cover, Now Playing or Artwork pane: keep it square |
 | Add a tab | Put another panel in the same pane, behind a tab |
-| Choose another panel | Swap what the pane shows |
+| Choose another panel | Swap what the pane shows. The pane turns into the picker, with **Cancel** to leave it as it was, and the bars docked on it stay |
 | Close | Remove the pane |
 
 - **Move** a pane by dragging the empty part of its title bar onto another pane. Drop it near the window's edge to put it across the whole window there.
 - **Resize** by dragging the gap between two panes, editor open or not. Turn on **Settings → Interface → Lock Pane Sizes** to allow it only while the editor is open.
-- An empty pane lists every panel it can show. Pick one.
+- An empty pane lists every panel it can show. Hover one for a tooltip saying what it shows, and pick one.
 
-![An empty pane listing what it can show: the main view, the eight views, and the Now Playing, Cover, Visualizer, Lyrics, Track Info, Metadata Strip, Seek Bar, Player Bar and Navigation panels](../../../assets/layout-picker.webp)
+![An empty pane listing what it can show: the main view, the eight views, and the Artwork, Now Playing, Cover, Visualizer, Lyrics, Track Info, Metadata Strip, Seek Bar, Player Bar and Navigation panels](../../../assets/layout-picker.webp)
 
 A layout holds up to 12 panels, tabs included. An edit that would leave a pane without enough room is refused with a message.
 
 ### Tabs
 
-A pane can hold several panels behind tabs and show one at a time. Use **Add a tab** in its title bar, or [write it](#writing-a-layout-by-hand) as `tabs(lyrics, *cover, visualizer)` (the star marks the tab that's up). `Ctrl + Tab` and `Ctrl + Shift + Tab` step through a pane's tabs, and a nav tab for a view kept behind a tab brings that tab up. The tabs show names while the pane is wide enough, and icons in a narrower one.
+A pane can hold several panels behind tabs and show one at a time. Use **Add a tab** in its title bar, or [write it](#writing-a-layout-by-hand) as `tabs(lyrics, *cover, visualizer)` (the star marks the tab that's up). `Ctrl + Tab` and `Ctrl + Shift + Tab` step through a pane's tabs, and a nav tab for a view kept behind a tab brings that tab up. The tabs show names while the pane is wide enough, and icons in a narrower one. The main view can't be a tab.
 
 ![A pane on the right holding Lyrics, Cover and Visualizer as tabs over the queue, with the Artists view on the left](../../../assets/layout-tabs.webp)
 
@@ -86,7 +120,7 @@ In the editor, a small dot sits on every gap between two panes. Click it to draw
 
 A pane normally takes a share of the window, so it grows and shrinks with it. The **lock** button keeps its width (or height) at the size it has now, so a sidebar stays the same width in any window.
 
-On a Cover or Now Playing pane, the **square** button keeps the pane exactly as tall as it is wide, so the cover fills it with nothing padded or cropped. When the window doesn't leave the panes beside it enough room, the square pane steps aside and comes back when the window grows.
+On a Cover, Now Playing or Artwork pane, the **square** button keeps the pane exactly as tall as it is wide, so the cover fills it with nothing padded or cropped. When the window doesn't leave the panes beside it enough room, the square pane steps aside and comes back when the window grows. A square pane with tabs or a docked bar shrinks instead.
 
 ## Panels
 
@@ -94,39 +128,53 @@ Besides the views, a pane can show:
 
 | Panel | What it shows |
 | :---- | :------------ |
-| **Now Playing** | The playing cover, the visualizer over it and the lyrics, like the Queue's artwork panel |
+| **Now Playing** | The playing cover, the visualizer over it and the lyrics, like the Queue's artwork column |
 | **Cover** | The playing cover alone |
+| **Artwork** | The views' artwork column, in a pane of its own. It shows what the view you're in would show beside its list: the centered album, artist, song, genre, playlist or station, or Harbour's preview and Trawl scene. Under the Queue, or when no pane shows the view you're in, it shows the playing song with its visualizer and lyrics, like Now Playing |
 | **Visualizer** | The visualizer at the pane's full size. While it's on screen, the visualizer stops drawing over the cover and along the bottom of the window |
-| **Lyrics** | The lyrics over the frosted cover. Beside a Cover or Now Playing pane, it drops the frosted cover for a plain backdrop |
+| **Lyrics** | The lyrics over the frosted cover. Beside a pane that shows the playing cover (Cover, Now Playing, or Artwork while it shows the playing song), it drops the frosted cover for a plain backdrop |
 | **Track Info** | The playing song's title, artist, album and format, sized to the pane. A taller pane also lists the song's details, the rows Get Info shows. For a radio station it lists the stream's address, codec, bitrate and sample rate |
 | **Metadata Strip** | The player bar's one-line metadata strip, anywhere in the layout |
 | **Seek Bar** | The seek bar, as wide and as tall as the pane |
 | **Player Bar** | The player bar, so it can sit beside another pane. It grows with its pane, up to twice its size |
-| **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list with icons and labels. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
+| **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list. Text, icons or both follow **Settings → Interface → Nav Display**. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
 
-![Track Info in a pane under a square cover, beside the Artists view](../../../assets/layout-track-info.webp)
+![The Albums view with Lonerism centered, the queue playing Currents beside it, and an Artwork pane on the right showing Lonerism's cover and details](../../../assets/layout-artwork.webp)
 
 Some panels take over from the bars:
 
 - While a **Metadata Strip**, **Seek Bar** or **Player Bar** pane is on screen, no bar draws that part (a Player Bar pane replaces the docked bar), so it's never on screen twice. With the seek bar in its own pane, the player bar has room for more mode buttons. It goes back to the bar wherever the panes aren't shown: in Settings, in Theater Mode, in a window too small for them, or while the panel is behind another tab.
 - While a **Navigation** pane is on screen, the top bar or the sidebar is hidden, whatever [Navigation Layout](/reference/config/#interface-settings) says. It comes back wherever the panes aren't shown. The [library picker](/guides/multi-library/) is only on the bars.
-- A **Queue** in a pane beside other panes shows the list alone, without the cover, lyrics and visualizer column. Put a Cover, Lyrics or Now Playing pane beside it instead.
+- A **Queue** in a pane beside other panes shows the list alone, without the cover, lyrics and visualizer column. Put a Cover, Lyrics, Now Playing or Artwork pane beside it instead.
 - A library view in a pane keeps its artwork column while the pane is wide enough for it.
+- While an **Artwork** pane is on screen, no view in a pane draws its own artwork column, so each cover is drawn once and the lists don't reflow as you click from pane to pane. The [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) beside the queue keeps its own.
 
-![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the player bar](../../../assets/layout-navigation-pane.webp)
+![Track Info in a pane under a square cover, beside the Artists view](../../../assets/layout-track-info.webp)
 
 ### Right-click menus
 
-Right-click a panel for the settings that shape what it shows:
+The panels that show the playing song (Now Playing, Cover, Visualizer, Lyrics, and Artwork while it shows the playing song) start their right-click menu with **Enter [Theater Mode](/guides/theater-mode/)**, then **Refresh Artwork** where the cover shows.
 
-- **Cover** and **Now Playing**: how the cover fills the pane: its own shape, cropped to fill, or stretched. It's also **Settings → Interface → Artwork Column → Cover Pane Fit** ([`cover_pane_fit`](/reference/config/#artwork-column)). This is separate from the views' artwork column, so a Cover pane can fill even with the column set to Never.
+After those come the settings that shape what the panel shows:
+
+- **Cover**, **Now Playing** and **Artwork**: how the cover fills the pane: its own shape, cropped to fill, or stretched. It's also **Settings → Interface → Artwork Column → Cover Pane Fit** ([`cover_pane_fit`](/reference/config/#artwork-column)). This is separate from the views' artwork column, so a Cover pane can fill even with the column set to Never. A Now Playing pane with the cover hidden ([Cover Art](/reference/config/#artwork-column) set to Hide Everywhere) lists no fit.
+- **Artwork**: first the actions the view's own artwork column has (Refresh Artwork, and a playlist's or station's custom artwork), then Cover Fit. Showing the playing song, it has the Now Playing menu.
 - **Lyrics**: alignment, word highlight and cover blur.
 - **Visualizer**: the visualizer mode.
 - **Metadata Strip**: the visible fields, labels, merged mode and the field separator.
 - **Seek Bar**: the seek bar style.
-- **Player Bar** (in a pane or docked): its style, its seek bar style and which [mode buttons](/guides/library-basics/#player-bar) it shows.
+- **Player Bar** (in a pane or docked): its style, its seek bar style, which [mode buttons](/guides/library-basics/#mode-buttons) it shows and **Show Active Mode Buttons**. The mini player adds its cover, volume and mode toggles.
 
-Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view.
+Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view. Where MilkDrop plays, the [MilkDrop](/guides/milkdrop/) preset controls come last.
+
+## How panes behave
+
+- Close the main view's pane and the largest pane showing a pinned view, with no tabs, becomes the main view. If there's none, the layout goes on without one.
+- A layout doesn't need a main view at all ([Blank](#built-in-layouts) starts without one). There, a nav tab or view key opens its view in the largest pane showing a view without tabs, which becomes the main view. So does the switch to the Queue after a play, if the Queue has no pane. With no such pane, the view opens over the panes, and the same tab again or `Escape` brings the panes back.
+- With no list on screen, the list keys do nothing and no tab is lit. The playback keys still work.
+- Settings and the playlist editor always open over the panes.
+- With the queue in a narrow pane, the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) and Find Similar open full-size, and your panes come back when you close them.
+- In a window too small for its panes, the focused view fills the window until it grows again. The editor still opens there, so you can fix the layout.
 
 ## Moving the bars
 
@@ -135,11 +183,13 @@ In the editor, the player bar and the top navigation bar each carry a handle. Dr
 - The player bar's handle has **Split right** and **Split down**, which turn the bar into a Player Bar pane with a new empty pane beside or under it.
 - The top bar's handle has **Hide**, which sets the navigation to None. The editor's bar also has **Navigation: Top / Side / None**, the same setting as in Settings. Those choices are hidden while a [Navigation pane](#panels) is showing, since the pane is the navigation then.
 
+![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the player bar](../../../assets/layout-navigation-pane.webp)
+
 ## Saved layouts
 
-Click **Save** in the editor to keep the layout on screen under a name. Each saved layout gets a chip at the start of the editor's bar, lit while it's the layout on screen, with a size toggle (see [Layout rules](#layout-rules)) and a delete button beside it. A saved layout brings back its panes and where the bars were docked.
+Click **Save** in the editor to keep the layout on screen under a name. Each saved layout gets a chip at the start of the editor's bar, lit while it's the layout on screen, with a size toggle (see [Layout rules](#layout-rules)) and a delete button beside it. A saved layout brings back its panes and where the bars were docked. It doesn't keep the Navigation choice (Top, Side or None), which stays the same for every layout.
 
-Saving under a name you already used replaces that layout. Names ignore case, can't be a built-in layout's key (like `stage`) or start with a word the `layout` command uses (like `save`), and you can keep up to 24.
+Saving under a name you already used replaces that layout. Names ignore case, are cut at 32 characters, drop `:` `(` `)` `,` and quotes, can't be a built-in layout's key (like `stage`) or start with a word the `layout` command uses (like `save`), and you can keep up to 24.
 
 From the command line:
 
@@ -160,7 +210,7 @@ How rules behave:
 - The first rule that holds wins. nokkvi switches once the window has stopped resizing, and never while the editor is open (the rules are read when it closes).
 - When no rule holds any more, the layout you had before comes back.
 - Changes you make while a rule's layout is on screen are saved to that layout as you go, with no **Save** needed.
-- Another layout you pick while a rule holds stays until the window's size changes which rule holds.
+- Another layout you pick while a rule holds stays until the window's size changes which rule holds. Changes to it aren't saved anywhere, so save it under a name to keep them.
 - If the window has no room for the layout of the first rule that holds, nokkvi leaves the layout on screen as it is.
 
 <Aside type="tip">
@@ -184,7 +234,7 @@ Your layout is saved as one line, [`pane_layout`](/reference/config/#interface-s
 
 | Written | Meaning |
 | :------ | :------ |
-| `main` | The main view. The other panels are `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radios`, `harbour`, `now-playing`, `cover`, `visualizer`, `lyrics`, `track-info`, `metadata-strip`, `seek-bar`, `player-bar`, `navigation` and `empty` |
+| `main` | The main view. The other panels are `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radios`, `harbour`, `now-playing`, `cover`, `artwork`, `visualizer`, `lyrics`, `track-info`, `metadata-strip`, `seek-bar`, `player-bar`, `navigation` and `empty` |
 | `row(60, main, queue)` | Side by side, the first taking 60% of the width |
 | `col(40, cover, queue)` | One over the other, the first taking 40% of the height |
 | `row(300px, queue, main)` / `row(-300px, main, queue)` | The first (or, with `-`, the second) side kept 300 pixels wide |
@@ -209,6 +259,26 @@ layout_rules = ["w<=700: Narrow"]
 ```
 
 Numbers like `4.4` are what the editor writes when you drag a gap; you don't need to tune them by hand. An empty `pane_layout` is the plain single view. A `pane_layout` nokkvi can't read keeps the panes as they are and says why, and a saved layout or rule it can't read is skipped.
+
+## When something's missing
+
+**My lyrics or cover left the queue.** A Queue beside other panes is the list alone. Add a Now Playing, Lyrics or Artwork pane.
+
+**My artwork column disappeared.** An Artwork pane on screen holds it for every view. Otherwise the pane is too narrow: in a pane, the Auto column sits beside the list only, never over it. Widen the pane, or set **Artwork Column** to an Always mode.
+
+**The square cover went away.** The window is too small for it beside the other panes. It comes back when the window grows. A square pane stacked over a list needs a tall window, so give that pane a share instead, as in `col(55, now-playing, queue)`.
+
+**Only one view shows.** The window is too small for the layout. Grow it, or open the editor to fix the layout.
+
+**The visualizer left the bottom of the window.** A Visualizer pane takes it.
+
+**The library picker is gone.** It's only on the bars, and a Navigation pane hides them.
+
+**The layout changed by itself.** A [layout rule](#layout-rules) switched it. Click the size toggle on its chip, or run `nokkvi layout 'rule clear <name>'`.
+
+**I want the old nokkvi back.** Pick **Classic**, or run `nokkvi layout classic`.
+
+`nokkvi layout show` prints your layout, so you can paste it into a bug report.
 
 ## Keys
 

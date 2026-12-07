@@ -24,9 +24,9 @@ Right under the Trawl row sits **Instant Mix**: one press gets you a queue of so
 
 **While a song from your queue is playing**, the row reads something like *Songs like Night Drive • Kavinsky*. Press `Enter` and that song keeps playing, and everything else in the queue is swapped for songs like it. A paused or stopped song doesn't count, and neither does a radio station; then you get the other case.
 
-**Otherwise**, Instant Mix works from up to five seed songs that Harbour picks when the shelves load: from your Recently Played songs, or your played Most Played Tracks if you have no recent plays, or the Random Songs draw if you have neither. It tries to take each seed from a different artist. The row names them, like *Like Alpha, Beta and 3 more*, and the artwork panel lists them all. `Enter` replaces the queue with the mix and plays it. Don't like the seeds? Press `R` (or the refresh button in the header) and Harbour draws new ones, along with fresh picks for the [Random rows](#the-random-block). While the shelves are still loading, or if there's nothing to pick from, the row says there's nothing to mix from yet.
+**Otherwise**, Instant Mix works from up to five seed songs that Harbour picks when the shelves load: from your Recently Played songs, or your played Most Played Tracks if you have no recent plays, or the Random Songs draw if you have neither. It tries to take each seed from a different artist. The row names them, like *Like Alpha, Beta and 3 more*, and the artwork column lists them all. `Enter` replaces the queue with the mix and plays it. Don't like the seeds? Press `R` (or the refresh button in the header) and Harbour draws new ones, along with fresh picks for the [Random rows](#the-random-block). While the shelves are still loading, or if there's nothing to pick from, the row says there's nothing to mix from yet.
 
-Either way `Enter` takes you to the Queue, like every other Harbour play. `Shift + A` adds the same mix to the end of the queue instead, leaving out songs that are already in it.
+Either way `Enter` takes you to the Queue, like every other Harbour play. With the queue in a [pane](/guides/layout/) of its own, you stay where you are. `Shift + A` adds the same mix to the end of the queue instead, leaving out songs that are already in it.
 
 What goes into the mix: Nokkvi asks your Navidrome server for songs similar to each seed, and when a seed comes back thin it fills in with random songs from the seed's genre, then songs by the seed's artist. Songs under a minute and songs you rated one star are left out, and so are the seeds themselves. A mix holds up to 50 songs. Building one can take a few seconds when your server asks Last.fm or Deezer for similar songs, so the row reads *Building…* and a toast stays up until it's ready, and pressing it again meanwhile does nothing. Your queue, its Playing From header and a playing station stay as they are until the mix plays, and a mix that's ready after you started something else is dropped. If nothing similar turns up, or every song in the mix is already queued, a toast tells you.
 
@@ -77,7 +77,7 @@ Until a pick lands, a row shows its entity glyph and names what a press would do
 
 ## The artwork preview
 
-Harbour borrows the large horizontal [artwork column](/guides/artwork/#the-artwork-panel) and drives it from whatever you've centered:
+Harbour borrows the large horizontal [artwork column](/guides/artwork/#the-artwork-column) and drives it from whatever you've centered:
 
 - Center an **album or track** and its full-size cover fills the column.
 - Center a **shelf** and the panel previews its top pick: the pick's cover under a pill with the shelf's name and the pick's facts. The Most Played Genre shelf shows a cover collage of that genre instead.
@@ -87,6 +87,8 @@ Harbour borrows the large horizontal [artwork column](/guides/artwork/#the-artwo
 - Center the **Trawl row** — where Harbour first opens — and the panel comes alive instead: the nokkvi longship sails a rippling sea, endlessly dragging its anchor behind it. That's *trawling*, the mix-builder's namesake; the crate's current size and blend ride in the pill on top.
 
 So arrowing down the shelves is also a way to flip through cover art, one centered item at a time.
+
+In a [pane layout](/guides/layout/#panels), an Artwork pane shows this preview, Trawl scene included, while Harbour has the keyboard.
 
 The Trawl scene follows your **theme**, not the clock: dark themes give it a night sea under stars, an aurora, and a moon, with the occasional shooting star; light themes give it a daylit sea with the sun and gliding seagulls. Leaping fish, little drifting music notes, and a half-buried viking shield on the seabed show up in both. It runs on its own, no music required, and the boat itself is the [visualizer's surfing boat](/reference/visualizer/#surfing-boat) at a slow cruise.
 
