@@ -1,11 +1,11 @@
 ---
 title: Audio Engine
-description: How nokkvi plays your music — gapless playback and crossfade, the equalizer, volume normalization, bit-perfect output, and streaming quality.
+description: How nokkvi plays your music — gapless playback and crossfade, the equalizer, volume normalization, bit-perfect output, streaming quality, and UI sound effects.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Nokkvi plays through PipeWire on Linux as a native audio stream — low latency and integrated with your system mixer. It decodes all common formats (MP3, FLAC, Opus, AAC, and more — full list in [Under the Hood](#under-the-hood)). This page covers the user-facing audio features: gapless playback and crossfade, the equalizer, volume normalization, bit-perfect output, and streaming quality.
+Nokkvi plays through PipeWire on Linux as a native audio stream — low latency and integrated with your system mixer. It decodes all common formats (MP3, FLAC, Opus, AAC, and more — full list in [Under the Hood](#under-the-hood)). This page covers the user-facing audio features: gapless playback and crossfade, the equalizer, volume normalization, bit-perfect output, streaming quality, and the UI sound effects.
 
 ## Gapless Playback & Crossfade
 
@@ -151,6 +151,23 @@ A smaller copy plays a little differently from the file:
 Navidrome can also set a transcoding or a max bitrate on nokkvi's player, under **Settings → Players** in its web UI. Either one wins over Streaming Quality for every song: a forced transcoding replaces both rows, and a max bitrate alone makes the server send a copy of every song above it, even with Stream Format on Original. While your server forces something, Streaming Quality shows a read-only **Set by Your Server** row saying what (*MP3 at 192 kbps*, *96 kbps limit*). Change it in Navidrome; nokkvi only reads it.
 
 You can't seek in a song the server transcodes on its own. A seek there says *Can't seek: your server is choosing this song's format*.
+
+## UI Sound Effects
+
+Nokkvi can play short dance-arcade sounds as you get around the app: a swish as you move through a list, a chord stab when you play something, a record scratch when you change the sort. They're off by default. Turn them on with the SFX button on the player bar (or in its ⋮ menu) or with `S`. While they're on and the window is wide enough, a second slider beside the volume slider sets their level ([`sfx_volume`](/reference/config/#audio-engine-internal)).
+
+| Sound | Plays when you | File that replaces it |
+| :--- | :--- | :--- |
+| Swish | move through a list or switch tabs | `tab_nav.wav` |
+| Chord stab with a kick and clap | play or confirm something | `enter.wav` |
+| Record scratch | change the sort (`Page Up` / `Page Down`) or a setting | `backspace_nav.wav` |
+| Soft tone | switch views | `view_select.wav` |
+| Rising zip | expand a row | `expand_collapse.wav` |
+| Falling swish | go back, cancel or close | `escape.wav` |
+
+The sounds are built into nokkvi, made by its own code rather than shipped as audio files. To use your own, put a WAV file (any sample rate, mono or stereo) in `~/.config/nokkvi/sfx/` under the name in the table and restart nokkvi. Delete the file to get the built-in sound back. The `README.txt` in that folder lists the names too.
+
+Older versions copied their own sounds into that folder on first launch. Nokkvi now deletes those untouched copies at launch, so the new sounds play; a file you put there yourself always stays.
 
 ## Under the Hood
 
