@@ -57,6 +57,8 @@ const SECTION_OVERRIDES = {
   // Settings → Playback → Discord in the app; the docs give them their own table.
   discord_presence: 'Discord',
   discord_app_id: 'Discord',
+  // Sits beside the artwork sizes in the source; Settings shows it under Interface.
+  ui_scale: 'Interface',
 };
 
 function read(rel) {

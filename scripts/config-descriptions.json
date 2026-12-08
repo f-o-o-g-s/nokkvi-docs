@@ -189,7 +189,7 @@
     "description": "Stop ramp length in milliseconds. Range 20 to 500. Applies when `fade_on_stop` is `true`."
   },
   "font_family": {
-    "description": "Font family override. Leave empty to use system default sans-serif."
+    "description": "The font Nokkvi draws its text in. Empty: the built-in Fira Sans. `\"system\"`: your desktop's sans-serif font (what `fc-match sans-serif` names). Anything else: an installed font's name, such as `\"Inter\"`. Set from **Settings → Interface → Font Family**. See [Text Size & Fonts](/guides/text-and-fonts/#choosing-a-font)."
   },
   "genres_ascending": {
     "description": "Ascending order in the Genres view."
@@ -253,6 +253,12 @@
   },
   "lyrics_fetch_online": {
     "description": "Fetch missing lyrics from lrclib.net and cache them into the local store for next time. Off resolves lyrics only from your own files, your server, and downloads already cached on disk — no third-party requests. See [Where lyrics come from](/guides/lyrics/#where-lyrics-come-from)."
+  },
+  "lyrics_other_lines": {
+    "description": "How far the lyric lines around the current one fade. Options: `bright` (almost as clear as the current line), `normal` (the usual fade), `dim`, `faint` (only the current line really shows). See [Other lines](/guides/lyrics/#other-lines)."
+  },
+  "lyrics_text_size": {
+    "description": "Lyric text size, as a multiple of the size lyrics already grow to with their panel. `0.5` to `2.0` (50% to 200%). Applies to every lyrics panel. See [Text size](/guides/lyrics/#text-size)."
   },
   "lyrics_word_highlight": {
     "description": "How the active line lights up when the lyrics carry word timing (TTML or enhanced LRC). Options: `sweep` (the accent floods each word left to right as it is sung, karaoke-style), `word` (each word lights up whole as its moment comes), `off` (the whole line in accent). Line-synced and plain lyrics look the same whichever you pick."
@@ -592,6 +598,9 @@
   },
   "track_info_display": {
     "description": "Placement of the metadata strip. Options: `off`, `player_bar` (24 px strip in the player bar, below the transport row), `player_bar_above` (the same strip in the player bar, above the transport row), `top_bar` (merged into the right side of the nav row in top-nav layout; sits as its own row above the slot list in side-nav / no-nav), `top_bar_under` (its own row directly below the top nav bar; falls back to `top_bar` in side-nav / no-nav layouts). A `mini_player` value from an older config becomes `player_bar_style = \"mini_player\"` with no strip. While a pane of the [layout](/guides/layout/) shows the Metadata Strip, no bar carries it."
+  },
+  "ui_scale": {
+    "description": "Interface Scale: the whole window drawn bigger or smaller, like a browser's zoom, text, icons and spacing together. `0.5` to `2.0` (50% to 200%). Also `Ctrl+=` / `Ctrl+-` / `Ctrl+0` and `nokkvi zoom`. See [Text Size & Fonts](/guides/text-and-fonts/)."
   },
   "username": {
     "description": "Your Navidrome username."

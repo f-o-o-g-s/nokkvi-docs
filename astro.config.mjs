@@ -197,6 +197,7 @@ export default defineConfig({
             { label: "Theater Mode", slug: "guides/theater-mode" },
             { label: "MilkDrop", slug: "guides/milkdrop" },
             { label: "Customizing Themes", slug: "guides/theming" },
+            { label: "Text Size & Fonts", slug: "guides/text-and-fonts" },
             { label: "Media Controls (MPRIS)", slug: "guides/mpris" },
             { label: "Desktop Notifications", slug: "guides/notifications" },
             { label: "Discord Status", slug: "guides/discord" },

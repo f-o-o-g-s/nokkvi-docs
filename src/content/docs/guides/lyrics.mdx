@@ -28,7 +28,7 @@ The choice is saved as [`lyrics_enabled`](/reference/config/#playback-settings) 
 
 Lyrics render on the Queue view's now-playing cover and in [Theater Mode](/guides/theater-mode/), where the text grows with the window. In a [pane layout](/guides/layout/#panels) they show in one place at a time: a **Lyrics** pane if there is one, else a **Now Playing** pane, else an **Artwork** pane while it shows the playing song, else the Queue's cover. A Queue in a pane beside other panes is the list alone, so put one of those panes beside it to keep the lyrics on screen.
 
-A Lyrics pane sits over the frosted cover. Beside a Cover or Now Playing pane, which already show the cover, it drops the cover for a plain backdrop. Right-click a Lyrics pane for its [alignment](#alignment), word highlight and [cover blur](#cover-blur).
+A Lyrics pane sits over the frosted cover. Beside a Cover or Now Playing pane, which already show the cover, it drops the cover for a plain backdrop. Right-click a Lyrics pane for its [alignment](#alignment), word highlight, [other lines](#other-lines) and [cover blur](#cover-blur).
 
 <Aside type="note" title="Not on radio">
   During [radio](/guides/radio/) playback the toggle is inert. Stream titles don't carry enough metadata to match a sheet against.
@@ -119,3 +119,22 @@ The blur is computed once per track on a downscaled copy and cached — it's a o
 | `right` | Every line ends at the right edge |
 
 A line too long for one row wraps, and its second row follows the same alignment. The "No lyrics for this track" note and the word-by-word highlight follow the alignment too.
+
+## Text size
+
+**Lyrics: Text Size** (Settings → Playback) makes lyric text bigger or smaller, from **50%** to **200%** in 5% steps. Lyrics already grow with a bigger panel or window; this setting multiplies that size, so 50% fits more lines on a small cover and 200% is for reading across the room. Set [`lyrics_text_size`](/reference/config/#playback-settings), a number from `0.5` to `2.0`.
+
+It applies everywhere lyrics show: the Queue cover, Theater Mode and the Lyrics, Now Playing and Artwork panes. The line spacing, the glyph halo and the word-by-word highlight grow with the text, and at large sizes a long line can wrap onto more rows instead of being cut off. To make the rest of the window bigger as well, use the [Interface Scale](/guides/text-and-fonts/).
+
+## Other lines
+
+**Lyrics: Other Lines** (Settings → Playback, and the Lyrics pane's right-click menu) sets how far the lines around the current one fade. Set [`lyrics_other_lines`](/reference/config/#playback-settings):
+
+| Value | Look |
+| :---- | :--- |
+| `bright` | The other lines stay almost as clear as the current one |
+| `normal` *(default)* | The usual fade: the farther from the current line, the dimmer |
+| `dim` | The other lines step back, the far ones barely there |
+| `faint` | Only the current line really shows; the rest are a hint |
+
+On a plain sheet, the full-brightness band in the middle stays as it is, and the setting changes how the lines past it fade.

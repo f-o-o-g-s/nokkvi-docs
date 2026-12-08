@@ -1,0 +1,51 @@
+---
+title: Text Size & Fonts
+description: Make the whole window bigger or smaller with the Interface Scale, and pick the font Nokkvi draws its text in.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+## Bigger or smaller text: the Interface Scale
+
+The **Interface Scale** zooms the whole window, like a web browser's zoom: text, icons, spacing, the player bar, the nav bar, menus and dialogs all grow or shrink together, so nothing gets cut off or crowded. It runs from **50%** to **200%** and starts at 100%.
+
+| How | What it does |
+| :-- | :----------- |
+| `Ctrl` + `=` | Zoom in 10% |
+| `Ctrl` + `-` | Zoom out 10% |
+| `Ctrl` + `0` | Back to 100% |
+| **Settings → Interface → Font & Icons → Interface Scale** | A slider in 5% steps |
+| [`nokkvi zoom`](/guides/cli/#misc) | `in`, `out`, `reset` or a percentage, such as `nokkvi zoom 125` |
+
+- `Ctrl` + `Shift` + `=` (`Ctrl` and `+` on a US keyboard) and the numpad `+` / `-` zoom too.
+- Each step shows the new size in a short message and is saved right away, so Nokkvi opens at the same size next time, from its very first frame.
+- The zoom keys work everywhere, over open dialogs and in [Theater Mode](/guides/theater-mode/) too, and can be rebound in **Settings → Hotkeys** (under Views). See [Keyboard Shortcuts](/reference/hotkeys/#views).
+- In the config file it's [`ui_scale`](/reference/config/#interface-settings), a number from `0.5` to `2.0`.
+
+The Interface Scale stacks on top of your desktop's own display scale. If your monitor is already set to 150% in your compositor, an Interface Scale of 120% makes Nokkvi a little bigger than your other apps.
+
+<Aside type="note" title="Why there's no separate font size">
+  Nokkvi's bars and headers have fixed heights, so text that grew on its own would get clipped inside them. The Interface Scale grows the text and the space around it together, which is why it's the way to get bigger text. Two places also have a size of their own: lyrics have [Lyrics: Text Size](/guides/lyrics/#text-size), and the list rows get bigger text when you pick fewer, taller rows with **Row Density** (Settings → Interface → Slot List, see [the slot list](/guides/library-basics/#the-slot-list)).
+</Aside>
+
+Album covers in the list rows are fetched at a fixed small size, so above about 150% they can look a little soft. The big artwork panels follow your [artwork resolution](/guides/artwork/) setting and stay sharp.
+
+## Choosing a font
+
+**Settings → Interface → Font & Icons → Font Family** opens a list of every font installed on your system, each name drawn in its own font so you can see it before you pick. Type to filter the list, and press `Enter` (or click) to apply. The change shows at once, no restart needed.
+
+The list starts with two choices that aren't a single font:
+
+| Choice | What draws your text |
+| :----- | :------------------- |
+| **Built-in (Fira Sans)** *(default)* | Fira Sans, which ships inside Nokkvi, so it looks the same on every machine |
+| **System Font (your font's name)** | Your desktop's sans-serif font, the one `fc-match sans-serif` names. Follow it here when you want Nokkvi to match your other apps |
+
+In the config file it's [`font_family`](/reference/config/#interface-settings): empty for the built-in font, `"system"` for the System Font, or a font's name, such as `"Inter"`.
+
+A few things to know about fonts:
+
+- **Fonts with only one weight** (many pixel and display fonts ship only a Regular) keep their own look: bold text uses the weight the font has instead of switching to another font.
+- **Letters a font doesn't have** come from a fallback font installed on your system, such as Noto Sans or DejaVu Sans. So a font made for one script still shows the other scripts' titles, but in that fallback font. Emoji come from Noto Color Emoji when it's installed.
+- **Kerning:** text uses the font's own kerning, so letter pairs like `AV` and `To` sit the way the font's designer spaced them.
+- **Sharpness:** text is smoothed in greyscale. Nokkvi's graphics toolkit doesn't read your desktop's font hinting or subpixel settings, so text can look a little softer than in GTK or Qt apps, mostly at 100% scale on a low-DPI screen. A bigger Interface Scale or a font drawn for screens (Inter, Noto Sans, IBM Plex Sans) helps.
