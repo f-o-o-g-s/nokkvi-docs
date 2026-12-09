@@ -100,7 +100,7 @@ Every pane's title bar has buttons on the right:
 
 - **Move** a pane by dragging the empty part of its title bar onto another pane. Drop it near the window's edge to put it across the whole window there.
 - **Resize** by dragging the gap between two panes, editor open or not. Turn on **Settings → Interface → Lock Pane Sizes** to allow it only while the editor is open.
-- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar and Navigation). Hover one for a tooltip saying what it shows, and pick one.
+- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar and Navigation). After the groups come **Empty** and, when you're choosing another panel, **Cancel**. In a small pane the chips stack and the picker scrolls. Hover a panel for a tooltip saying what it shows (Browsing Art's says it follows the view you're browsing, and the playing song under the Queue), and pick one.
 
 ![An empty pane listing what it can show in three groups: Views with the main view, the eight views and Browsing Art; Playing song with Now Playing, Visualizer, Lyrics and Track Info; Controls with Metadata Strip, Seek Bar, Player Bar and Navigation](../../../assets/layout-picker.webp)
 
@@ -161,15 +161,15 @@ The panels that show the playing song (Now Playing, Visualizer, Lyrics, and Brow
 After those come the settings that shape what the panel shows:
 
 - **Now Playing** and **Browsing Art**: how the cover fills the pane: its own shape, cropped to fill, or stretched. It's also **Settings → Interface → Artwork Column → Cover Pane Fit** ([`cover_pane_fit`](/reference/config/#artwork-column)). This is separate from the views' artwork column, so a Now Playing pane can fill even with the column set to Never. A Now Playing pane with the cover hidden ([Cover Art](/reference/config/#artwork-column) set to Hide Everywhere) lists no fit.
-- **Now Playing**: then **Lyrics** (on or off) and the visualizer mode (Off, Bars, Waveform, Scope or MilkDrop), each only while this pane is the one drawing it. With a Lyrics or Visualizer pane in the layout, that pane draws it and the row isn't here. They're the same settings as the player bar's lyrics and visualizer buttons, so they apply everywhere. Turn both off for a pane with just the cover.
-- **Browsing Art**: a title naming what it follows right now, such as Album, Artist, Playlist, Station or Trawl. Then the actions the view's own artwork column has (Refresh Artwork, and a playlist's or station's custom artwork), then Cover Fit. Under the Queue the title reads Playing song, and the rest is the Now Playing menu.
+- **Now Playing**: then a **Lyrics** check row (hidden while a radio station plays) and a **Visualizer** group listing Off, Bars, Waveform, Scope and MilkDrop, each only while this pane is the one drawing that layer. Beside a Lyrics or Visualizer pane, that pane draws it and the row is gone. They're the same settings as the player bar's lyrics and visualizer buttons, so they apply everywhere. Turn both off for a pane with just the cover.
+- **Browsing Art**: a title naming what it follows right now: Album, Artist, Song, Genre, Playlist, Station or Harbour, after the view you're browsing. Then the actions the view's own artwork column has (Refresh Artwork, and a playlist's or station's custom artwork), then Cover Fit. Under the Queue the title reads Playing song (Playing station while a station plays), and the rest is the Now Playing menu, with the same Lyrics row and Visualizer group while it draws those.
 - **Lyrics**: alignment, word highlight and cover blur.
 - **Visualizer**: the visualizer mode.
 - **Metadata Strip**: the visible fields, labels, merged mode and the field separator.
 - **Seek Bar**: the seek bar style.
 - **Player Bar** (in a pane or docked): its style, its seek bar style, which [mode buttons](/guides/library-basics/#mode-buttons) it shows and **Show Active Mode Buttons**. The mini player adds its cover, volume and mode toggles.
 
-Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view. Reset never turns the lyrics on or off. Where MilkDrop plays, the [MilkDrop](/guides/milkdrop/) preset controls come last.
+Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view. On Now Playing, and on Browsing Art under the Queue, it puts back Cover Fit and, when the Visualizer group is listed, the visualizer mode a fresh install starts in (Bars). It never turns the lyrics on or off. Where MilkDrop plays, the [MilkDrop](/guides/milkdrop/) preset controls come last.
 
 ## How panes behave
 
