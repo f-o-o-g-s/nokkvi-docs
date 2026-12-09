@@ -108,7 +108,7 @@
     "description": "When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on."
   },
   "cover_pane_fit": {
-    "description": "How Cover, Now Playing and Artwork panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in the cover pane's right-click menu."
+    "description": "How Now Playing and Browsing Art panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in those panes' right-click menus."
   },
   "crossfade_album_gapless": {
     "description": "When enabled, consecutive tracks from the same album play gapless so authored segues stay tight. Crossfade still applies between different albums, on shuffle, and on compilations."
