@@ -15,13 +15,14 @@ Lyrics are off by default. The **Lyrics** row under Settings → Playback, right
 - **On**: lyrics over the cover for every song. A song without lyrics shows "No lyrics for this track".
 - **Auto**: lyrics only for songs that have them. Every song you play while lyrics have somewhere to show (see [where lyrics show](#where-lyrics-show)) is looked up, and the cover stays plain until a song's lyrics turn up, so a song without any never shows an empty overlay.
 
-Three quicker switches sit outside Settings:
+Two quicker switches sit outside Settings:
 
 - **The player bar**: the Lyrics toggle (captions icon) sits rightmost in the mode-toggle row, next to the visualizer. It's the first control to fold into the ⋮ overflow when the window narrows. It also moves there when it's off under **Audio Mode Buttons**.
 - **The `L` hotkey**: [Toggle Lyrics](/reference/hotkeys/#playback).
-- **A Now Playing pane's right-click menu** (or a Browsing Art pane's under the Queue): its **Lyrics** row, while that pane is where the lyrics show in a [pane layout](/guides/layout/#right-click-menus). It's hidden while a radio station plays.
 
-In Off and On they flip between the two. In Auto they leave the setting alone and act on the playing song only: they hide lyrics Auto is showing, or show the "No lyrics" overlay on a song without any, and the next song is Auto's call again. The button is lit while lyrics are on screen.
+In a [pane layout](/guides/layout/#right-click-menus), a Now Playing pane's right-click menu (or a Browsing Art pane's under the Queue) has a **Lyrics** row under **Over the Cover**. That one is the pane's own: it moves the lyrics off that pane, to another pane or to none, and leaves the setting and Theater Mode alone.
+
+In Off and On the two switches flip between the two. In Auto they leave the setting alone and act on the playing song only: they hide lyrics Auto is showing, or show the "No lyrics" overlay on a song without any, and the next song is Auto's call again. The button is lit while lyrics are on screen.
 
 The choice is saved as [`lyrics_enabled`](/reference/config/#playback-settings) in `config.toml` (`false`, `true` or `"auto"`), so it survives restarts.
 

@@ -71,6 +71,8 @@ nokkvi layout 'row(-square, main, col(55, now-playing, lyrics))'
 nokkvi layout 'row(-square, row(55, main, queue), browsing-art)'
 # Lyrics, cover and visualizer as tabs over the queue
 nokkvi layout 'row(60, main, col(50, tabs(*lyrics, now-playing, visualizer), queue))'
+# Just the cover beside the library, lyrics and visualizer only in Theater Mode
+nokkvi layout 'row(-square, main, now-playing:cover)'
 # The visualizer along the bottom
 nokkvi layout 'col(80, main, visualizer)'
 # The player bar at the top
@@ -128,7 +130,7 @@ Besides the views, a pane can show:
 
 | Panel | What it shows |
 | :---- | :------------ |
-| **Now Playing** | The playing cover, the visualizer over it and the lyrics, like the Queue's artwork column. With a Visualizer or Lyrics pane in the layout, it leaves that part to the pane, so beside both it's the cover alone. You can also turn the lyrics and the visualizer off from its [right-click menu](#right-click-menus) |
+| **Now Playing** | The playing cover, the visualizer over it and the lyrics, like the Queue's artwork column. With a Visualizer or Lyrics pane in the layout, it leaves that part to the pane, so beside both it's the cover alone. You can also take the lyrics or the visualizer off this pane alone from its [right-click menu](#right-click-menus) |
 | **Browsing Art** | The views' artwork column, in a pane of its own. It shows what the view you're in would show beside its list: the centered album, artist, song, genre, playlist or station, or Harbour's preview and Trawl scene. Under the Queue, or when no pane shows the view you're in, it shows the playing song with its visualizer and lyrics, like Now Playing |
 | **Visualizer** | The visualizer at the pane's full size. While it's on screen, the visualizer stops drawing over the cover and along the bottom of the window |
 | **Lyrics** | The lyrics over the frosted cover. Beside a pane that shows the playing cover (Now Playing, or Browsing Art while it shows the playing song), it drops the frosted cover for a plain backdrop |
@@ -141,7 +143,7 @@ Besides the views, a pane can show:
 ![The Albums view with Lonerism centered, the queue playing Currents beside it, and a Browsing Art pane on the right showing Lonerism's cover and details](../../../assets/layout-artwork.webp)
 
 <Aside type="note" title="Layouts from older versions">
-Older layouts keep working. The Cover panel is part of Now Playing now, so `cover` loads as `now-playing`, and the old Artwork pane's keys (`artwork`, `art`, `view-artwork`) load as `browsing-art`. A layout that had both a Cover and a Now Playing pane gets an empty pane where the Cover was (or loses the Cover tab, if it was a tab), so pick something for it. A former Cover pane draws the lyrics and the visualizer when no other pane does; turn them off from its right-click menu if you want the cover alone.
+Older layouts keep working. The Cover panel is part of Now Playing now, so `cover` loads as `now-playing`, and the old Artwork pane's keys (`artwork`, `art`, `view-artwork`) load as `browsing-art`. A layout that had both a Cover and a Now Playing pane gets an empty pane where the Cover was (or loses the Cover tab, if it was a tab), so pick something for it. A former Cover pane stays the cover alone: it loads as `now-playing:cover`, a Now Playing pane with the lyrics and the visualizer off. Tick them back on from its right-click menu.
 </Aside>
 
 Some panels take over from the bars:
@@ -161,8 +163,8 @@ The panels that show the playing song (Now Playing, Visualizer, Lyrics, and Brow
 After those come the settings that shape what the panel shows:
 
 - **Now Playing** and **Browsing Art**: how the cover fills the pane: its own shape, cropped to fill, or stretched. It's also **Settings → Interface → Artwork Column → Cover Pane Fit** ([`cover_pane_fit`](/reference/config/#artwork-column)). This is separate from the views' artwork column, so a Now Playing pane can fill even with the column set to Never. A Now Playing pane with the cover hidden ([Cover Art](/reference/config/#artwork-column) set to Hide Everywhere) lists no fit.
-- **Now Playing**: then a **Lyrics** check row (hidden while a radio station plays) and a **Visualizer** group listing Off, Bars, Waveform, Scope and MilkDrop, each only while this pane is the one drawing that layer. Beside a Lyrics or Visualizer pane, that pane draws it and the row is gone. They're the same settings as the player bar's lyrics and visualizer buttons, so they apply everywhere. Turn both off for a pane with just the cover.
-- **Browsing Art**: a title naming what it follows right now: Album, Artist, Song, Genre, Playlist, Station or Harbour, after the view you're browsing. Then the actions the view's own artwork column has (Refresh Artwork, and a playlist's or station's custom artwork), then Cover Fit. Under the Queue the title reads Playing song (Playing station while a station plays), and the rest is the Now Playing menu, with the same Lyrics row and Visualizer group while it draws those.
+- **Now Playing**: then **Over the Cover**, a **Lyrics** and a **Visualizer** check row that belong to this pane alone. Untick one and this pane stops drawing it: the next pane that can show it takes it over (Browsing Art, while it shows the playing song), or no pane does, and [Theater Mode](/guides/theater-mode/) keeps both. Untick both for a pane with just the cover. Beside a Lyrics or Visualizer pane, that pane draws the layer and its row is gone. While this pane draws the visualizer, a **Visualizer Mode** group lists Off, Bars, Waveform, Scope and MilkDrop: that one is the player bar's visualizer button, so it applies everywhere. **Reset to Defaults** turns both layers back on.
+- **Browsing Art**: a title naming what it follows right now: Album, Artist, Song, Genre, Playlist, Station or Harbour, after the view you're browsing. Then the actions the view's own artwork column has (Refresh Artwork, and a playlist's or station's custom artwork), then Cover Fit. Under the Queue the title reads Playing song (Playing station while a station plays), and the rest is the Now Playing menu, with its own Over the Cover rows and the Visualizer Mode group while it draws those. Following Radios it has a Visualizer row for the station's panel.
 - **Lyrics**: alignment, word highlight and cover blur.
 - **Visualizer**: the visualizer mode.
 - **Metadata Strip**: the visible fields, labels, merged mode and the field separator.
@@ -245,6 +247,7 @@ Your layout is saved as one line, [`pane_layout`](/reference/config/#interface-s
 | `row(square, now-playing, main)` / `row(-square, main, now-playing)` | The first (or second) side kept square |
 | `col(10, navigation, main, line)` | A line in the gap between the two sides |
 | `tabs(lyrics, *now-playing, visualizer)` | Panels as tabs in one pane, the starred one up |
+| `now-playing:cover` / `now-playing:lyrics` / `now-playing:visualizer` | What a Now Playing or Browsing Art pane draws over its cover: nothing, only the lyrics, or only the visualizer. Without it, both. The right-click menu's Over the Cover rows write this for you |
 | `over(queue, nav)` / `under(queue, player-bar)` | The navigation or the player bar docked on the top or bottom edge of that pane. Around the whole layout, it's the window's edge |
 | `left(queue, side-nav)` / `right(queue, side-nav)` | The sidebar on that side of the pane, with the side navigation |
 
