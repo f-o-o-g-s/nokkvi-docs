@@ -12,7 +12,7 @@ Theater Mode hides the library, the toolbar and the navigation, and fills the wi
 | Way in | Way out |
 | :--- | :--- |
 | `F11` ([rebindable](/reference/hotkeys/#views) as `toggle_theater`) | `F11` again, or `Escape` |
-| The expand icon in the bottom-right corner of the Queue cover (it appears when you hover the cover) | The exit icon above the player bar's right end |
+| The expand icon in the bottom-right corner of the Queue cover, a Now Playing [pane](/guides/layout/#panels), or a Browsing Art pane showing the playing song (it appears when you hover the cover) | The exit icon above the player bar's right end |
 | Right-click the Queue cover, or a Now Playing, Visualizer, Lyrics or Browsing Art (showing the playing song) [pane](/guides/layout/#panels) → **Enter Theater Mode** | Right-click the cover → **Exit Theater Mode** |
 | `nokkvi theater` from a script or keybind ([CLI](/guides/cli/#misc)) | `nokkvi theater` again |
 
@@ -42,7 +42,13 @@ Keys that go somewhere leave Theater Mode and then do their thing: the view keys
 
 ## What it shows
 
-The panel follows your artwork column settings, so it's a centered square in the square modes and fills the window in the stretched modes (the Stretch Fit setting picks crop or stretch). The empty space around a square cover uses your theme's artwork background.
+How the cover fills the window is the **Theater Cover Fit** setting (Settings → Interface → Theater):
+
+- **Native** (default): the cover keeps its own shape, centered, with your theme's artwork background around it.
+- **Crop to Fill**: the cover fills the window and the parts that don't fit are cut off.
+- **Stretch**: the cover fills the window edge to edge, stretched to its shape.
+
+The same three are in Theater Mode's right-click menu under **Cover Fit**, so you can switch without leaving. Theater Cover Fit is its own setting: the views' artwork column and the panes' Cover Pane Fit don't change it.
 
 Lyrics grow with the window in Theater Mode, up to two and a half times their size on the Queue cover. On a 1080p window they're about twice the size.
 
@@ -56,7 +62,7 @@ With the cover hidden, Theater Mode always fills the window: the Bars and Lines 
 
 With a [pane layout](/guides/layout/), Theater Mode covers the panes, and leaving it brings them back as they were. Its player bar is the sliding one described above, wherever your player bar is docked or whichever pane holds it.
 
-Theater Mode is the whole window for a while. For a now-playing area that stays beside the library, use a **Now Playing** pane, with **Visualizer** and **Lyrics** panes of their own if you want those apart from the cover. Now Playing sizes the cover by **Cover Pane Fit**, while Theater Mode follows the artwork column settings.
+Theater Mode is the whole window for a while. For a now-playing area that stays beside the library, use a **Now Playing** pane, with **Visualizer** and **Lyrics** panes of their own if you want those apart from the cover. Now Playing sizes the cover by **Cover Pane Fit**, while Theater Mode uses **Theater Cover Fit**, so the two can differ.
 
 ## Fullscreen
 
@@ -70,6 +76,7 @@ Theater Mode changes the layout, not the window. To also make the window fullscr
 
 | Setting | `config.toml` key | Default |
 | :--- | :--- | :--- |
+| Theater Cover Fit | [`theater_cover_fit`](/reference/config/#theater) | Native |
 | Theater Controls | [`theater_controls`](/reference/config/#theater) | Auto-hide |
 | Theater Fills the Screen | [`theater_window_fullscreen`](/reference/config/#theater) | Off |
 | Cover Art | [`artwork_cover`](/reference/config/#artwork-column) | Show |

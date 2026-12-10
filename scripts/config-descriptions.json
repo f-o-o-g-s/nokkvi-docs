@@ -587,6 +587,9 @@
   "theater_controls": {
     "description": "How Theater Mode shows the player bar. Options: `auto_hide` (slides away 2.5 seconds after the last mouse or key activity, back on any movement), `always_shown`, `always_hidden` (hotkeys still work)."
   },
+  "theater_cover_fit": {
+    "description": "How Theater Mode sizes the cover. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the window and cuts off what doesn't fit), `stretch` (fills it edge to edge). Separate from `artwork_column_mode` and `cover_pane_fit`. Also in Theater Mode's right-click menu. With the cover hidden in Theater Mode (`artwork_cover`) the panel always fills the window."
+  },
   "theater_window_fullscreen": {
     "description": "When `true`, entering Theater Mode also makes the window fullscreen and leaving restores the previous window mode. When `false`, only the layout changes."
   },
