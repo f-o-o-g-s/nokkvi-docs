@@ -3,7 +3,7 @@ title: Theater Mode
 description: A now-playing layout that fills the window with the cover, the visualizer and the lyrics, with a player bar that slides away when you're not using it.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 Theater Mode hides the library, the toolbar and the navigation, and fills the window with what's playing: the cover art, the visualizer drawn over it, and the lyrics. The player bar is still there, but it slides away after a few idle seconds and slides back the moment you move the mouse.
 
@@ -44,11 +44,20 @@ Keys that go somewhere leave Theater Mode and then do their thing: the view keys
 
 How the cover fills the window is the **Theater Cover Fit** setting (Settings → Interface → Theater):
 
-- **Native** (default): the cover keeps its own shape, centered, with your theme's artwork background around it.
+- **Native** (default): the cover keeps its own shape, centered. **Extend Cover Edges** (on by default) stretches its outer edges across the space beside it, fading into the background; turn it off for your theme's plain artwork background there.
 - **Crop to Fill**: the cover fills the window and the parts that don't fit are cut off.
 - **Stretch**: the cover fills the window edge to edge, stretched to its shape.
 
-The same three are in Theater Mode's right-click menu under **Cover Fit**, so you can switch without leaving. Theater Cover Fit is its own setting: the views' artwork column and the panes' Cover Pane Fit don't change it.
+The same three are in Theater Mode's right-click menu under **Cover Fit**, followed at Native by Extend Cover Edges, so you can switch without leaving. Theater Cover Fit is its own setting: the views' artwork column and the panes' Cover Pane Fit don't change it. Extend Cover Edges is one setting for Theater Mode and the panes.
+
+<Tabs syncKey="extend-cover-edges">
+  <TabItem label="Extend Cover Edges on">
+    ![Theater Mode at Native with Currents centered and its outer edges stretched across the space on both sides, fading into the background](../../../assets/cover-extend-edges.webp)
+  </TabItem>
+  <TabItem label="Off">
+    ![Theater Mode at Native with Currents centered and the plain artwork background on both sides](../../../assets/cover-extend-edges-off.webp)
+  </TabItem>
+</Tabs>
 
 Lyrics grow with the window in Theater Mode, up to two and a half times their size on the Queue cover. On a 1080p window they're about twice the size.
 
@@ -77,6 +86,7 @@ Theater Mode changes the layout, not the window. To also make the window fullscr
 | Setting | `config.toml` key | Default |
 | :--- | :--- | :--- |
 | Theater Cover Fit | [`theater_cover_fit`](/reference/config/#theater) | Native |
+| Extend Cover Edges | [`cover_extend_edges`](/reference/config/#artwork-column) | On |
 | Theater Controls | [`theater_controls`](/reference/config/#theater) | Auto-hide |
 | Theater Fills the Screen | [`theater_window_fullscreen`](/reference/config/#theater) | Off |
 | Cover Art | [`artwork_cover`](/reference/config/#artwork-column) | Show |

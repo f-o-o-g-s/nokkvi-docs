@@ -107,8 +107,11 @@
   "close_to_tray": {
     "description": "When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on."
   },
+  "cover_extend_edges": {
+    "description": "At `native` fit, stretch the cover's outer edges across the empty space beside it, fading into the backdrop. Applies to Now Playing and Browsing Art panes (`cover_pane_fit`) and Theater Mode (`theater_cover_fit`); the views' own artwork column has no space beside its cover. MilkDrop over the cover leaves the plain backdrop. `false` always does. Also in those panes' right-click menus and Theater Mode's, while the fit is `native`."
+  },
   "cover_pane_fit": {
-    "description": "How Now Playing and Browsing Art panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in those panes' right-click menus."
+    "description": "How Now Playing and Browsing Art panes size the cover, whatever `artwork_column_mode` says. Options: `native` (its own shape, with the backdrop beside it, which `cover_extend_edges` fills with the cover's stretched edges), `crop` (fills the pane and cuts off what doesn't fit), `stretch` (fills it edge to edge). Also in those panes' right-click menus."
   },
   "crossfade_album_gapless": {
     "description": "When enabled, consecutive tracks from the same album play gapless so authored segues stay tight. Crossfade still applies between different albums, on shuffle, and on compilations."
@@ -302,8 +305,23 @@
   "pane_layout": {
     "description": "Your pane layout as a written spec, such as `\"row(60, main, queue)\"`. Empty is the plain single view. Written by the layout editor and `nokkvi layout`, and read back at every launch, so it can be edited by hand. See [Pane Layout](/guides/layout/#writing-a-layout-by-hand)."
   },
+  "player_bar_card_position": {
+    "description": "Where the Over the Cover card sits on its cover. Options: `top`, `middle`, `bottom` (along the bottom edge, or the top edge over a Browsing Art pane following a library view, whose details sit at the bottom). A card waiting at the bottom of the window sits there whatever this says. Only applies when `player_bar_over_cover_style = \"card\"`."
+  },
+  "player_bar_card_surface": {
+    "description": "What the Over the Cover card is drawn on. Options: `tinted` (a shade of the playing cover's main color, darkened under light text or lightened under dark), `theme` (the theme's own raised surface). Over a Browsing Art pane following a library view, the card always uses the theme's surface. Only applies when `player_bar_over_cover_style = \"card\"`."
+  },
   "player_bar_menu_modes": {
     "description": "Mode buttons kept off the player bar and in its overflow (⋮) menu only, where they still show their state and toggle. Keys: `shuffle`, `repeat`, `consume`, `autoplay`, `crossfade`, `bit_perfect`, `eq`, `visualizer`, `sfx`, `lyrics`. Set from **Settings → Interface → Player Bar → Queue Mode Buttons** and **Audio Mode Buttons**."
+  },
+  "player_bar_over_cover": {
+    "description": "Over the Cover: take the player bar out of its dock and show the controls over a cover on screen. With one view filling the window, that's the Queue's artwork column beside the list, and other views keep the bar docked; in a pane layout, a Now Playing, Browsing Art, Visualizer or Lyrics pane. Where no such cover has room, the controls wait out of sight at the bottom of the window and come up when you point there. Also in the player bar's and the cover's right-click menus. [Learn more &rarr;](/guides/library-basics/#over-the-cover)"
+  },
+  "player_bar_over_cover_auto_hide": {
+    "description": "Slide the Over the Cover card or bar away a moment after the pointer stops on the cover (unless it's on the controls themselves) or once it leaves the cover. It comes back when you point at the cover or press a playback key. `false` keeps it up over the cover, even while the window is in the background; controls waiting at the bottom of the window still slide away. Only applies when `player_bar_over_cover` is on."
+  },
+  "player_bar_over_cover_style": {
+    "description": "What Over the Cover shows. Options: `card` (a Now Playing card with the song, the seek bar, the transport and the volume), `bar` (the player bar itself, along the bottom of the pane or the Queue's column, or down from the top of a Browsing Art pane following a library view). Only applies when `player_bar_over_cover` is on."
   },
   "player_bar_show_active_modes": {
     "description": "Bring a mode button listed in `player_bar_menu_modes` back to the player bar while its mode is on. Off: it stays in the overflow menu, whose button shows a dot while a mode in it is on."
@@ -588,7 +606,7 @@
     "description": "How Theater Mode shows the player bar. Options: `auto_hide` (slides away 2.5 seconds after the last mouse or key activity, back on any movement), `always_shown`, `always_hidden` (hotkeys still work)."
   },
   "theater_cover_fit": {
-    "description": "How Theater Mode sizes the cover. Options: `native` (its own shape, with the backdrop beside it), `crop` (fills the window and cuts off what doesn't fit), `stretch` (fills it edge to edge). Separate from `artwork_column_mode` and `cover_pane_fit`. Also in Theater Mode's right-click menu. With the cover hidden in Theater Mode (`artwork_cover`) the panel always fills the window."
+    "description": "How Theater Mode sizes the cover. Options: `native` (its own shape, with the backdrop beside it, which `cover_extend_edges` fills with the cover's stretched edges), `crop` (fills the window and cuts off what doesn't fit), `stretch` (fills it edge to edge). Separate from `artwork_column_mode` and `cover_pane_fit`. Also in Theater Mode's right-click menu. With the cover hidden in Theater Mode (`artwork_cover`) the panel always fills the window."
   },
   "theater_window_fullscreen": {
     "description": "When `true`, entering Theater Mode also makes the window fullscreen and leaving restores the previous window mode. When `false`, only the layout changes."
@@ -650,8 +668,8 @@
   "visualizer.bars.led_bars": {
     "description": "Render bars as discrete LED segments (VU meter style)."
   },
-  "visualizer.bars.led_segment_height": {
-    "description": "Height of each LED segment in pixels (LED mode only; 2.0 to 20.0)."
+  "visualizer.bars.led_segment_height_percent": {
+    "description": "Height of each LED segment as a share of the bars' full height (`0.02` = 2%), so a column keeps about the same number of LEDs at any window size (LED mode only; 0.005 to 0.10)."
   },
   "visualizer.bars.max_bars": {
     "description": "Maximum number of bars the dynamic layout will try to fit (16 to 2048)."
