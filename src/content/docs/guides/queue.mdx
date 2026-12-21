@@ -66,18 +66,23 @@ A row's right-click menu also carries **Remove Duplicates**, which shrinks the q
 
 When you play a playlist, the queue toolbar leads with it: the playlist's cover and name sit at the start of the toolbar, ahead of the sort control. The cover is the playlist's uploaded image if it has one, otherwise a 2×2 collage of its first albums' covers. Hover it for a *Playing from playlist* reminder.
 
-![The queue toolbar playing from a smart playlist: collapsed to its slim strip (top), and revealed with the playlist's edit button (bottom)](../../../assets/queue-playing-from.webp)
-
-In the [Compact toolbar](/guides/library-basics/#compact-toolbar), or with the auto-hide toolbar collapsed to its slim strip, a small cover and the name start the strip, before the sort label and song count. In the full toolbar they're bigger, followed by the playlist's own buttons:
+On the [Compact toolbar](/guides/library-basics/#compact-toolbar) (the default), a small cover, the name and a chevron start the strip, before the sort label and song count, and the three are one button. Click it for the playlist's menu:
 
 - **Save Queue as Playlist** opens the save-as-playlist dialog, the same one `Ctrl + S` opens.
 - **Edit Playlist** opens the playlist for editing: the [track editor](/guides/playlists/#editing-playlists) for a regular playlist, the [rules editor](/guides/smart-playlists/#the-rules-editor) for a smart one.
+- **Push to server** and **Pull from server**, when your server supports [queue sync](#queue-sync).
 
-A [smart playlist](/guides/smart-playlists/) shows its sparkles mark after its name in the revealed toolbar, and only the edit button: its tracks come from its rules, so there is nothing to save over.
+{/* IMAGE: queue-playlist-menu */}
+
+A [smart playlist](/guides/smart-playlists/) shows its sparkles mark after its name, and its menu has no Save Queue as Playlist: its tracks come from its rules, so there is nothing to save over.
+
+On the Full toolbar the cover and name are bigger, and the playlist's commands are buttons after them: save and edit, or only edit for a smart playlist. Push and pull stay on the [sync button](#queue-sync). With Auto-hide Toolbar on, the collapsed strip starts with a small cover and the name.
+
+![The Full toolbar playing from a smart playlist: collapsed to its slim strip by Auto-hide Toolbar (top), and revealed with the playlist's edit button (bottom)](../../../assets/queue-playing-from.webp)
 
 In the full toolbar, rest the pointer on the cover or name for a moment and the playlist's details open under it (the Compact toolbar keeps its one height, so it doesn't): its description, song count, total length, when it was last updated, and whether it's public or private. They close when the pointer leaves.
 
-In a narrow window the name shortens first, then the revealed toolbar's song count steps aside, and finally only the cover remains; hover it for the playlist's name. With the `hairline` or `hidden` [collapsed appearance](/reference/config/#interface-settings), the playlist shows once the toolbar is revealed.
+In a narrow window the name shortens first, then the song count steps aside, and finally only the cover remains; hover it for the playlist's name. On the Compact toolbar the cover alone still opens the menu. With the `hairline` or `hidden` [collapsed appearance](/reference/config/#interface-settings), the playlist shows once the toolbar is revealed.
 
 The playlist stays in the toolbar across restarts. Playing something else in place of the queue clears it, and so does clearing the queue with `Shift + D`.
 
@@ -85,7 +90,7 @@ The playlist stays in the toolbar across restarts. Playing something else in pla
 
 Nokkvi can save your whole queue to the Navidrome server and pull it back later — on another machine, or in a fresh session after you restart. The playing track and its exact position travel with it, so a pull drops you back mid-song rather than at the top of the list.
 
-A single **sync** button — a two-way (up-and-down) arrows icon — appears in the queue header once your server supports it. Clicking it opens a small menu with two rows; each spells out what it replaces, so the direction is unmistakable before you commit:
+A single **sync** button — a two-way (up-and-down) arrows icon — appears in the queue header once your server supports it. On the Compact toolbar with a playlist playing, the two rows are in [the playlist's menu](#playing-from-a-playlist) instead, with the same lines under them. Clicking the sync button opens a small menu with two rows; each spells out what it replaces, so the direction is unmistakable before you commit:
 
 - **Push to server** — *Replaces the queue saved on the server.* Saves the current queue as a full replace: the server holds one saved queue per user, and each push overwrites the previous one. Pushing an *empty* queue is refused rather than wiping the saved copy, so you can't clear it by accident. A toast confirms `Pushed N tracks to server`.
 - **Pull from server** — *Replaces your local queue.* Swaps your local queue for the server's saved one. It doesn't change whether you're playing or paused: if you were listening, playback continues from the saved track and position; if you were paused, you stay paused and pressing Play picks up from that spot. A toast confirms `Pulled N tracks from server`, or reports `No saved queue on server` when nothing was ever pushed.
@@ -100,7 +105,7 @@ The round trip is faithful in the ways that usually break:
 
 ### Requirements
 
-Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome added in **0.58.5**. The sync button stays hidden until Nokkvi confirms the server advertises the extension at login, and it also hides during [radio playback](/guides/radio/) — where the position is a stream offset, not a track. On an older server the button simply doesn't appear.
+Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome added in **0.58.5**. The sync button and the playlist menu's two rows stay hidden until Nokkvi confirms the server advertises the extension at login, and they also hide during [radio playback](/guides/radio/) — where the position is a stream offset, not a track. On an older server they simply don't appear.
 
 ### From the command line
 
@@ -123,7 +128,7 @@ The gear icon in the queue header toggles optional columns. Toggles persist per-
 
 | Column | Notes |
 | :----- | :---- |
-| **Multi-select** | Adds a leading checkbox column and a tri-state header. See [Library Basics → Multi-select](/guides/library-basics/#multi-select). |
+| **Select** | Adds a leading checkbox column and a tri-state header. See [Library Basics → Multi-select](/guides/library-basics/#multi-select). |
 | **Index** | Row number. |
 | **Thumbnail** | Per-track album cover. |
 | **Stars** | 0–5 star rating. |
@@ -152,7 +157,9 @@ Autoplay keeps the queue from running dry. It's off by default. Turn it on with 
 
 **When it adds.** While a queue song is playing or paused and at most one song is left after it, Autoplay adds 10 songs to the end of the queue. It checks all the time, so it doesn't matter how the queue got short: a song ending, you removing rows, or turning Autoplay on near the end. A stopped queue asks for nothing, and neither does one still loading a big Songs play.
 
-**What it adds.** Songs like the last three you played or queued: the server's similar songs first, then songs from the same genre, then more by the same artist. It leaves out anything already in the queue or your play history, tracks under a minute, and songs rated one star, and keeps it to two songs per artist when it can. If none of that turns up a single song, it adds random songs from your library instead.
+**What it adds.** Songs like the last three you played or queued: the server's similar songs first, then songs from the same genre, then more by the same artist. It leaves out anything already in the queue or your play history, tracks under a minute, and songs you rated 1 star, and keeps it to two songs per artist when it can. If none of that turns up a single song, it adds random songs from your library instead.
+
+**Skipping more low-rated songs.** **Settings → Playback → Skip Low-Rated Songs** raises the cut from 1 star to 2 or 3 stars and below ([`skip_low_rated`](/reference/config/#playback-settings)). Unrated songs always stay in, and songs you queue yourself are never limited. A change counts from the next batch. [Instant Mix](/guides/library-basics/#instant-mix) follows the same setting.
 
 **The mark.** Songs Autoplay added show a small infinity sign before the artist in the Queue (hover it for *Added by Autoplay*). The mark only lasts until you quit Nokkvi.
 

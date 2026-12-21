@@ -28,7 +28,7 @@ Right under the Trawl row sits **Instant Mix**: one press gets you a queue of so
 
 Either way `Enter` takes you to the Queue, like every other Harbour play. With the queue in a [pane](/guides/layout/) of its own, you stay where you are. `Shift + A` adds the same mix to the end of the queue instead, leaving out songs that are already in it.
 
-What goes into the mix: Nokkvi asks your Navidrome server for songs similar to each seed, and when a seed comes back thin it fills in with random songs from the seed's genre, then songs by the seed's artist. Songs under a minute and songs you rated one star are left out, and so are the seeds themselves. A mix holds up to 50 songs. Building one can take a few seconds when your server asks Last.fm or Deezer for similar songs, so the row reads *Building…* and a toast stays up until it's ready, and pressing it again meanwhile does nothing. Your queue, its Playing From header and a playing station stay as they are until the mix plays, and a mix that's ready after you started something else is dropped. If nothing similar turns up, or every song in the mix is already queued, a toast tells you.
+What goes into the mix: Nokkvi asks your Navidrome server for songs similar to each seed, and when a seed comes back thin it fills in with random songs from the seed's genre, then songs by the seed's artist. Songs under a minute and songs you rated 1 star are left out, and so are the seeds themselves. **Settings → Playback → Skip Low-Rated Songs** raises that cut to 2 or 3 stars and below; unrated songs always stay in. A mix holds up to 50 songs. Building one can take a few seconds when your server asks Last.fm or Deezer for similar songs, so the row reads *Building…* and a toast stays up until it's ready, and pressing it again meanwhile does nothing. Your queue, its Playing From header and a playing station stay as they are until the mix plays, and a mix that's ready after you started something else is dropped. If nothing similar turns up, or every song in the mix is already queued, a toast tells you.
 
 ## Discovery shelves
 
@@ -105,7 +105,7 @@ While music plays, the night sky moves with it: the aurora's rays rise and fall 
 
 ## Whole-library search
 
-The search box in the Harbour header searches your **entire library at once** — the only search in Nokkvi that isn't scoped to a single view. Type at least two characters and results come back grouped by type, in this order:
+The search box in the Harbour toolbar searches your **entire library at once** — the only search in Nokkvi that isn't scoped to a single view. On the [One Strip](/guides/library-basics/#one-strip) line it rests as a magnifier until you click it or press `/`. Type at least two characters and results come back grouped by type, in this order:
 
 **Artists · Albums · Songs · Genres · Playlists**
 
