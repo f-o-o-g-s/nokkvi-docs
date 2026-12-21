@@ -27,6 +27,8 @@ For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Sho
 
 ## Navigation tabs
 
+The current tab is raised a little and carries a thin accent line on the edge facing the list: along its bottom on the top bar, on the list's side in the sidebar. With rounded corners (the default) the tab is a pill and the line is a short bar under its label. A [Navigation pane](/guides/layout/#panels)'s items and a pane's own tabs look the same.
+
 Drag a tab along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
 
 ![Dragging the Genres tab to the left in the top bar: the Songs tab has stepped aside to make room](../../../assets/nav-tab-drag.webp)
@@ -46,6 +48,27 @@ Right-click a tab and pick **Hide Tab**, or untick it under **Settings → Inter
 ### Which end the buttons sit at
 
 The app menu button and the Harbour button each sit at one end of the top bar or the sidebar. Right-click either one for **Move to Other End**. The app menu's end is also **Settings → Interface → App Menu Button at End** ([`nav_menu_at_end`](/reference/config/#interface-settings)). Harbour's end follows its place in the tab order: the bars put it at the start while it comes before every tab that shows, and at the end otherwise. In a Navigation pane you can drag it among the tabs.
+
+### One Strip
+
+With the tabs along the top and the [Compact toolbar](#compact-toolbar), both the defaults, the tabs and the toolbar of the list under them share one line, so the list gets the room a second strip would take. The current tab is the list the tools beside it act on. **Settings → Interface → One Strip** turns it off; the row shows right under Navigation Layout while the tabs are on top and the toolbar is Compact. In the config file it's [`nav_one_strip`](/reference/config/#interface-settings).
+
+{/* IMAGE: one-strip */}
+
+The tabs and the toolbar go back to two strips wherever no list sits right under the tabs:
+
+- Song info in the top bar ([Track Info Display](/reference/track-info-display/) set to Top Bar or Top Bar Under).
+- The cover stacked above the list: an Always Vertical [artwork](/guides/artwork/) mode, or Auto in a narrow window taller than it is wide.
+- Panes side by side under the bar in a [pane layout](/guides/layout/), unless the bar is docked on the main view's pane itself (see [Moving the bars](/guides/layout/#moving-the-bars)).
+- The layout editor and [Theater Mode](/guides/theater-mode/).
+
+In Settings, the playlist editor and the Library Browser's split view, the line stays put with the tabs in their places and leaves the toolbar's half empty. The split view's queue keeps its own toolbar.
+
+On the line, the search rests as a magnifier at the end. Click it or press `/` and it opens to the left, and the buttons move over to make room.
+
+The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, then the Harbour button. Harbour still opens with its key (`8`), and both come back as the window widens.
+
+{/* IMAGE: one-strip-narrow */}
 
 ## App menu
 
@@ -73,9 +96,9 @@ Navigation steps the focused item up or down by one (`Backspace` / `Tab`, or the
 
 ![The player bar at the bottom of every view — the metadata strip along its top, then transport on the left, the progress bar in the middle, mode toggles and volume on the right](../../../assets/player-bar.webp)
 
-The strip at the bottom of every view is fixed-height and shared across all views. By default a metadata strip (the track's format, title, artist, album, and bitrate) runs along its top, over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player), a second Player Bar Style that puts the now-playing cover beside the title. Stop isn't a transport button; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
+The strip at the bottom of every view is fixed-height and shared across all views. By default a metadata strip (the track's format, title, artist, album, and bitrate) runs along its top, over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, autoplay, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player), a second Player Bar Style that puts the now-playing cover beside the title. Stop isn't a transport button; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
 
-In a [pane layout](/guides/layout/#moving-the-bars), the bar can dock at the top or bottom of the window or of any pane, as wide as that pane, or be a Player Bar pane that grows up to twice its size. Its buttons fold by the bar's own width. A Metadata Strip or Seek Bar pane takes that part off the bar. With [Over the Cover](#over-the-cover) on and a cover pane in the layout, the bar leaves its dock for that pane.
+In a [pane layout](/guides/layout/#moving-the-bars), the bar can dock at the top or bottom of the window or of any pane, as wide as that pane, or be a Player Bar pane that grows up to twice its size. Its buttons fold by the bar's own width. A Metadata Strip or Seek Bar pane takes that part off the bar. With [Over the Cover](#over-the-cover) on and a cover pane in the layout, the bar leaves its dock for that pane. Or put the Now Playing card in a pane of its own in place of the bar: a Now Playing Card pane (see [Panels](/guides/layout/#panels)).
 
 ### Seek bar styles
 
@@ -130,7 +153,7 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 **Over the Cover** (**Settings → Interface → Player Bar**, [`player_bar_over_cover`](/reference/config/#interface-settings)) takes the player bar out of its dock and puts the controls over a cover on screen. It's off by default. The cover it uses:
 
 - With one view filling the window, the Queue's artwork column while it sits beside the list. With the cover stacked above the list instead, the controls wait at the bottom of the window. Other views, the Library Browser's split view and an artwork column set to Never keep the bar docked.
-- In a [pane layout](/guides/layout/), the first pane with room for it, in this order: Now Playing, Browsing Art, Visualizer, Lyrics. A layout without any of those keeps the bar docked. With one of them in the layout, even behind a tab, a Player Bar pane with no other tabs gives its room to its neighbours.
+- In a [pane layout](/guides/layout/), the first pane with room for it, in this order: Now Playing, Browsing Art, Visualizer, Lyrics. A layout without any of those keeps the bar docked. With one of them in the layout, even behind a tab, a Player Bar pane with no other tabs gives its room to its neighbours. A layout with a Now Playing Card pane lifts nothing: the card stays in its pane.
 - Where no such cover has room right now, the controls wait out of sight at the bottom of the window and come up when you point there.
 
 [Theater Mode](/guides/theater-mode/#the-player-bar) keeps its own player bar either way.
@@ -139,7 +162,7 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 
 <Tabs syncKey="over-the-cover-style">
   <TabItem label="Card">
-    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: Let It Happen, Tame Impala · Currents, a heart and the ⋮ button, the seek bar at 1:36 with 6:10 left, shuffle, previous, pause, next, repeat and the volume](../../../assets/over-the-cover-card.webp)
+    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: a small copy of the cover beside Let It Happen, Tame Impala · Currents, five rating stars, a heart and the ⋮ button, the seek bar and its times, shuffle, previous, pause, next, repeat and the volume](../../../assets/over-the-cover-card.webp)
   </TabItem>
   <TabItem label="Bar">
     ![The Queue with Currents playing and the player bar along the bottom of its cover, the metadata strip above its controls](../../../assets/over-the-cover-bar.webp)
@@ -147,19 +170,24 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 </Tabs>
 
 
-- **Card** (default): a Now Playing card with the song's title, artist and album, a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Its ⋮ button opens a menu of the playback modes the card has no button for, such as Consume, Crossfade and the Equalizer. With no navigation bar or Navigation pane on screen, the card adds a ≡ button for the app menu. The scroll wheel anywhere on the card sets the volume. On a cover under 440 pixels wide the card leaves out the album and shows the volume as an icon alone; under 360, shuffle and repeat move into the ⋮ menu.
+- **Card** (default): a Now Playing card with the song's title, artist and album, five rating stars and a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Where there's room, a small sharp copy of the cover sits beside the controls. Click a star to rate the song, or the last filled one to take a star off. Its ⋮ button opens a menu of the playback modes the card has no button for, such as Consume, Crossfade and the Equalizer. With no navigation bar or Navigation pane on screen, the card adds a ≡ button for the app menu. The scroll wheel anywhere on the card sets the volume. On a narrower cover the card gives things up in steps: first the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest covers shuffle and repeat move into the ⋮ menu. The stars step aside whenever the title would get too little room.
 - **Bar**: the player bar itself, along the bottom of the pane (or of the Queue's column). A Standard bar shows the [metadata strip](/reference/track-info-display/) above its controls, whatever Track Info Display says, unless a Metadata Strip pane or the top bar already shows it.
 
 A Browsing Art pane following a library view keeps that view's details along its bottom, so there the bar comes down from the top edge, and so does a card set to Bottom.
 
-Two more settings shape the card:
+Three more settings shape the card:
 
-- **Card Surface**: **Tinted** (default) draws the card in a shade of the playing cover's main color, **Theme** on the theme's own raised surface. Over a Browsing Art pane following a library view, the card always uses the theme's surface.
+- **Card Surface**: **Tinted** (default) draws the card in a shade of the playing cover's main color, **Frosted** on the whole playing cover, blurred, and **Theme** on the theme's own raised surface. The small cover shows on all three. Over a Browsing Art pane following a library view, which shows that view's album rather than the playing one, Tinted takes the theme's surface and Frosted keeps its frost.
 - **Card Position**: along the top of the cover, across its middle, or along its bottom (default). A card waiting at the bottom of the window sits there whatever this says.
+- **Rating Stars** (on by default): the five stars beside the heart. Turn it off for a card without them.
+
+{/* IMAGE: over-the-cover-card-frosted */}
+
+Card Surface and Rating Stars show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
 
 The controls slide over the cover when you point at it or press a playback key. While the window has focus, a new song brings up the card too, or a bar that shows the song's name. With **Auto-Hide** on (default), they slide away a moment after the pointer stops on the cover, unless it's on the controls themselves, or once it leaves the cover. Turn it off and they stay up, even while the window is in the background; controls waiting at the bottom of the window still slide away.
 
-You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu: Over the Cover, its style, Card Surface, Card Position, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
+You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu: Over the Cover, its style, Card Surface, Card Position, Rating Stars, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
 
 [`nokkvi status`](/guides/cli/) reports where the bar is.
 
@@ -171,13 +199,15 @@ Search is case-insensitive in every view. The fields each view's search hits var
 
 ### Compact toolbar
 
-**Settings → Interface → Toolbar Style → Compact** turns the sort and search bar above each list into one slim strip with the same controls: the sort name opens the sort menu, the icons are the header's buttons, and the open stretch before the count is the search field. Click that stretch or press `/` to search; it draws its box while you hover it, type or keep a query. The strip never changes height, so the rows under it never move.
+The sort and search bar above each list is a slim strip by default, the Compact toolbar: the sort name opens the sort menu, the icons are the header's buttons, and the open stretch before the count is the search field. Click that stretch or press `/` to search; it draws its box while you hover it, type or keep a query. The strip never changes height, so the rows under it never move. With the tabs along the top, [One Strip](#one-strip) puts it on the tabs' line.
 
-![The Compact toolbar under the top bar: the sort name, its direction arrow and the header icons on the left, the item count on the right](../../../assets/compact-toolbar.webp)
+![The Compact toolbar: the sort name, its direction arrow and the header icons on the left, the item count on the right](../../../assets/compact-toolbar.webp)
 
-On a narrow strip a search in progress takes the buttons' room and keeps the count, and the buttons come back when the search ends. A strip too narrow for the whole count drops the total play time first. The style applies to every view's header, and in the config file it's [`toolbar_style`](/reference/config/#interface-settings).
+On a narrow strip a search in progress takes the buttons' room and keeps the count, and the buttons come back when the search ends. A strip too narrow for the whole count drops the total play time first.
 
-The other way to save room is **Auto-hide Toolbar** (off by default), which folds the full bar to a thin line until you hover it or use a sort or search key. It doesn't apply to the Compact toolbar.
+**Settings → Interface → Toolbar Style → Full** brings back the tall bar with bigger buttons. A config file that already says `full` keeps it. The style applies to every view's header, and in the config file it's [`toolbar_style`](/reference/config/#interface-settings).
+
+The Full bar has one more way to save room: **Auto-hide Toolbar** (off by default) folds it to a thin line until you hover it or use a sort or search key. Its rows show in Settings only under the Full style.
 
 ## Sorting
 
@@ -191,7 +221,7 @@ The bare arrows seek the playing track instead — see [Seek Backward / Seek For
 
 Each view exposes its own set of sort modes — see the per-view guide. The dynamic column on the right side of the row often adapts to the current sort (e.g. showing release year, play count, or genre).
 
-The sort picker lives in the view header and sizes itself to its widest option — views with short sort lists (Radio's single Name, narrower picker sets) reclaim the spare space for the search field and the item count. The opened dropdown still spans the trigger so every option stays readable.
+On the Compact toolbar the sort name is only as wide as its label, right against the direction arrow, and its menu is still wide enough for every mode. On the Full toolbar the sort picker sizes itself to its widest option — views with short sort lists (Radio's single Name, narrower picker sets) reclaim the spare space for the search field and the item count. The opened dropdown still spans the trigger so every option stays readable.
 
 ## Roulette
 
@@ -218,7 +248,7 @@ When a selection is active, **Enter** plays everything selected and **Shift + A*
 
 ### Optional checkbox column
 
-Each list view's columns gear (top-right of the view) has a **Multi-select** toggle that adds a leading checkbox column plus a tri-state header checkbox. The row checkboxes mirror the same selection set as `Ctrl + Click` / `Shift + Click`, and the header toggles between *select all*, *clear*, and *partial* depending on the current state. Available on Albums, Artists, Genres, Playlists, Queue, Songs, and the Similar tab in the Library Browser. Radio doesn't expose it.
+Each list view's columns gear (top-right of the view) has a **Select** toggle that adds a leading checkbox column plus a tri-state header checkbox. The row checkboxes mirror the same selection set as `Ctrl + Click` / `Shift + Click`, and the header toggles between *select all*, *clear*, and *partial* depending on the current state. Available on Albums, Artists, Genres, Playlists, Queue, Songs, and the Similar tab in the Library Browser. Radio doesn't expose it.
 
 ## Stars and ratings
 
@@ -264,6 +294,7 @@ Right-click menus are grouped by dividers in one order everywhere: what plays no
 - On a multi-selection, it builds one mix like up to five of the selected rows.
 - Building can take a few seconds while your server asks Last.fm or Deezer for similar songs. A toast says it's being built, and nothing changes until the mix is ready. If you start something else meanwhile, the mix is dropped.
 - A mix that gets no answer from the server within a minute is given up.
+- Songs you rated 1 star are left out, or up to 2 or 3 stars with **Settings → Playback → Skip Low-Rated Songs**. Unrated songs always stay in.
 
 How the songs are picked is the same as [Harbour's Instant Mix](/guides/harbour/#instant-mix), except that a single song you picked plays first. Find Similar (also on album rows) is the browse-first twin: it opens the songs in a panel instead of playing them.
 
