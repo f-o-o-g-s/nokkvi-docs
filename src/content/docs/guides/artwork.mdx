@@ -41,12 +41,14 @@ In a [pane layout](/guides/layout/), the panel can move into a **Browsing Art** 
   <TabItem label="Horizontal">
     Artwork sits beside the slot list. Used by `always_native`, `always_stretched`, and `auto` on wide windows.
 
-    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player bar sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). The Library Browser's split view keeps them full width. This is only when one view fills the window: in a pane layout the column stays inside its pane, and the bars keep their docked width.
+    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player bar sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). With [One Strip](/guides/library-basics/#one-strip) on, the line that holds the tabs and the list's toolbar sits there too. The Library Browser's split view keeps them full width. This is only when one view fills the window: in a pane layout the column stays inside its pane, and the bars keep their docked width.
 
     ![Horizontal artwork layout: square cover beside the slot list](../../../assets/artwork-panel-horizontal.webp)
   </TabItem>
   <TabItem label="Vertical">
     Artwork stacks above the slot list. Used by `always_vertical_native`, `always_vertical_stretched`, and `auto` on tall windows.
+
+    The cover sits between the tabs and the list here, so [One Strip](/guides/library-basics/#one-strip) gives way: the tabs and the list's toolbar keep a strip each. Under the two vertical modes that holds in every view; under `auto`, while the window is tall enough to stack the cover.
 
     ![Vertical artwork layout: square cover stacked above the slot list](../../../assets/artwork-panel-vertical.webp)
   </TabItem>

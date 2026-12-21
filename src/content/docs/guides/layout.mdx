@@ -84,6 +84,7 @@ nokkvi layout 'over(main, player-bar)'
 One pane can be the **main view**. It follows the nav tabs and the view keys, so it shows Albums when you click Albums, as the whole window used to. Any other pane can **pin** a view (Queue, Albums, Artists, Songs, Genres, Playlists, Radios or Harbour), and that view stays on screen whatever the tabs do. Each view can be on screen once. Beside a main view, one view always stays unpinned, so the main view has something to show.
 
 - A click in a pane moves the keyboard to it, and so does a nav tab or a view's hotkey (`1` to `8`) for a pinned view. `Ctrl + Arrow` moves the keyboard to the nearest pane showing a view on that side, past panes like Now Playing or Track Info. A ring around the focused pane shows for a moment after a key press or a click.
+- When the top bar shares its line with the main view's toolbar ([One Strip](/guides/library-basics/#one-strip)), the lit tab is the main view's, the list under those tools. While a pinned view in another pane has the keyboard, its tab gets a thin grey line, without the raise.
 - A play started from a pane beside the queue keeps the keyboard where it was.
 - Drag a row from a Songs, Albums, Artists or Genres pane into the queue's pane to drop it at that spot.
 
@@ -102,9 +103,9 @@ Every pane's title bar has buttons on the right:
 
 - **Move** a pane by dragging the empty part of its title bar onto another pane. Drop it near the window's edge to put it across the whole window there.
 - **Resize** by dragging the gap between two panes, editor open or not. Turn on **Settings → Interface → Lock Pane Sizes** to allow it only while the editor is open.
-- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar and Navigation). After the groups come **Empty** and, when you're choosing another panel, **Cancel**. In a small pane the chips stack and the picker scrolls. Hover a panel for a tooltip saying what it shows (Browsing Art's says it follows the view you're browsing, and the playing song under the Queue), and pick one.
+- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar, Now Playing Card and Navigation). After the groups come **Empty** and, when you're choosing another panel, **Cancel**. In a small pane the chips stack and the picker scrolls. Hover a panel for a tooltip saying what it shows (Browsing Art's says it follows the view you're browsing, and the playing song under the Queue), and pick one.
 
-![An empty pane listing what it can show in three groups: Views with the main view, the eight views and Browsing Art; Playing song with Now Playing, Visualizer, Lyrics and Track Info; Controls with Metadata Strip, Seek Bar, Player Bar and Navigation](../../../assets/layout-picker.webp)
+![An empty pane listing what it can show in three groups: Views with the main view, the eight views and Browsing Art; Playing song with Now Playing, Visualizer, Lyrics and Track Info; Controls with Metadata Strip, Seek Bar, Player Bar, Now Playing Card and Navigation](../../../assets/layout-picker.webp)
 
 A layout holds up to 12 panels, tabs included. An edit that would leave a pane without enough room is refused with a message.
 
@@ -138,7 +139,10 @@ Besides the views, a pane can show:
 | **Metadata Strip** | The player bar's one-line metadata strip, anywhere in the layout |
 | **Seek Bar** | The seek bar, as wide and as tall as the pane |
 | **Player Bar** | The player bar, so it can sit beside another pane. It grows with its pane, up to twice its size. With [Over the Cover](/guides/library-basics/#over-the-cover) on and a Now Playing, Browsing Art, Visualizer or Lyrics pane in the layout, a Player Bar pane with no other tabs gives its room to its neighbours |
-| **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list. Text, icons or both follow **Settings → Interface → Nav Display**. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
+| **Now Playing Card** | The [Now Playing card](/guides/library-basics/#over-the-cover) filling its pane, in place of the player bar: the song with its rating stars and heart, the seek bar, the transport, the volume, and a small cover where there's room. It grows with its pane, and in a tall or narrow pane the small cover sits above the rows. It's drawn on your **Card Surface** even with Over the Cover off, and with Over the Cover on it stays in its pane, so nothing goes over a cover. A layout holds a Player Bar pane or a Now Playing Card pane, not both |
+| **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list. Text, icons or both follow **Settings → Interface → Nav Display**. The current item is raised a little, with a thin accent line along the bottom in a row and on the left edge in a list. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
+
+{/* IMAGE: now-playing-card-pane */}
 
 ![The Albums view with Lonerism centered, the queue playing Currents beside it, and a Browsing Art pane on the right showing Lonerism's cover and details](../../../assets/layout-artwork.webp)
 
@@ -148,8 +152,8 @@ Older layouts keep working. The Cover panel is part of Now Playing now, so `cove
 
 Some panels take over from the bars:
 
-- While a **Metadata Strip**, **Seek Bar** or **Player Bar** pane is on screen, no bar draws that part (a Player Bar pane replaces the docked bar), so it's never on screen twice. With the seek bar in its own pane, the player bar has room for more mode buttons. It goes back to the bar wherever the panes aren't shown: in Settings, in Theater Mode, in a window too small for them, or while the panel is behind another tab.
-- While a **Navigation** pane is on screen, the top bar or the sidebar is hidden, whatever [Navigation Layout](/reference/config/#interface-settings) says. It comes back wherever the panes aren't shown. The [library picker](/guides/multi-library/) is only on the bars.
+- While a **Metadata Strip**, **Seek Bar** or **Player Bar** pane is on screen, no bar draws that part (a Player Bar or Now Playing Card pane replaces the docked bar), so it's never on screen twice. With the seek bar in its own pane, the player bar has room for more mode buttons. It goes back to the bar wherever the panes aren't shown: in Settings, in Theater Mode, in a window too small for them, or while the panel is behind another tab. The Now Playing card is the one exception: it always keeps its own seek bar and song name.
+- While a **Navigation** pane is on screen, the top bar or the sidebar is hidden, whatever [Navigation Layout](/reference/config/#interface-settings) says. It comes back wherever the panes aren't shown. The [library picker](/guides/multi-library/) moves to the right end of the main view's toolbar (in a layout without a main view, the toolbar of the pane a nav tab would take over). A layout with no view in a pane of its own has no picker, and hiding **Library Picker** under **Settings → Interface → Visible Buttons** hides it there too.
 - A **Queue** in a pane beside other panes shows the list alone, without the cover, lyrics and visualizer column. Put a Now Playing, Lyrics or Browsing Art pane beside it instead.
 - A library view in a pane keeps its artwork column while the pane is wide enough for it.
 - While a **Browsing Art** pane is on screen, no view in a pane draws its own artwork column, so each cover is drawn once and the lists don't reflow as you click from pane to pane. The [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) beside the queue keeps its own.
@@ -171,6 +175,7 @@ After those come the settings that shape what the panel shows:
 - **Metadata Strip**: the visible fields, labels, merged mode and the field separator.
 - **Seek Bar**: the seek bar style.
 - **Player Bar** (in a pane or docked): its style, **Over the Cover** (a **Player Bar** row under that heading, then Over the Cover Style and Auto-Hide while it's on), its seek bar style, which [mode buttons](/guides/library-basics/#mode-buttons) it shows and **Show Active Mode Buttons**. The mini player adds its cover, volume and mode toggles.
+- **Now Playing Card**: **Card Surface**, **Rating Stars** and the seek bar style. Card Position and Auto-Hide belong to the card over a cover, so only its menu lists them. Right-click the song's title or artist on the card for the song's menu instead.
 
 Each menu that lists settings ends with **Reset to Defaults**, which puts just those settings back. They're the same settings as in the Settings view. On Now Playing, and on Browsing Art under the Queue, it puts back Cover Fit and Extend Cover Edges and, when the Visualizer group is listed, the visualizer mode a fresh install starts in (Bars). A menu that lists the **Player Bar** row turns Over the Cover off with it, as a fresh install has it. It never turns the lyrics on or off. Where MilkDrop plays, the [MilkDrop](/guides/milkdrop/) preset controls come last.
 
@@ -189,6 +194,7 @@ In the editor, the player bar and the top navigation bar each carry a handle. Dr
 
 - The player bar's handle has **Split right** and **Split down**, which turn the bar into a Player Bar pane with a new empty pane beside or under it.
 - The top bar's handle has **Hide**, which sets the navigation to None. The editor's bar also has **Navigation: Top / Side / None**, the same setting as in Settings. Those choices are hidden while a [Navigation pane](#panels) is showing, since the pane is the navigation then.
+- With [One Strip](/guides/library-basics/#one-strip) on, a top bar docked right above the main view's pane (on that pane's top edge, or on the window's with only that pane under it) shares its line with the pane's toolbar. Docked anywhere else, with the player bar in between, or while the editor is open, it keeps a strip of its own.
 
 ![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the player bar](../../../assets/layout-navigation-pane.webp)
 
@@ -241,7 +247,7 @@ Your layout is saved as one line, [`pane_layout`](/reference/config/#interface-s
 
 | Written | Meaning |
 | :------ | :------ |
-| `main` | The main view. The other panels are `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radios`, `harbour`, `now-playing`, `browsing-art`, `visualizer`, `lyrics`, `track-info`, `metadata-strip`, `seek-bar`, `player-bar`, `navigation` and `empty` |
+| `main` | The main view. The other panels are `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radios`, `harbour`, `now-playing`, `browsing-art`, `visualizer`, `lyrics`, `track-info`, `metadata-strip`, `seek-bar`, `player-bar`, `now-playing-card` (`card` or `player-card` work too), `navigation` and `empty` |
 | `row(60, main, queue)` | Side by side, the first taking 60% of the width |
 | `col(40, now-playing, queue)` | One over the other, the first taking 40% of the height |
 | `row(300px, queue, main)` / `row(-300px, main, queue)` | The first (or, with `-`, the second) side kept 300 pixels wide |
@@ -282,7 +288,7 @@ Numbers like `4.4` are what the editor writes when you drag a gap; you don't nee
 
 **The visualizer left the bottom of the window.** A Visualizer pane takes it.
 
-**The library picker is gone.** It's only on the bars, and a Navigation pane hides them.
+**The library picker is gone.** With a Navigation pane it moves to the right end of the main view's toolbar, and a layout with no view in a pane of its own has none. On a very narrow [One Strip](/guides/library-basics/#one-strip) line it steps out until there's room. **Settings → Interface → Visible Buttons** can also hide it.
 
 **The layout changed by itself.** A [layout rule](#layout-rules) switched it. Click the size toggle on its chip, or run `nokkvi layout 'rule clear <name>'`.
 
