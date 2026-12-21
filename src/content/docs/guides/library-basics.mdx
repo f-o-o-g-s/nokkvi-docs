@@ -31,7 +31,7 @@ The current tab is raised a little and carries a thin accent line on the edge fa
 
 Drag a tab along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
 
-![Dragging the Genres tab to the left in the top bar: the Songs tab has stepped aside to make room](../../../assets/nav-tab-drag.webp)
+![Dragging the Genres tab to the left on the top bar: Artists and Songs have stepped aside to make room](../../../assets/nav-tab-drag.webp)
 
 - A tab opens when you release the mouse button, so a drag never switches views. Press `Escape` while dragging to put the tab back.
 - The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7` open the first to seventh tab instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
@@ -53,7 +53,7 @@ The app menu button and the Harbour button each sit at one end of the top bar or
 
 With the tabs along the top and the [Compact toolbar](#compact-toolbar), both the defaults, the tabs and the toolbar of the list under them share one line, so the list gets the room a second strip would take. The current tab is the list the tools beside it act on. **Settings → Interface → One Strip** turns it off; the row shows right under Navigation Layout while the tabs are on top and the toolbar is Compact. In the config file it's [`nav_one_strip`](/reference/config/#interface-settings).
 
-{/* IMAGE: one-strip */}
+![The One Strip line over the Albums view: the app menu and the Queue, Albums, Artists, Songs, Genres, Playlists and Radio tabs with Albums raised and underlined, then the Albums toolbar (Recently Added, the sort direction, refresh, center on playing, the columns and the search magnifier), the album count, the library picker and the Harbour button, above the first two albums](../../../assets/one-strip.webp)
 
 The tabs and the toolbar go back to two strips wherever no list sits right under the tabs:
 
@@ -64,11 +64,11 @@ The tabs and the toolbar go back to two strips wherever no list sits right under
 
 In Settings, the playlist editor and the Library Browser's split view, the line stays put with the tabs in their places and leaves the toolbar's half empty. The split view's queue keeps its own toolbar.
 
-On the line, the search rests as a magnifier at the end. Click it or press `/` and it opens to the left, and the buttons move over to make room.
+On the line, the search rests as a magnifier after the toolbar's buttons. Click it or press `/` and it opens to the left, and the buttons move over to make room.
 
 The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, then the Harbour button. Harbour still opens with its key (`8`), and both come back as the window widens.
 
-{/* IMAGE: one-strip-narrow */}
+![The line in a narrow window: the tabs as icons with ALBUMS after them, the sort as a ⇅ button, and the ⋮ menu open with Sort Ascending, Refresh Data, Center on Playing and Show/hide columns](../../../assets/one-strip-narrow.webp)
 
 ## App menu
 
@@ -84,7 +84,7 @@ Expanded child rows carry a **dotted-decimal sub-index** in the leading column �
 
 ## The slot list
 
-![Slot list in the Radio view — nine equal-height rows with the focused station highlighted](../../../assets/slot-list.webp)
+![Slot list in the Radio view: nine equal-height rows with the focused station highlighted](../../../assets/slot-list.webp)
 
 The scrollable list at the center of each library view is a **slot list** — a center-anchored, whole-row viewport in the spirit of [rmpc](https://github.com/mierak/rmpc) and similar terminal music players. The viewport is built from a fixed odd number of equal-height slots (typically 9 — adapting up to 29 on tall windows, down to as few as 1 on short ones), with one designated center slot. Because the viewport is a stack of whole-row containers rather than a pixel-scrolling region, there are no half-cropped items at the top or bottom — only whole rows are ever shown.
 
@@ -94,7 +94,7 @@ Navigation steps the focused item up or down by one (`Backspace` / `Tab`, or the
 
 ## Player bar
 
-![The player bar at the bottom of every view — the metadata strip along its top, then transport on the left, the progress bar in the middle, mode toggles and volume on the right](../../../assets/player-bar.webp)
+![The player bar at the bottom of every view: the metadata strip along its top, then transport on the left, the progress bar in the middle, mode toggles and volume on the right](../../../assets/player-bar.webp)
 
 The strip at the bottom of every view is fixed-height and shared across all views. By default a metadata strip (the track's format, title, artist, album, and bitrate) runs along its top, over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, autoplay, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player), a second Player Bar Style that puts the now-playing cover beside the title. Stop isn't a transport button; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
 
@@ -181,7 +181,17 @@ Three more settings shape the card:
 - **Card Position**: along the top of the cover, across its middle, or along its bottom (default). A card waiting at the bottom of the window sits there whatever this says.
 - **Rating Stars** (on by default): the five stars beside the heart. Turn it off for a card without them.
 
-{/* IMAGE: over-the-cover-card-frosted */}
+<Tabs syncKey="card-surface">
+  <TabItem label="Tinted">
+    ![The Now Playing card over the Currents cover with Card Surface set to Tinted: a dark shade of the cover's purple behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume and the small sharp cover](../../../assets/over-the-cover-card.webp)
+  </TabItem>
+  <TabItem label="Frosted">
+    ![The Now Playing card over the Currents cover with Card Surface set to Frosted: the cover shows through the card, blurred, behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume and the small sharp cover](../../../assets/over-the-cover-card-frosted.webp)
+  </TabItem>
+  <TabItem label="Theme">
+    ![The Now Playing card over the Currents cover with Card Surface set to Theme: the theme's own dark slate surface behind the card's rows and the small sharp cover](../../../assets/over-the-cover-card-theme.webp)
+  </TabItem>
+</Tabs>
 
 Card Surface and Rating Stars show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
 

@@ -15,17 +15,17 @@ The colors come from the active theme's `[dark.visualizer]` / `[light.visualizer
   <TabItem label="Bars">
     Frequency data rendered as vertical columns with optional peak indicators.
 
-    ![Animated demo of Nokkvi's bars visualizer — vertical frequency columns reacting over the now-playing cover art](../../../assets/visualizer-bars-anim.webp)
+    ![Animated demo of Nokkvi's bars visualizer: vertical frequency columns reacting over the now-playing cover art](../../../assets/visualizer-bars-anim.webp)
   </TabItem>
   <TabItem label="Lines">
     Frequency data rendered as a continuous path, oscilloscope-style. The surfing boat overlay is optional.
 
-    ![Animated demo of Nokkvi's lines visualizer — a smooth waveform curve with the surfing boat riding it](../../../assets/visualizer-lines-anim.webp)
+    ![Animated demo of Nokkvi's lines visualizer: a smooth waveform curve with the surfing boat riding it](../../../assets/visualizer-lines-anim.webp)
   </TabItem>
   <TabItem label="Scope">
     A circular oscilloscope (time-domain waveform ring) drawn over the now-playing cover art, with the recent spectrum spiralling down a tunnel behind it and an optional glowing particle field.
 
-    ![Animated demo of Nokkvi's scope visualizer — a glowing circular oscilloscope ring pulsing over the cover art with drifting particles](../../../assets/visualizer-scope-anim.webp)
+    ![Animated demo of Nokkvi's scope visualizer: a glowing circular oscilloscope ring pulsing over the cover art with drifting particles](../../../assets/visualizer-scope-anim.webp)
   </TabItem>
   <TabItem label="MilkDrop">
     Plays MilkDrop presets, the classic Winamp feedback-warp visuals, in place of the now-playing cover. See the [MilkDrop guide](/guides/milkdrop/).
@@ -85,12 +85,12 @@ Controls the coloring of the peak indicators.
 ### LED Mode
 [`visualizer.bars.led_bars`](/reference/config/#bars-mode) (default `false`) renders each bar as a stack of LED/VU-meter segments. [`led_segment_height_percent`](/reference/config/#bars-mode) sets each segment's height as a share of the bars' full height (default `0.02`, 2%), so a column holds about as many LEDs in a small window as in a fullscreen one. The gap between segments follows [`bar_spacing`](/reference/config/#bars-mode) (plus `border_width` when borders are on), so the LEDs are spaced vertically the same way the bars are spaced horizontally. Each LED gets its own `border_width` outline, like a bar; when `bar_spacing` is larger than `border_width` the background shows between neighbouring outlines, otherwise they merge. In LED mode the peak indicator is exactly one segment tall, so `peak_height_ratio` is ignored.
 
-![Nokkvi bars visualizer in LED mode — each bar rendered as a vertical stack of discrete VU-meter segments](../../../assets/visualizer-bars-led.webp)
+![Nokkvi bars visualizer in LED mode: each bar rendered as a vertical stack of discrete VU-meter segments](../../../assets/visualizer-bars-led.webp)
 
 ### Isometric Depth
 [`visualizer.bars.bar_depth_3d`](/reference/config/#bars-mode) (default `0`, off) extrudes each bar with shaded top and side faces for an isometric 3D look. Higher values deepen the extrusion (up to 20 px).
 
-![Nokkvi bars visualizer with isometric 3D depth — bars extruded with shaded top and side faces](../../../assets/visualizer-bars-3d.webp)
+![Nokkvi bars visualizer with isometric 3D depth: bars extruded with shaded top and side faces](../../../assets/visualizer-bars-3d.webp)
 
 ---
 
@@ -120,7 +120,7 @@ The `lines` mode renders frequency data as a continuous path (oscilloscope style
 - **Fill.** [`visualizer.lines.fill_opacity`](/reference/config/#lines-mode) (default `0.5`) shades the area under the curve with the gradient.
 - **Mirror.** [`visualizer.lines.mirror`](/reference/config/#lines-mode) (default `false`) draws the waveform symmetrically from the centre, oscilloscope-style.
 
-![Nokkvi lines visualizer in mirror mode — the waveform drawn symmetrically from the centre](../../../assets/visualizer-lines-mirror.webp)
+![Nokkvi lines visualizer in mirror mode: the waveform drawn symmetrically from the centre](../../../assets/visualizer-lines-mirror.webp)
 
 ### Surfing Boat
 
@@ -145,7 +145,7 @@ The same boat also sails the [Harbour](/guides/harbour/#the-artwork-preview) Tra
 
 The `scope` mode draws a circular oscilloscope — a time-domain waveform ring — over the now-playing cover art. It is cycled after Lines with the `V` hotkey, or set [`visualization_mode = "scope"`](/reference/config/#playback-settings). The ring reuses the Lines [gradient modes](#gradient-modes-1) and [style](#style) options, and adds geometry, tunnel and particle controls of its own.
 
-![Nokkvi's scope visualizer — a glowing circular oscilloscope ring with a drifting particle field, drawn over the now-playing cover art](../../../assets/visualizer-scope.webp)
+![Nokkvi's scope visualizer: a glowing circular oscilloscope ring with a drifting particle field, drawn over the now-playing cover art](../../../assets/visualizer-scope.webp)
 
 ### Ring Geometry
 - **Radius.** [`visualizer.scope.radius`](/reference/config/#scope-mode) (default `0.7`) sets the ring's mean radius as a fraction of the space inside the cover — `0.1` is a tiny inner ring, `0.95` nearly fills the panel.
@@ -193,7 +193,7 @@ Over-cover drawing shares its surface with the [lyrics overlay](/guides/lyrics/)
 
 Two scenery toggles for Bars and Lines, each set per mode under **Settings → Visualizer → Bars** / **Lines** and off by default. On together, they turn the visualizer into a fjord: the past few moments of the spectrum recede toward a horizon behind the live bars or line, and the whole scene is mirrored in dark water below. Neither applies to Scope or MilkDrop.
 
-![Nokkvi bars visualizer with Reflection and Horizon on — rows of past bars recede toward a misty horizon behind the live bars, all mirrored in dark rippling water below](../../../assets/visualizer-fjord-anim.webp)
+![Nokkvi bars visualizer with Reflection and Horizon on: rows of past bars recede toward a misty horizon behind the live bars, all mirrored in dark rippling water below](../../../assets/visualizer-fjord-anim.webp)
 
 Both carry their own dark body (the water, the rows), so they read over a bright cover as well as a dark one. They work in either [placement](#placement).
 
@@ -208,7 +208,7 @@ Both carry their own dark body (the water, the rows), so they read over a bright
 - **Boat.** In Lines mode the [surfing boat](#surfing-boat) rides the line above the water.
 - The water mirrors what is on screen, so [Motion Trails](#motion-trails) and [Echo](#echo) show in it too; [Bloom](#bloom-glow) glows across the surface.
 
-![Nokkvi bars visualizer with Reflection on — the bars stand on a waterline and are mirrored in dark, rippling water below](../../../assets/visualizer-reflection.webp)
+![Nokkvi bars visualizer with Reflection on: the bars stand on a waterline and are mirrored in dark, rippling water below](../../../assets/visualizer-reflection.webp)
 
 ### Horizon
 [`visualizer.bars.horizon`](/reference/config/#bars-mode) / [`visualizer.lines.horizon`](/reference/config/#lines-mode) (default `false`). About the last second and a half of the spectrum recedes behind the live visualizer: a new row every tenth of a second, each one further back sitting higher, shorter and narrower as it heads for a horizon near the top, fading into mist on the way. The newest row sits on the live bars or line.
@@ -220,10 +220,10 @@ Both carry their own dark body (the water, the rows), so they read over a bright
 
 <CardGrid>
   <Card title="Bars">
-    ![Nokkvi bars visualizer with Horizon on — rows of past bars recede in perspective toward a misty horizon behind the live bars](../../../assets/visualizer-horizon.webp)
+    ![Nokkvi bars visualizer with Horizon on: rows of past bars recede in perspective toward a misty horizon behind the live bars](../../../assets/visualizer-horizon.webp)
   </Card>
   <Card title="Lines">
-    ![Nokkvi lines visualizer with Horizon and Reflection on — misty waves of the past spectrum recede behind the line, mirrored in the water below](../../../assets/visualizer-lines-fjord.webp)
+    ![Nokkvi lines visualizer with Horizon and Reflection on: misty waves of the past spectrum recede behind the line, mirrored in the water below](../../../assets/visualizer-lines-fjord.webp)
   </Card>
 </CardGrid>
 
@@ -248,7 +248,7 @@ Echo is Milkdrop-style zoom/rotate feedback: the visualizer spirals and tunnels 
 ### CRT / Film
 [`visualizer.crt`](/reference/config/#general-visualizer) (default `0.0`, off) is a retro composite under one master amount: chromatic aberration, scanlines, vignette, film grain, and a beat zoom-punch. It is masked to the visualizer content, so it never tints the rest of the UI.
 
-![Nokkvi visualizer with the CRT / film effect — scanlines, grain, and vignette over the bars](../../../assets/visualizer-crt.webp)
+![Nokkvi visualizer with the CRT / film effect: scanlines, grain, and vignette over the bars](../../../assets/visualizer-crt.webp)
 
 ---
 

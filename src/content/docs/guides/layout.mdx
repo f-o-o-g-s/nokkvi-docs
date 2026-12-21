@@ -142,9 +142,9 @@ Besides the views, a pane can show:
 | **Now Playing Card** | The [Now Playing card](/guides/library-basics/#over-the-cover) filling its pane, in place of the player bar: the song with its rating stars and heart, the seek bar, the transport, the volume, and a small cover where there's room. It grows with its pane, and in a tall or narrow pane the small cover sits above the rows. It's drawn on your **Card Surface** even with Over the Cover off, and with Over the Cover on it stays in its pane, so nothing goes over a cover. A layout holds a Player Bar pane or a Now Playing Card pane, not both |
 | **Navigation** | The view tabs, Harbour and the app menu. A short pane shows them as a row, a taller one as a list. Text, icons or both follow **Settings → Interface → Nav Display**. The current item is raised a little, with a thin accent line along the bottom in a row and on the left edge in a list. Its items have the same right-click menus as the bars', and its tabs drag to reorder |
 
-{/* IMAGE: now-playing-card-pane */}
+![A layout with the Albums view on the left and, on the right, the Currents cover in a Now Playing pane above a Now Playing Card pane: Let It Happen, five stars, a heart, the seek bar, the transport, the volume and a small cover, and no player bar](../../../assets/now-playing-card-pane.webp)
 
-![The Albums view with Lonerism centered, the queue playing Currents beside it, and a Browsing Art pane on the right showing Lonerism's cover and details](../../../assets/layout-artwork.webp)
+![The Albums view with Yoshimi Battles the Pink Robots centered, the queue playing Currents beside it, and a Browsing Art pane on the right showing Yoshimi's cover and details](../../../assets/layout-artwork.webp)
 
 <Aside type="note" title="Layouts from older versions">
 Older layouts keep working. The Cover panel is part of Now Playing now, so `cover` loads as `now-playing`, and the old Artwork pane's keys (`artwork`, `art`, `view-artwork`) load as `browsing-art`. A layout that had both a Cover and a Now Playing pane gets an empty pane where the Cover was (or loses the Cover tab, if it was a tab), so pick something for it. A former Cover pane stays the cover alone: it loads as `now-playing:cover`, a Now Playing pane with the lyrics and the visualizer off. Tick them back on from its right-click menu.
