@@ -48,7 +48,7 @@ Switch between the different screens of the application.
 | Lock Preset | `Shift + M` | MilkDrop: keep the current preset until pressed again |
 | Choose Preset | `M` | MilkDrop: pick a preset from the full list |
 | Toggle Equalizer | `Q` | Open or close the equalizer |
-| Open Trawl | `t` | Open the [Trawl](/guides/trawl/) mix-builder modal (works in any view except Settings) |
+| Open Trawl | `T` | Open the [Trawl](/guides/trawl/) mix-builder modal (works in any view except Settings) |
 | Toggle Crossfade | `F` | Enable or disable gapless crossfading between tracks (enabling it turns off bit-perfect) |
 | Toggle Lyrics | `L` | Show or hide [lyrics](/guides/lyrics/) over the Queue cover art; in Auto, for the playing song only |
 | Toggle Bit-Perfect | `B` | Cycle bit-perfect output: off → strict → relaxed (turns off crossfade) |
@@ -90,7 +90,7 @@ For the [pane layout](/guides/layout/).
 | Add to Queue | `Shift + A` | Append the focused item (album, song, artist, genre, or playlist) to the playback queue — or, in the [Trawl](/guides/trawl/#keyboard) modal, add the whole mix to the queue |
 | Remove from Queue | `Ctrl + D` | Remove the focused item from the queue |
 | Clear Queue | `Shift + D` | Remove all tracks from the queue |
-| Love / Unlove | `Shift + L` | Toggle the Navidrome star ("love") flag on the focused track |
+| Toggle Love | `Shift + L` | Toggle the Navidrome star ("love") flag on the focused track |
 | Increase Rating | `=` | Increase the star rating by one |
 | Decrease Rating | `-` | Decrease the star rating by one |
 | Get Info | `Shift + I` | Open the info panel for the focused item |
@@ -111,7 +111,7 @@ For the [pane layout](/guides/layout/).
 | :--- | :--- | :--- |
 | Previous Sort Mode | `Shift + Left` | Cycle the sort mode backward — or step the focused [Trawl](/guides/trawl/#editing-the-controls-from-the-keyboard) control to its previous value |
 | Next Sort Mode | `Shift + Right` | Cycle the sort mode forward — or step the focused Trawl control to its next value |
-| Toggle Sort Order | `Page Up` | Toggle ascending / descending sort |
+| Sort Asc / Desc | `Page Up` | Toggle ascending / descending sort |
 | Refresh View | `R` | Reload the current view's data from the server |
 | Roulette | `Ctrl + R` | Spin the wheel and play a random item from the current view |
 
@@ -119,7 +119,7 @@ For the [pane layout](/guides/layout/).
 
 | Action | Shortcut | Notes |
 | :--- | :--- | :--- |
-| Escape / Back | `Escape` | Close overlays and the layout editor, clear search, or go back. **Not rebindable** |
+| Escape / Back | `Escape` | Close overlays and the layout editor, clear a multi-selection, collapse the expanded item, or go back. In a search box it leaves the box and keeps the filter; with the search empty it reloads the list. **Not rebindable** |
 | Reset to Default | `Delete` | Reset the focused setting to its default value (Settings view only) — **not rebindable** |
 
 ## Media Keys and TV Remotes
@@ -188,7 +188,7 @@ Pickers and the calendar:
 
 ## Customizing Shortcuts
 
-All shortcuts except `Escape`, `Delete`, the [media keys](#media-keys-and-tv-remotes) and Home Page can be rebound in the **Settings** UI. Nokkvi writes bindings under the `[hotkeys]` section of `config.toml`, and only non-default bindings are written, so you only need to list the ones you want to change.
+All shortcuts except `Escape`, `Delete`, `Ctrl+Shift+=`, the [media keys](#media-keys-and-tv-remotes) and Home Page can be rebound in the **Settings** UI. Nokkvi writes bindings under the `[hotkeys]` section of `config.toml`, and only non-default bindings are written, so you only need to list the ones you want to change.
 
 A direct edit to `config.toml` can also override `escape` or `reset_to_default` — the loader accepts those action keys — but the in-app editor refuses to rebind them so you keep a way out of every screen.
 
@@ -198,7 +198,7 @@ Rebinding in the Settings UI can't create a shared key: pressing a combo another
 
 Hand-editing `config.toml` can, and then Nokkvi picks one owner in a fixed order — the same on every launch, and the same answer the conflict check gives:
 
-1. A **reserved** action (`escape`, `reset_to_default`) always wins, so nothing parked on one can shadow your way out of a screen.
+1. A **reserved** action (one of the fixed keys listed below, such as `escape` and `reset_to_default`) always wins, so nothing parked on one can shadow your way out of a screen.
 2. Otherwise, an action **moved off its default** wins over one merely sitting where it shipped — you put it there on purpose.
 3. Otherwise, the action declared first wins.
 
@@ -276,7 +276,7 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Next Pane Tab | `next_pane_tab` |
 | Previous Pane Tab | `prev_pane_tab` |
 | Center on Playing | `center_on_playing` |
-| Love / Unlove | `toggle_star` |
+| Toggle Love | `toggle_star` |
 | Add to Queue | `add_to_queue` |
 | Remove from Queue | `remove_from_queue` |
 | Clear Queue | `clear_queue` |
@@ -296,7 +296,7 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Trawl: Save Mix as Playlist | `trawl_save_as_playlist` |
 | Previous Sort Mode | `prev_sort_mode` |
 | Next Sort Mode | `next_sort_mode` |
-| Toggle Sort Order | `toggle_sort_order` |
+| Sort Asc / Desc | `toggle_sort_order` |
 | Refresh View | `refresh_view` |
 | Roulette | `roulette` |
 | Edit Value Up | `edit_up` |
@@ -304,7 +304,7 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Next Settings Category | `settings_category_next` |
 | Previous Settings Category | `settings_category_prev` |
 
-The fixed keys have TOML keys too, which only a direct edit to `config.toml` can move: `escape`, `reset_to_default`, `media_play_pause`, `media_pause`, `media_stop`, `media_next_track`, `media_previous_track` and `go_home`.
+The fixed keys have TOML keys too, which only a direct edit to `config.toml` can move: `escape`, `reset_to_default`, `media_play_pause`, `media_pause`, `media_stop`, `media_next_track`, `media_previous_track`, `zoom_in_shifted` (`Ctrl+Shift+=`) and `go_home`.
 
 ### Example
 
