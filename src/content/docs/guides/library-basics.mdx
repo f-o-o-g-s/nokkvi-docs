@@ -27,7 +27,7 @@ For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Sho
 
 ## Navigation tabs
 
-The current tab is raised a little and carries a thin accent line on the edge facing the list: along its bottom on the top bar, on the list's side in the sidebar. With rounded corners (the default) the tab is a pill and the line is a short bar under its label. A [Navigation pane](/guides/layout/#panels)'s items and a pane's own tabs look the same.
+The current tab is raised a little and carries a thin accent line on the edge facing the list: along its bottom on the top bar, on the list's side in the sidebar. With rounded corners (the default) the tab is a pill and the line is a short bar inside it: under the label on the top bar, beside it in the sidebar. A [Navigation pane](/guides/layout/#panels)'s items and a pane's own tabs look the same.
 
 Drag a tab along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
 
@@ -57,9 +57,10 @@ With the tabs along the top and the [Compact toolbar](#compact-toolbar), both th
 
 The tabs and the toolbar go back to two strips wherever no list sits right under the tabs:
 
-- Song info in the top bar ([Track Info Display](/reference/track-info-display/) set to Top Bar or Top Bar Under).
+- Song info in the top bar: **Metadata Strip** set to Top Bar or Top Bar Under (see [Track Info Display](/reference/track-info-display/)).
 - The cover stacked above the list: an Always Vertical [artwork](/guides/artwork/) mode, or Auto in a narrow window taller than it is wide.
 - Panes side by side under the bar in a [pane layout](/guides/layout/), unless the bar is docked on the main view's pane itself (see [Moving the bars](/guides/layout/#moving-the-bars)).
+- A pinned view right under the bar with the main view further down: only the list the tabs switch shares the line.
 - The layout editor and [Theater Mode](/guides/theater-mode/).
 
 In Settings, the playlist editor and the Library Browser's split view, the line stays put with the tabs in their places and leaves the toolbar's half empty. The split view's queue keeps its own toolbar.
@@ -162,7 +163,7 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 
 <Tabs syncKey="over-the-cover-style">
   <TabItem label="Card">
-    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: a small copy of the cover beside Let It Happen, Tame Impala · Currents, five rating stars, a heart and the ⋮ button, the seek bar and its times, shuffle, previous, pause, next, repeat and the volume](../../../assets/over-the-cover-card.webp)
+    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: a small copy of the cover beside Let It Happen, Tame Impala · Currents, five rating stars, a heart and the ⋮ button, the seek bar and its times, shuffle and repeat, previous, pause and next, and the volume](../../../assets/over-the-cover-card.webp)
   </TabItem>
   <TabItem label="Bar">
     ![The Queue with Currents playing and the player bar along the bottom of its cover, the metadata strip above its controls](../../../assets/over-the-cover-bar.webp)
@@ -231,7 +232,7 @@ The bare arrows seek the playing track instead — see [Seek Backward / Seek For
 
 Each view exposes its own set of sort modes — see the per-view guide. The dynamic column on the right side of the row often adapts to the current sort (e.g. showing release year, play count, or genre).
 
-On the Compact toolbar the sort name is only as wide as its label, right against the direction arrow, and its menu is still wide enough for every mode. On the Full toolbar the sort picker sizes itself to its widest option — views with short sort lists (Radio's single Name, narrower picker sets) reclaim the spare space for the search field and the item count. The opened dropdown still spans the trigger so every option stays readable.
+On the Compact toolbar the sort name is only as wide as its label, right against the direction arrow, and its menu is still wide enough for every mode. On the Full toolbar the sort picker sizes itself to its widest option, so views with short sort lists (Radio's single Name, narrower picker sets) reclaim the spare space for the search field and the item count. The opened dropdown still spans the trigger so every option stays readable.
 
 ## Roulette
 

@@ -90,7 +90,7 @@ The playlist stays in the toolbar across restarts. Playing something else in pla
 
 Nokkvi can save your whole queue to the Navidrome server and pull it back later — on another machine, or in a fresh session after you restart. The playing track and its exact position travel with it, so a pull drops you back mid-song rather than at the top of the list.
 
-A single **sync** button — a two-way (up-and-down) arrows icon — appears in the queue header once your server supports it. On the Compact toolbar with a playlist playing, the two rows are in [the playlist's menu](#playing-from-a-playlist) instead, with the same lines under them. Clicking the sync button opens a small menu with two rows; each spells out what it replaces, so the direction is unmistakable before you commit:
+A single **sync** button, a two-way (up-and-down) arrows icon, appears in the queue header once your server supports it. On the Compact toolbar with a playlist playing, the two rows are in [the playlist's menu](#playing-from-a-playlist) instead, with the same lines under them. Clicking the sync button opens a small menu with two rows; each spells out what it replaces, so the direction is unmistakable before you commit:
 
 - **Push to server** — *Replaces the queue saved on the server.* Saves the current queue as a full replace: the server holds one saved queue per user, and each push overwrites the previous one. Pushing an *empty* queue is refused rather than wiping the saved copy, so you can't clear it by accident. A toast confirms `Pushed N tracks to server`.
 - **Pull from server** — *Replaces your local queue.* Swaps your local queue for the server's saved one. It doesn't change whether you're playing or paused: if you were listening, playback continues from the saved track and position; if you were paused, you stay paused and pressing Play picks up from that spot. A toast confirms `Pulled N tracks from server`, or reports `No saved queue on server` when nothing was ever pushed.
@@ -105,7 +105,7 @@ The round trip is faithful in the ways that usually break:
 
 ### Requirements
 
-Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome added in **0.58.5**. The sync button and the playlist menu's two rows stay hidden until Nokkvi confirms the server advertises the extension at login, and they also hide during [radio playback](/guides/radio/) — where the position is a stream offset, not a track. On an older server they simply don't appear.
+Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome added in **0.58.5**. The sync button and the playlist menu's two rows stay hidden until Nokkvi confirms the server advertises the extension at login, and they also hide during [radio playback](/guides/radio/), where the position is a stream offset, not a track. On an older server they simply don't appear.
 
 ### From the command line
 
