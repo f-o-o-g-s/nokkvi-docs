@@ -308,6 +308,9 @@
   "pane_layout": {
     "description": "Your pane layout as a written spec, such as `\"row(60, main, queue)\"`. Empty is the plain single view. Written by the layout editor and `nokkvi layout`, and read back at every launch, so it can be edited by hand. See [Pane Layout](/guides/layout/#writing-a-layout-by-hand)."
   },
+  "player_bar_card_corners": {
+    "description": "Card Corners: the corners of the Now Playing card and its small cover. Options: `match_app` (round only while `rounded_mode = \"on\"`), `square` (square in a rounded app too), `round` (round in a square app too). The card's buttons and sliders follow `rounded_mode` whatever this says. Applies to the Over the Cover card (`player_bar_over_cover_style = \"card\"`) and to a Now Playing Card pane. Also in the card's right-click menu."
+  },
   "player_bar_card_position": {
     "description": "Where the Over the Cover card sits on its cover. Options: `top`, `middle`, `bottom` (along the bottom edge, or the top edge over a Browsing Art pane following a library view, whose details sit at the bottom). A card waiting at the bottom of the window sits there whatever this says. Only applies when `player_bar_over_cover_style = \"card\"`."
   },
@@ -462,7 +465,7 @@
     "description": "When enabled, pressing Previous restarts the current track instead of stepping to the previous one, once it has played past 5 seconds."
   },
   "rounded_mode": {
-    "description": "Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat). With `player_only` the Now Playing card and its small cover are square too, and only the buttons and sliders on the card are round."
+    "description": "Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat). The Now Playing card and its small cover are round only with `on`, unless `player_bar_card_corners` says otherwise; the buttons and sliders on the card are round with `player_only` too."
   },
   "saved_layouts": {
     "description": "Layouts kept under a name, one `\"<name>: <spec>\"` string each, such as `\"Desk: row(60, main, queue)\"`. Up to 24. An entry that can't be read is skipped. See [Saved layouts](/guides/layout/#saved-layouts)."

@@ -176,9 +176,10 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 
 A Browsing Art pane following a library view keeps that view's details along its bottom, so there the bar comes down from the top edge, and so does a card set to Bottom.
 
-Three more settings shape the card:
+Four more settings shape the card:
 
 - **Card Surface**: **Tinted** (default) draws the card in a shade of the playing cover's main color, **Frosted** on the whole playing cover, blurred, and **Theme** on the theme's own raised surface. The small cover shows on all three. Over a Browsing Art pane following a library view, which shows that view's album rather than the playing one, Tinted takes the theme's surface and Frosted keeps its frost.
+- **Card Corners**: **Match App** (default) rounds the card and its small cover only while [Rounded Corners](/reference/config/#interface-settings) is On, so under Player Only they're square. **Square** and **Round** keep them that way whatever the rest of the app does. The buttons and sliders on the card follow Rounded Corners either way.
 - **Card Position**: along the top of the cover, across its middle, or along its bottom (default). A card waiting at the bottom of the window sits there whatever this says.
 - **Rating Stars** (on by default): the five stars beside the heart. Turn it off for a card without them.
 
@@ -194,11 +195,15 @@ Three more settings shape the card:
   </TabItem>
 </Tabs>
 
-Card Surface and Rating Stars show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
+With Card Corners on Square, the card stays square while the lists keep their round rows:
+
+![A close-up of the Queue's round rows and, over the Currents cover beside them, the Now Playing card with Card Corners set to Square: the card and its small cover have square corners, and its buttons and slider handles stay round](../../../assets/over-the-cover-card-square.webp)
+
+Card Surface, Card Corners and Rating Stars show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
 
 The controls slide over the cover when you point at it or press a playback key. While the window has focus, a new song brings up the card too, or a bar that shows the song's name. With **Auto-Hide** on (default), they slide away a moment after the pointer stops on the cover, unless it's on the controls themselves, or once it leaves the cover. Turn it off and they stay up, even while the window is in the background; controls waiting at the bottom of the window still slide away.
 
-You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu: Over the Cover, its style, Card Surface, Card Position, Rating Stars, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
+You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu: Over the Cover, its style, Card Surface, Card Corners, Card Position, Rating Stars, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
 
 [`nokkvi status`](/guides/cli/) reports where the bar is.
 
