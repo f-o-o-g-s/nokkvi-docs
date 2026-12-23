@@ -3,6 +3,8 @@ title: Queue
 description: How to build and manage the Nokkvi playback queue.
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
 The queue is Nokkvi's active play queue — everything you hear flows through it. You can build it on the fly while browsing, or replace it entirely when you want to listen to something specific.
 
 ## Adding to the Queue
@@ -35,6 +37,58 @@ While on the Queue view, press `Ctrl + E` to open the **Library Browser** — a 
 
 In a [pane layout](/guides/layout/), click the queue's pane first. The browser splits that pane, or fills the window while the pane is narrow, and leaves out any tab whose view already has a pane.
 
+## Layouts
+
+The Queue can draw its rows three ways. The layout button in its toolbar, right after Center on Playing, steps through them and shows an icon for the one you're in; hover it for the name. **Settings → Interface → Queue Layout** sets the same thing ([`queue_layout`](/reference/config/#interface-settings)). Only the Queue has this: the playlist editor and the library views always draw slots.
+
+<Tabs syncKey="queue-layout">
+  <TabItem label="Slots">
+    The [slot list](/guides/library-basics/#the-slot-list) every other view uses, and the default. Rows stretch to fill the height and move one step at a time.
+
+    ![The Queue in the Slots layout: Let It Happen playing at the top, then the songs of Wave and Yoshimi Battles the Pink Robots in equal rows that fill the height, each with its own cover](../../../assets/queue-layout-slots.webp)
+  </TabItem>
+  <TabItem label="List">
+    A plain list that scrolls freely. Rows keep the height you picked as **Row Height** instead of stretching.
+
+    ![The same queue in the List layout: slightly shorter rows, more of them on screen, and the last one cut off by the bottom edge](../../../assets/queue-layout-list.webp)
+  </TabItem>
+  <TabItem label="Albums">
+    The list, with each album's songs under a header that shows the cover, the album, its artist, the song count and the total time.
+
+    ![The same queue in the Albums layout: Let It Happen on its own row, then a Wave header over its ten songs and a Yoshimi Battles the Pink Robots header over its songs, each song a short row with its track number](../../../assets/queue-layout-albums.webp)
+  </TabItem>
+</Tabs>
+
+A layout only changes the look. It never reorders the queue.
+
+### Scrolling in List and Albums
+
+The mouse wheel, a touchpad and the scrollbar move the list without moving the highlighted row, so you can look around without losing your place. `Up` / `Down`, or `Backspace` / `Tab`, move the highlight and bring it back into view. `Shift + C` centers the playing song.
+
+If the highlighted song is out of sight, the first `Ctrl + D` only scrolls to it, and the next one removes it.
+
+### Album headers
+
+Two or more songs in a row from the same album get a header. A song on its own keeps its usual row, with its cover and artist. Under a header the rows are shorter and start with the track number, and a song names its artist only when it isn't the header's. An album with songs from more than one disc gets a small *Disc 1*, *Disc 2* line where each starts.
+
+While you scroll through a long album, its header stays at the top of the list.
+
+A header stands for its whole album:
+
+- **Click** it to select all of the album's songs. `Ctrl + click` adds the album to the selection or takes it out, and `Shift + click` selects everything between your last click and the album, both included.
+- **Drag** it to move the album.
+- **Right-click** it for **Play** (starts at the album's first song), **Play Next**, **Remove from Queue**, **Add to Playlist** and **Add to Mix**.
+
+![The Albums layout with the Wave header's right-click menu open: Play, Play Next, Remove from Queue, Add to Playlist and Add to Mix](../../../assets/queue-album-menu.webp)
+
+### Group Albums
+
+Headers only cover songs that sit next to each other, so an album scattered around the queue shows up in pieces. A message points that out when you switch to Albums, or when another queue replaces the one you had. **Group Albums**, in the sort menu while the Albums layout is on, brings each album's songs together where its first one is.
+
+It never moves a song that's still to come above the one that's playing, where it would be skipped. So an album with songs on both sides of the playing one stays in two parts. With shuffle on, the songs above it move down and join the rest instead.
+
+[Restore Order](#restore-order) undoes it.
+
 ## Similar Songs and Top Songs
 
 Nokkvi can ask your Navidrome server for recommendations powered by Last.fm. Triggering either feature automatically switches to the Queue view and opens the Library Browser on the **Similar** tab.
@@ -56,9 +110,11 @@ For artists you might not own yet, right-click a queue row and pick **Similar Ar
 
 | Key | Action |
 | :-- | :----- |
-| `Shift + Up` / `Shift + Down` | Move the focused track up or down |
-| `Ctrl + D` | Remove the focused track |
+| `Shift + Up` / `Shift + Down` | Move the focused track, or every selected one, up or down |
+| `Ctrl + D` | Remove the focused track, or every selected one |
 | `Shift + D` | Clear the entire queue |
+
+Songs you've selected move as one block, and stay selected so you can keep pressing. If they were scattered, the first press gathers them. When the selection is made of whole albums under [headers](#album-headers), a press steps past the whole next album instead of splitting it. Moving is off while a search filters the queue.
 
 A row's right-click menu also carries **Remove Duplicates**, which shrinks the queue to one row per song. It keeps the first copy of each — except the song that's playing, where the row under the play cursor is the keeper and even an *earlier* copy goes. That's what lets the sweep run without touching playback: the row you're hearing is never the one removed. A toast reports the result — *Removed 3 duplicates*, or *No duplicates found*.
 
@@ -115,12 +171,21 @@ Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome a
 
 Each pick from the sort dropdown physically reorders the queue. Manual reorder (drag, `Shift + ↑/↓`) keeps working from any mode.
 
-- **Album**, **Artist**, **Title**, **Duration**, **Genre**, **Rating**, **Most Played**
+- **Album** puts the albums in order by name, and each album's songs in disc and track order. Flipping the direction turns the albums around, not the songs in them.
+- **Artist**, **Title**, **Duration**, **Genre**, **Rating**, **Most Played**
 - **Random** — one-shot shuffle. Re-select it (or toggle the order arrow while Random is active) to reshuffle. The mode itself isn't persisted to `config.toml`, so a relaunch restores whichever deterministic sort was active before.
 
-The dropdown also ends with a [Roulette](/guides/library-basics/#roulette) entry — same press-Enter-to-stop slot-machine pick as every other slot-list view. `Ctrl + R` triggers it from the keyboard.
+After the modes comes a [Roulette](/guides/library-basics/#roulette) entry — same press-Enter-to-stop slot-machine pick as every other slot-list view. `Ctrl + R` triggers it from the keyboard. Under it are [Group Albums](#group-albums), while the Albums layout is on, and Restore Order, once there's an order to go back to.
 
 The `X` [playback mode](#playback-modes) is a different concept: it shuffles play *order* on the fly without rearranging the queue. Use Random sort when you want the visible queue order itself to be shuffled.
+
+### Restore Order
+
+Sorted the queue and want it back the way it was? **Restore Order**, at the end of the sort menu, puts the songs back in the order they had before the first sort (or Group Albums), even if you sorted again or moved songs since. Songs you queued in the meantime go last.
+
+It's there once a sort or Group Albums has moved something, and goes away after you use it, when a different queue replaces this one, or when you quit.
+
+![The Queue in the Albums layout, sorted by Rating, with the sort menu open: the sort modes, then Roulette, Group Albums and Restore Order](../../../assets/queue-sort-menu.webp)
 
 ## Columns
 

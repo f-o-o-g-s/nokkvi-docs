@@ -386,6 +386,9 @@
   "queue_ascending": {
     "description": "Ascending order in the Queue view."
   },
+  "queue_layout": {
+    "description": "How the Queue lays out its rows. Options: `slots` (rows that fill the height, one step at a time, like every other view), `list` (rows at your `slot_row_height` that scroll freely), `albums` (the list, with each album's songs under a header). Only changes the look, never the order. Also the layout button in the Queue's toolbar. See [Layouts](/guides/queue/#layouts)."
+  },
   "queue_show_album": {
     "description": "Show the album column in the queue."
   },
@@ -459,7 +462,7 @@
     "description": "When enabled, pressing Previous restarts the current track instead of stepping to the previous one, once it has played past 5 seconds."
   },
   "rounded_mode": {
-    "description": "Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat)."
+    "description": "Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat). With `player_only` the Now Playing card and its small cover are square too, and only the buttons and sliders on the card are round."
   },
   "saved_layouts": {
     "description": "Layouts kept under a name, one `\"<name>: <spec>\"` string each, such as `\"Desk: row(60, main, queue)\"`. Up to 24. An entry that can't be read is skipped. See [Saved layouts](/guides/layout/#saved-layouts)."
