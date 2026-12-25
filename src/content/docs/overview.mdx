@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: A tour of Nokkvi's interface — views, navigation, and the player bar.
+description: A tour of Nokkvi's interface — views, navigation, and the player.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -13,16 +13,27 @@ Nokkvi is a desktop music client for [Navidrome](https://www.navidrome.org/). It
 
 A new install opens in the [Gallery](/guides/layout/#gallery) layout, with three parts:
 
-- **The list**, on the left: the view you're in, such as the Queue or Albums. The first one you see is [Harbour](/guides/harbour/), the home view. The **nav bar** along its top switches between views.
-- **The Now Playing card**, under the list: the playing song with its rating stars and heart, the seek bar, the playback controls and the volume.
-- **The cover**, on the right: what's playing while you're in the Queue, with the [visualizer](/reference/visualizer/) over it, and the [lyrics](/guides/lyrics/) once you turn them on. In the other views it shows the cover of the highlighted row.
+- **The view** you're in, on the left, such as the Queue or Albums: a [list](/guides/library-basics/#lists) of short rows that scrolls freely. The first one you see is [Harbour](/guides/harbour/), the home view, which has rows of its own kind. The **nav bar** along its top switches between views.
+- **The [Now Playing card](/guides/library-basics/#the-now-playing-card)**, under the list: the player, with the playing song, its rating stars and heart, the seek bar, the playback controls and the volume. In Settings and other views that fill the window it stays along the bottom.
+- **The cover**, on the right: what's playing while you're in the Queue, with the [visualizer](/reference/visualizer/) over it (`V` steps through its kinds, and off), and the [lyrics](/guides/lyrics/) once you turn them on. In the other views it shows the cover of the highlighted row.
 
 ![A new install on the Queue: on the left the queue, with the songs of Wave and Yoshimi Battles the Pink Robots under album headers, and under it the Now Playing card with Let It Happen; on the right the Currents cover with the bars visualizer over it](../../assets/interface-overview.webp)
 
-You can swap these around, or go with one view and a player bar along the bottom, which is how older setups look (the **Classic** layout). See [Pane Layout](/guides/layout/). The two bars have settings of their own:
+You can swap these around, or go with one view that fills the window (the **Classic** layout). See [Pane Layout](/guides/layout/).
 
-- **Nav bar**: the [`nav_layout`](/reference/config/#interface-settings) setting controls position: `top` (horizontal tabs, default), `side` (vertical sidebar), or `none` (no nav chrome: only the active page and player bar render). With the tabs on top, they share one line with the toolbar (sort, search, count) of the list under them: [One Strip](/guides/library-basics/#one-strip), on by default. In a narrow window the tabs turn into icons and the toolbar's buttons fold into a ⋮ menu. On a new install a [single button](/guides/library-basics/#single-view-button) stands in for the tabs: it names the view you're in, and a click lists the others. With tabs, the current one is raised a little and has a thin accent line.
-- **[Player bar](/guides/library-basics/#player-bar)**: what you get in a layout without a Now Playing Card pane. It sits along the bottom, at the edge you [dock it](/guides/layout/#moving-the-bars) to, or over the playing cover with [Over the Cover](/guides/library-basics/#over-the-cover).
+### If your window looks different
+
+These pages say **a new install** for a Nokkvi that started out with the look above, and **an older setup** for one from before it. An update changes nothing about yours: one view that fills the window, rows in [slots](/guides/library-basics/#the-slot-list) that fill its height, a player bar along the bottom, and whatever you changed yourself. Any part of the new look is there if you want it:
+
+- **The card**: right-click the player and pick **Card** under [Player Style](/guides/library-basics/#player).
+- **The lists**: the layout button in a view's toolbar, or **Settings → Interface → Show as a List**. The Queue has [Queue Layout](/guides/queue/#layouts).
+- **The Gallery layout**: press `Ctrl + L` and pick [**Gallery**](/guides/layout/#gallery). **Classic** takes you back.
+- **All of it**: [these keys](/reference/config/#what-a-new-install-starts-with) in the config file.
+
+### The nav bar and the player
+
+- **Nav bar**: on a new install, a [single button](/guides/library-basics/#single-view-button) at the top left names the view you're in, and a click lists the others. An older setup has a row of tabs there, with the current one raised a little over a thin accent line. The [`nav_layout`](/reference/config/#interface-settings) setting controls position: `top` (horizontal tabs, default), `side` (vertical sidebar), or `none` (no nav chrome: only the active page and the player render). With the tabs on top, they share one line with the toolbar (sort, search, count) of the list under them: [One Strip](/guides/library-basics/#one-strip), on by default. In a narrow window the tabs turn into icons and the toolbar's buttons fold into a ⋮ menu.
+- **[Player](/guides/library-basics/#player)**: right-click it and pick a **Player Style**: the card, a bar, or the Mini Player. It sits along the bottom, at the edge you [dock it](/guides/layout/#moving-the-bars) to, in a pane, or over the playing cover with [Over the Cover](/guides/library-basics/#over-the-cover).
 
 ## Views
 
@@ -44,7 +55,7 @@ Switch views with the number keys or by clicking the nav bar. The numbers can al
 
 In Albums, Artists, Genres, and Playlists, press `Shift + Enter` on a focused item to expand it inline — its contents render indented directly below the row (an artist's albums, an album's or playlist's tracks, a genre's albums). Only one item is expanded at a time; press `Shift + Enter` again or `Escape` to collapse it.
 
-Rows sit in slots that fill the height of the window. The layout button in a view's toolbar turns them into a freely scrolling [list](/guides/library-basics/#lists) instead.
+The layout button in a view's toolbar switches it between a freely scrolling [list](/guides/library-basics/#lists) and [slots](/guides/library-basics/#the-slot-list), rows that fill the height of the window and move one at a time.
 
 While on the Queue view (or with the keyboard in the queue's pane), press `Ctrl + E` to open the **Library Browser** — a side panel for browsing and dragging tracks directly into the queue. See the [Queue guide](/guides/queue/) for details.
 
@@ -58,7 +69,7 @@ Nokkvi is fully keyboard-navigable. The core keys work the same in every view:
 | `Enter` | Activate focused item |
 | `Shift + Enter` | Expand / collapse the focused item inline |
 | `/` | Search the current view |
-| `Escape` | Close search, collapse the expanded item, or go back |
+| `Escape` | Leave the search field, collapse the expanded item, or go back |
 | `Shift + C` | Scroll the list to the currently playing track |
 
 See the [Keyboard Shortcuts](/reference/hotkeys/) reference for the full list.

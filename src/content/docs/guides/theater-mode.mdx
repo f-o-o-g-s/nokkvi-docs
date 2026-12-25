@@ -1,18 +1,18 @@
 ---
 title: Theater Mode
-description: A now-playing layout that fills the window with the cover, the visualizer and the lyrics, with a player bar that slides away when you're not using it.
+description: A now-playing layout that fills the window with the cover, the visualizer and the lyrics, with a player that slides away when you're not using it.
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Theater Mode hides the library, the toolbar and the navigation, and fills the window with what's playing: the cover art, the visualizer drawn over it, and the lyrics. The player bar is still there, but it slides away after a few idle seconds and slides back the moment you move the mouse.
+Theater Mode hides the library, the toolbar and the navigation, and fills the window with what's playing: the cover art, the visualizer drawn over it, and the lyrics. The player is still there, but it slides away after a few idle seconds and slides back the moment you move the mouse.
 
 ## Entering and leaving
 
 | Way in | Way out |
 | :--- | :--- |
 | `F11` ([rebindable](/reference/hotkeys/#views) as `toggle_theater`) | `F11` again, or `Escape` |
-| The expand icon in the bottom-right corner of the Queue cover, a Now Playing [pane](/guides/layout/#panels), or a Browsing Art pane showing the playing song (it appears when you hover the cover) | The exit icon above the player bar's right end |
+| The expand icon in the bottom-right corner of the Queue cover, a Now Playing [pane](/guides/layout/#panels), or a Browsing Art pane showing the playing song (it appears when you hover the cover) | The exit icon above the player's right end |
 | Right-click the Queue cover, or a Now Playing, Visualizer, Lyrics or Browsing Art (showing the playing song) [pane](/guides/layout/#panels) → **Enter Theater Mode** | Right-click the cover → **Exit Theater Mode** |
 | `nokkvi theater` from a script or keybind ([CLI](/guides/cli/#misc)) | `nokkvi theater` again |
 
@@ -20,25 +20,30 @@ Theater Mode always shows the **playing** track, whichever view you entered it f
 
 It is never remembered across restarts, and it can't be entered from the login screen. Logging out or closing the window to the tray leaves it.
 
-## The player bar
+## The player
 
-The bar is the same player bar as always, with every control working. How it behaves is the **Theater Controls** setting (Settings → Interface → Theater):
+It's the [player](/guides/library-basics/#player) you have everywhere else, with every control working:
 
-- **Auto-hide** (default): the bar slides away 2.5 seconds after your last mouse move, scroll, click or key press, and comes back on any of them. It stays up while the cursor is on it or a menu from it is open. While the window is in the background it stays hidden until you move the mouse over it again.
-- **Always shown**: the bar never leaves.
-- **Always hidden**: the bar never shows; hotkeys still work.
+- **The [Now Playing card](/guides/library-basics/#the-now-playing-card)** stands at the bottom, in the middle, over the cover. It's larger on a bigger screen, so you can use it from further away. Its right-click menu has the settings for its looks.
+- **The player bar and the mini player** run along the whole bottom of the window.
+
+When it shows is the **Theater Controls** setting (Settings → Interface → Theater):
+
+- **Auto-hide** (default): the player slides away 2.5 seconds after your last mouse move, click or key press, and comes back on any of them. It stays up while the cursor is on it or a menu from it is open. The card also comes up for a moment for a new song, and when the music starts or pauses, or a mode or the volume changes. Scrolling brings up the bar, but not the card, so you can scroll through the lyrics without it. While the window is in the background the player stays hidden.
+- **Always shown**: the player never leaves.
+- **Always hidden**: the player never shows; hotkeys still work.
 
 The mouse cursor also hides over the cover after 2.5 idle seconds, like in a video player, and reappears when you move it.
 
 ## Keys
 
-Playback keys work as normal and keep you in Theater Mode: play/pause, seek (`Left` / `Right`, even if you entered from Settings), shuffle, repeat, consume, autoplay, the visualizer, lyrics, crossfade, the equalizer.
+Playback keys work as normal and keep you in Theater Mode: play/pause, seek (`Left` / `Right`, even if you entered from Settings), shuffle, repeat, consume, autoplay, the visualizer, lyrics, crossfade, the equalizer. With the card, `Up` and `Down` set the volume.
 
 `Escape` leaves Theater Mode. If a menu or a window (the equalizer, Info) is open, the first `Escape` closes that and the next one leaves.
 
-Keys aimed at the list you can't see leave Theater Mode **without** acting, so nothing happens to a row you didn't see: `Tab`, `Enter`, rating and love keys, Similar Artists (`Shift + R`), queue edits (including `Shift + D`), sort keys, and the Settings edit keys.
+Keys aimed at the list you can't see leave Theater Mode **without** acting, so nothing happens to a row you didn't see: `Tab`, `Enter`, `Up` and `Down` with the player bar or the mini player, rating and love keys, Similar Artists (`Shift + R`), queue edits (including `Shift + D`), sort keys, and the Settings edit keys.
 
-Keys that go somewhere leave Theater Mode and then do their thing: the view keys (`1`–`8`, backtick), `/` (lands you in the search box), the library browser, center-on-playing, Trawl, Roulette, refresh, save queue, and Find Similar / Top Songs for the playing track. If what the key toggles is already open behind Theater Mode (backtick while you entered from Settings, the browser key with the split view open), it just leaves and shows it to you.
+Keys that go somewhere leave Theater Mode and then do their thing: the view keys (`1`–`8`, backtick), `/` (lands you in the search box), the library browser, center-on-playing, the layout editor (`Ctrl + L`), Trawl, Roulette, refresh, save queue, and Find Similar / Top Songs for the playing track. If what the key toggles is already open behind Theater Mode (backtick while you entered from Settings, the browser key with the split view open), it just leaves and shows it to you.
 
 ## What it shows
 
@@ -69,7 +74,7 @@ With the cover hidden, Theater Mode always fills the window: the Bars and Lines 
 
 ## Theater Mode and pane layouts
 
-With a [pane layout](/guides/layout/), Theater Mode covers the panes, and leaving it brings them back as they were. Its player bar is the sliding one described above, wherever your player bar is docked or whichever pane holds it, and also when your layout has a Now Playing Card pane instead. A visualizer you put in the card plays over the cover here.
+With a [pane layout](/guides/layout/), Theater Mode covers the panes, and leaving it brings them back as they were. The player slides in along the bottom here, wherever it's docked in your layout or whichever pane holds it. A visualizer you put in the card plays over the cover.
 
 Theater Mode is the whole window for a while. For a now-playing area that stays beside the library, use a **Now Playing** pane, with **Visualizer** and **Lyrics** panes of their own if you want those apart from the cover. Now Playing sizes the cover by **Cover Pane Fit**, while Theater Mode uses **Theater Cover Fit**, so the two can differ.
 

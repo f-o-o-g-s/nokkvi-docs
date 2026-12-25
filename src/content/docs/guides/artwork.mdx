@@ -39,14 +39,14 @@ In a [pane layout](/guides/layout/), the panel can move into a **Browsing Art** 
 
 <Tabs syncKey="artwork-layout">
   <TabItem label="Horizontal">
-    Artwork sits beside the slot list. Used by `always_native`, `always_stretched`, and `auto` on wide windows.
+    Artwork sits beside the list. Used by `always_native`, `always_stretched`, and `auto` on wide windows.
 
-    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player bar sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). With [One Strip](/guides/library-basics/#one-strip) on, the line that holds the tabs and the list's toolbar sits there too. The Library Browser's split view keeps them full width. This is only when one view fills the window: in a pane layout the column stays inside its pane, and the bars keep their docked width.
+    The column runs the window's full height. The top navigation bar, the [metadata strip](/reference/track-info-display/) and the player sit beside it over the list only, and so do toasts and the [bottom-band visualizer](/reference/visualizer/#placement). With [One Strip](/guides/library-basics/#one-strip) on, the line that holds the tabs and the list's toolbar sits there too. The Library Browser's split view keeps them full width. This is only when one view fills the window: in a pane layout the column stays inside its pane, and the bars keep their docked width.
 
     ![Horizontal artwork layout: square cover beside the slot list](../../../assets/artwork-panel-horizontal.webp)
   </TabItem>
   <TabItem label="Vertical">
-    Artwork stacks above the slot list. Used by `always_vertical_native`, `always_vertical_stretched`, and `auto` on tall windows.
+    Artwork stacks above the list. Used by `always_vertical_native`, `always_vertical_stretched`, and `auto` on tall windows.
 
     The cover sits between the tabs and the list here, so [One Strip](/guides/library-basics/#one-strip) gives way: the tabs and the list's toolbar keep a strip each. Under the two vertical modes that holds in every view; under `auto`, while the window is tall enough to stack the cover.
 
@@ -58,14 +58,14 @@ How it sizes and whether it shows up is controlled by [`artwork_column_mode`](/r
 
 | Mode | Behavior |
 | :--- | :------- |
-| `auto` *(default)* | Beside the slot list, the artwork is a square as tall as the window. Hides when the remaining slot-list width would drop below 800 px. On tall windows, artwork stacks vertically above the slot list instead — sized edge-to-edge to the window width (capped at 1000 px). Here `artwork_auto_max_pct` × window height acts as a threshold: the vertical panel only appears when that value is at least the window width (otherwise it would letterbox, so it stays hidden). It also hides when fewer than 400 px of height would remain below it. In a pane of a [pane layout](/guides/layout/), it measures the pane instead of the window, and only ever sits beside the list, never above it. |
+| `auto` *(default)* | Beside the list, the artwork is a square as tall as the window. Hides when the remaining list width would drop below 800 px. On tall windows, artwork stacks vertically above the list instead — sized edge-to-edge to the window width (capped at 1000 px). Here `artwork_auto_max_pct` × window height acts as a threshold: the vertical panel only appears when that value is at least the window width (otherwise it would letterbox, so it stays hidden). It also hides when fewer than 400 px of height would remain below it. In a pane of a [pane layout](/guides/layout/), it measures the pane instead of the window, and only ever sits beside the list, never above it. |
 | `always_native` | Always visible at a fixed fraction of window width. The image stays square and letterboxes vertically if the column is taller than wide. |
 | `always_stretched` | Always visible at a fixed fraction of window width. The image fills the column non-square per [`artwork_column_stretch_fit`](/reference/config/#artwork-column) — `cover` crops to fit, `fill` distorts. |
-| `always_vertical_native` | Always visible; artwork stacked above the slot list at a fixed fraction of window height. The image stays square, letterboxed horizontally as needed. |
-| `always_vertical_stretched` | Always visible; artwork stacked above the slot list at a fixed fraction of window height. The image fills the rect per [`artwork_column_stretch_fit`](/reference/config/#artwork-column) — `cover` crops, `fill` distorts. |
+| `always_vertical_native` | Always visible; artwork stacked above the list at a fixed fraction of window height. The image stays square, letterboxed horizontally as needed. |
+| `always_vertical_stretched` | Always visible; artwork stacked above the list at a fixed fraction of window height. The image fills the rect per [`artwork_column_stretch_fit`](/reference/config/#artwork-column) — `cover` crops, `fill` distorts. |
 | `never` | Column is always hidden. |
 
-The `always_*` modes resize from the artwork's edge that faces the slot list. Nothing is drawn there: hover a thin strip along that edge and the cursor turns into a resize arrow. In `always_native` and `always_stretched` that's the artwork's left edge — drag horizontally to resize; the new fraction is saved to [`artwork_column_width_pct`](/reference/config/#artwork-column) (clamped to 0.05–0.80). In `always_vertical_native` and `always_vertical_stretched` it's the artwork's bottom edge — drag vertically to resize; the new fraction is saved to [`artwork_vertical_height_pct`](/reference/config/#artwork-column) (clamped to 0.10–0.80). `auto` sizes itself, so it can't be resized.
+The `always_*` modes resize from the artwork's edge that faces the list. Nothing is drawn there: hover a thin strip along that edge and the cursor turns into a resize arrow. In `always_native` and `always_stretched` that's the artwork's left edge — drag horizontally to resize; the new fraction is saved to [`artwork_column_width_pct`](/reference/config/#artwork-column) (clamped to 0.05–0.80). In `always_vertical_native` and `always_vertical_stretched` it's the artwork's bottom edge — drag vertically to resize; the new fraction is saved to [`artwork_vertical_height_pct`](/reference/config/#artwork-column) (clamped to 0.10–0.80). `auto` sizes itself, so it can't be resized.
 
 ## Artwork Quality
 

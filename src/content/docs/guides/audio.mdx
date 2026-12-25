@@ -106,7 +106,7 @@ Bit-perfect output sends each track to your DAC exactly as it was decoded — no
 
 It's a Linux/PipeWire feature: volume moves onto the PipeWire node, so it only engages on nokkvi's native PipeWire output — the cpal fallback stays on the normal path. The full-precision decode that makes it lossless applies to all playback anyway; bit-perfect just stops anything from touching the samples afterward.
 
-There are three modes. The mode button in the player bar (or in its kebab (⋮) menu), the key on the Now Playing card, and the [`B`](/reference/hotkeys/#playback) hotkey each cycle through them in order; you can also set [`bit_perfect`](/reference/config/#playback-settings) directly:
+There are three modes. The Bit-Perfect button on the player (or in its ⋮ menu) and the [`B`](/reference/hotkeys/#playback) hotkey each cycle through them in order; you can also set [`bit_perfect`](/reference/config/#playback-settings) directly:
 
 - **Off** — the standard path. EQ, software volume, and [crossfade](#gapless-playback--crossfade) all apply.
 - **Strict** — untouched samples to the DAC, hard-cut between every track. Nothing ever touches the audio.
@@ -154,7 +154,7 @@ You can't seek in a song the server transcodes on its own. A seek there says *Ca
 
 ## UI Sound Effects
 
-Nokkvi can play short dance-arcade sounds as you get around the app: a swish as you move through a list, a chord stab when you play something, a record scratch when you change the sort. They're off by default. Turn them on with `S` or with the UI Sounds key on the [Now Playing card](/guides/library-basics/#over-the-cover). When the player bar is narrow, or SFX is off under [Audio Mode Buttons](/guides/library-basics/#mode-buttons), its ⋮ menu has **UI Sound Effects** too. While they're on, a wide enough player bar has an SFX button that turns them off again.
+Nokkvi can play short dance-arcade sounds as you get around the app: a swish as you move through a list, a chord stab when you play something, a record scratch when you change the sort. They're off by default. Turn them on with `S` or with the UI Sounds key on the [Now Playing card](/guides/library-basics/#the-now-playing-card). When the player bar is narrow, or SFX is off under [Audio Mode Buttons](/guides/library-basics/#mode-buttons), its ⋮ menu has **UI Sound Effects** too. While they're on, a wide enough player bar has an SFX button that turns them off again.
 
 **Settings → Playback → UI Sounds Volume** ([`sfx_volume`](/reference/config/#audio-engine-internal)) sets how loud they are, from 0% to 100%. While they're on there are two quicker ways: the second slider beside the volume slider on the player bar, in a window wide enough for it, or the scroll wheel over the UI Sounds key on the Now Playing card.
 

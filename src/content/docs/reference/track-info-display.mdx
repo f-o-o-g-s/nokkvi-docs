@@ -1,11 +1,13 @@
 ---
 title: Track Info Display
-description: Where Nokkvi shows the now-playing metadata strip, and the mini player style of the player bar.
+description: Where Nokkvi shows the now-playing metadata strip, and the mini player.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The now-playing **metadata strip** (title, artist, album, and the track's format) can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the bottom player bar's controls. In the [Gallery](/guides/layout/#gallery) layout a new install starts with, the Now Playing card names the song instead, and the strip shows only where the player bar does, such as in Settings. The other choices move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout, and a **Track Info** pane shows the playing song's title, artist, album and format at the pane's size, with the song's details below them in a taller pane.
+The [Now Playing card](/guides/library-basics/#the-now-playing-card), which a new install starts with, and the [mini player](#mini-player) name the song themselves. The [player bar](/guides/library-basics/#the-player-bar) does it with a **metadata strip**, one line with the title, artist, album and the track's format. With the card or the mini player you only see that strip if you put it in the top bar or in a pane.
+
+The strip can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the player bar's controls. The other choices move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout, and a **Track Info** pane shows the playing song's title, artist, album and format at the pane's size, with the song's details below them in a taller pane.
 
 <Tabs syncKey="track-info-display">
   <TabItem label="Player Bar Above">
@@ -39,7 +41,7 @@ Which fields the strip shows, and whether they carry `title:` / `artist:` / `alb
 
 ## Mini player
 
-The mini player is the other **Player Bar Style** (**Settings → Interface → Player Bar → Player Bar Style**, [`player_bar_style`](/reference/config/#interface-settings)). Artwork, metadata, and transport merge into one bar topped by a full-width progress scrub that shows elapsed and total time alongside the track's format and bitrate. On a wide window it spreads into three sections: metadata on the left, transport centered, modes and volume on the right. As the window narrows it folds into a single compact cluster with the mode toggles tucked behind a kebab (⋮) menu.
+The mini player is one of the three [Player Styles](/guides/library-basics/#player): right-click the player and pick **Mini Player**, or use **Settings → Interface → Player → Player Style**. Artwork, metadata, and transport merge into one bar topped by a full-width progress scrub that shows elapsed and total time alongside the track's format and bitrate. On a wide window it spreads into three sections: metadata on the left, transport centered, modes and volume on the right. As the window narrows it folds into a single compact cluster with the mode toggles tucked behind a kebab (⋮) menu.
 
 ![Mini player under the list, beside the artwork column: artwork and metadata left, centered transport, mode toggles right, full-width progress scrub on top](../../../assets/track-info-mini-player.webp)
 
@@ -47,9 +49,9 @@ The mini player is the other **Player Bar Style** (**Settings → Interface → 
 
 The mini player names the song itself, so a metadata strip set to the player bar isn't shown with it. A strip in the top bar is, so the two can be combined. A config from before this setting that had the metadata strip set to Mini Player keeps its mini player.
 
-The scrub has its own [seek bar style](/guides/library-basics/#seek-bar-styles) ([`mini_player_seekbar_style`](/reference/config/#interface-settings)), separate from the standard player bar's. The default, Capsule, puts the times, format and bitrate inside the bar; every other style puts them beside the track.
+The scrub has its own [seek bar style](/guides/library-basics/#seek-bar-styles) ([`mini_player_seekbar_style`](/reference/config/#interface-settings)), separate from the one the bar and the card share. The default, Capsule, puts the times, format and bitrate inside the bar; every other style puts them beside the track.
 
-Hide the cover, the volume slider or the mode toggles independently under **Settings → Interface → Player Bar → Visible Controls** (shown while the mini player is the active style), or with [`mini_player_show_artwork`](/reference/config/#interface-settings), [`mini_player_show_volume`](/reference/config/#interface-settings) and [`mini_player_show_modes`](/reference/config/#interface-settings).
+Hide the cover, the volume slider or the mode toggles independently under **Settings → Interface → Player → Visible Controls** (shown while the player is the mini player), or with [`mini_player_show_artwork`](/reference/config/#interface-settings), [`mini_player_show_volume`](/reference/config/#interface-settings) and [`mini_player_show_modes`](/reference/config/#interface-settings).
 
 The mini player suits a layout without the [artwork column](/guides/artwork/#the-artwork-column) (`artwork_column_mode = "never"`): its thumbnail keeps the playing album's cover in sight on every view. In a [pane layout](/guides/layout/), a Now Playing pane does the same at any size. With the artwork column and the list thumbnails already showing the cover, turn the thumbnail off: the title, artist and album then start at the left edge, lined up with the elapsed time above them.
 
@@ -57,7 +59,7 @@ The mini player suits a layout without the [artwork column](/guides/artwork/#the
 
 ## Bit-Perfect Status Badge
 
-When [bit-perfect output](/guides/audio/#bit-perfect-output) is engaged, the now-playing strip carries a small badge reporting the *real* state of your sound card's clock — read from `/proc/asound`, not the rate nokkvi requested. It shows only while bit-perfect output is in Strict or Relaxed mode and a song is streaming as its own file. The [Now Playing card](/guides/library-basics/#over-the-cover) has no badge, so with the card on screen, add a [Metadata Strip pane](/guides/layout/#panels), put the strip in the top bar, or look at the player bar in Settings or [Theater Mode](/guides/theater-mode/). Radio and [smaller copies](/guides/audio/#streaming-quality), including any transcode your server makes on its own, never get it, since neither is the original audio.
+When [bit-perfect output](/guides/audio/#bit-perfect-output) is engaged, the metadata strip, the mini player and the [Now Playing card](/guides/library-basics/#the-now-playing-card) carry a small badge beside the song's format, reporting the *real* state of your sound card's clock — read from `/proc/asound`, not the rate nokkvi requested. It shows only while bit-perfect output is in Strict or Relaxed mode and a song is streaming as its own file. It goes with **Format Info** (Settings → Interface → Metadata Strip → Visible Fields), so turning that off hides it. A card without room for its format line, or over a cover, has no badge. There, point at its Bit-Perfect key, which says whether the signal is bit-perfect and wears a dot while the song is being resampled. On a card without that key, point at the elapsed time. Radio and [smaller copies](/guides/audio/#streaming-quality), including any transcode your server makes on its own, never get it, since neither is the original audio.
 
 ![The mini-player progress scrub showing the BIT-PERFECT badge beside the track's Opus 48.0 kHz format and bitrate](../../../assets/track-info-bit-perfect-badge.webp)
 

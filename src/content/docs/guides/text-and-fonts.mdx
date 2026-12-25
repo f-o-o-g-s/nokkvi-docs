@@ -7,7 +7,7 @@ import { Aside } from "@astrojs/starlight/components";
 
 ## Bigger or smaller text: the Interface Scale
 
-The **Interface Scale** zooms the whole window, like a web browser's zoom: text, icons, spacing, the player bar, the nav bar, menus and dialogs all grow or shrink together, so nothing gets cut off or crowded. It runs from **50%** to **200%** and starts at 100%.
+The **Interface Scale** zooms the whole window, like a web browser's zoom: text, icons, spacing, the player, the nav bar, menus and dialogs all grow or shrink together, so nothing gets cut off or crowded. It runs from **50%** to **200%** and starts at 100%.
 
 | How | What it does |
 | :-- | :----------- |
@@ -25,7 +25,7 @@ The **Interface Scale** zooms the whole window, like a web browser's zoom: text,
 The Interface Scale stacks on top of your desktop's own display scale. If your monitor is already set to 150% in your compositor, an Interface Scale of 120% makes Nokkvi a little bigger than your other apps.
 
 <Aside type="note" title="Why there's no separate font size">
-  Nokkvi's bars and headers have fixed heights, so text that grew on its own would get clipped inside them. The Interface Scale grows the text and the space around it together, which is why it's the way to get bigger text. Two places also have a size of their own: lyrics have [Lyrics: Text Size](/guides/lyrics/#text-size), and the list rows get bigger text when you pick fewer, taller rows with **Row Density** (Settings → Interface → Slot List, see [the slot list](/guides/library-basics/#the-slot-list)). In a [list](/guides/library-basics/#lists), Row Height and Spacing change the room around the letters, not their size.
+  Nokkvi's bars and headers have fixed heights, so text that grew on its own would get clipped inside them. The Interface Scale grows the text and the space around it together, which is why it's the way to get bigger text. Two places also have a size of their own: lyrics have [Lyrics: Text Size](/guides/lyrics/#text-size), and the list rows get bigger text when you pick fewer, taller rows with **Row Density** (Settings → Interface → Lists). In a [list](/guides/library-basics/#row-height-and-spacing), Row Height and Spacing change the room around the letters, not their size.
 </Aside>
 
 Album covers in the list rows are fetched at a fixed small size, so above about 150% they can look a little soft. The big artwork panels follow your [artwork resolution](/guides/artwork/) setting and stay sharp.
