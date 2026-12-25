@@ -1,9 +1,9 @@
 ---
 title: Multi-library filter
-description: Scope Albums, Artists, Songs, and Genres to a subset of your Navidrome server's libraries.
+description: Scope Albums, Artists, Songs, Genres, and Harbour to a subset of your Navidrome server's libraries.
 ---
 
-Navidrome can host more than one "library" — separate music collections (typically distinct music folders) on the same server. When you're connected to a server with multiple libraries, Nokkvi can scope your main browse views — Albums, Artists, Songs, and Genres — to a chosen subset of them.
+Navidrome can host more than one "library" — separate music collections (typically distinct music folders) on the same server. When you're connected to a server with multiple libraries, Nokkvi can scope your main browse views (Albums, Artists, Songs, and Genres) and Harbour to a chosen subset of them.
 
 ## Where it lives
 
@@ -37,6 +37,7 @@ The active set is applied to:
 - [Artists](/guides/artists/)
 - [Songs](/guides/songs/)
 - [Genres](/guides/genres/)
+- [Harbour](/guides/harbour/): its shelves, random rows and search, and the search in [Trawl](/guides/trawl/), except for the playlists in them
 
 [Playlists](/guides/playlists/) are **not** filtered. Navidrome's `/api/playlist` endpoint doesn't accept a `library_id` filter (the `playlist` table has no `library_id` column), and the server already scopes playlists per-user based on which libraries that account can access. Queue, Radios, and Settings have no library-scoped data and are unaffected.
 
