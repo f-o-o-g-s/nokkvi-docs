@@ -21,6 +21,22 @@ The dynamic column on the right adapts to the current sort — showing the recen
 
 Toggle them with the columns button in the toolbar: **Select**, **Index**, **Thumbnail**, **Stars**, **Album**, **Genre**, **Duration**, **Plays**, and **Love**. Stars, Plays, and Genre auto-show when you sort by them. Genre stacks under the album when both are visible and takes over the album slot at album-size font when Album is hidden. A new install starts with Thumbnail, Duration and Love on; an older setup has Index and Album too.
 
+As a [list](/guides/library-basics/#lists), Songs has a set of its own with two more: **Artist** and **Album Headers**. It starts with Thumbnail, Stars, Artist, Duration, Love and Album Headers. Genre has a column of its own there.
+
+## Album headers
+
+When Songs is a list sorted by **Album** or **Artist**, songs that follow each other from the same album stand under a header with the cover, the album and its artist, as in the [Queue's Albums layout](/guides/queue/#album-headers). A song on its own keeps its usual row. While you scroll through a long album, its header stays at the top.
+
+![The Songs view as a list sorted by album: each album's songs in short rows with their track numbers, under a header with the album's cover, title and artist](../../../assets/songs-album-headers.webp)
+
+A header stands for the songs under it. That's the whole album, unless a search or the Artist sort leaves some of them out:
+
+- **Click** it to select them all.
+- **Drag** it to take them along, into a playlist you're editing or onto the queue in the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop).
+- **Right-click** it for **Shuffle Play**, **Instant Mix**, **Add to Queue**, **Add to Playlist** and **Add to Mix**.
+
+Untick **Album Headers** in the columns menu for a plain list in every sort.
+
 ## Search
 
 Search matches song titles only — it adds a title-substring filter on Navidrome's native song endpoint, so typing `radiohead` finds tracks titled "Radiohead" but not tracks where Radiohead is merely the artist.

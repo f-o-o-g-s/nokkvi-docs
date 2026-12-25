@@ -13,6 +13,8 @@ For navigation, search, multi-select, ratings, and shared right-click actions, s
 
 Each playlist row shows its cover art — a 2×2 quad of the first distinct album covers — and its name. Song count and duration are optional columns (off by default; toggle them with the columns button, or they auto-show when you sort by that field). The large artwork column for the centered playlist shows a 3×3 collage for multi-album playlists, with a song count / duration / Updated overlay (`playlists_artwork_overlay`, on by default). Search matches playlist name and comment. Private playlists carry a small lock icon next to the name; public ones render without it.
 
+As a [list](/guides/library-basics/#lists), Playlists has columns of its own, and starts with Thumbnail, Song Count and Duration. With Row Height on Two Lines, the count and the duration sit under the name. On One Line with the Compact density, the rows are usually too short for four covers, so each playlist shows one until you open it. Taller rows show all four.
+
 [Smart playlists](/guides/smart-playlists/) — rule-based playlists the server keeps up to date — live in this list too, marked with a small **sparkles** badge (tooltip *Smart playlist — updates itself from rules*). They browse and play like any other playlist; where they differ is in editing, covered on their own page.
 
 ## Sort modes
@@ -49,7 +51,7 @@ Four interchangeable entry points:
 | **Right-click a playlist** | **Set as Default Playlist** — sets directly, no picker. |
 | **Settings** | Settings → **Playback → Default Playlist** opens the picker. |
 
-The chip is a small pin icon that sits alongside the other view-header buttons (sort / refresh / new-playlist / columns), and folds into the ⋮ menu with them on a narrow [One Strip](/guides/library-basics/#one-strip) line. Hover for a tooltip with the current default's name, or *(none) — click to set* when nothing's pinned.
+The chip is a small pin icon that sits alongside the other view-header buttons (sort / refresh / new-playlist / layout / columns), and folds into the ⋮ menu with them on a narrow [One Strip](/guides/library-basics/#one-strip) line. Hover for a tooltip with the current default's name, or *(none) — click to set* when nothing's pinned.
 
 ![The pin in the Playlists toolbar, hovered: its tooltip reads "Default Playlist: (none) — click to set" because nothing is pinned yet](../../../assets/default-playlist-chip.webp)
 
@@ -119,6 +121,7 @@ On a [smart playlist](/guides/smart-playlists/) you own, **Edit Rules…** takes
 - Remove tracks with `Ctrl + D` (the focused one, or every selected one) or from a row's right-click menu. If you were just in the Library Browser, click a track in the playlist first, since the key only works while the playlist has the keyboard
 - Strip repeats with **Remove Duplicates** — the squares icon in the edit bar, or the same entry in a row's right-click menu. It keeps the first copy of each song and drops every later one across the **whole** playlist: an active search doesn't narrow it, and neither does the row you clicked or your selection. Like every other edit it's staged, so the eyebrow flips to **• UNSAVED** and Save writes it
 - Edit the playlist name and comment inline
+- Turn the playlist into a freely scrolling [list](/guides/library-basics/#lists), which helps with a long one: light **Playlist Editor** under **Settings → Interface → Show as a List**. `Up` / `Down` then step through the tracks while the playlist has the keyboard, and if the highlighted track is out of sight, the first `Ctrl + D` only scrolls to it
 - Open **Get Info** on any track — from its right-click menu or by clicking its title
 - Toggle public/private with the lock button in the edit bar — open lock = public, closed lock = private
 

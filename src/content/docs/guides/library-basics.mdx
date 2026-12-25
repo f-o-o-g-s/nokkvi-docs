@@ -55,7 +55,7 @@ The app menu button sits at the start of the top bar or the sidebar. Right-click
 
 With the tabs along the top and the [Compact toolbar](#compact-toolbar), both the defaults, the tabs and the toolbar of the list under them share one line, so the list gets the room a second strip would take. The current tab is the list the tools beside it act on. **Settings → Interface → One Strip** turns it off; the row shows right under Navigation Layout while the tabs are on top and the toolbar is Compact. In the config file it's [`nav_one_strip`](/reference/config/#interface-settings).
 
-![The One Strip line over the Albums view: the app menu and the Queue, Albums, Artists, Songs, Genres, Playlists and Radio tabs and Harbour's house with Albums raised and underlined, then the Albums toolbar (Recently Added, the sort direction, refresh, center on playing, the columns and the search magnifier), the album count and the library picker, above the first two albums](../../../assets/one-strip.webp)
+![The One Strip line over the Albums view: the app menu and the Queue, Albums, Artists, Songs, Genres, Playlists and Radio tabs and Harbour's house with Albums raised and underlined, then the Albums toolbar (Recently Added, the sort direction, refresh, center on playing, the layout, the columns and the search magnifier), the album count and the library picker, above the first two albums](../../../assets/one-strip.webp)
 
 The tabs and the toolbar go back to two strips wherever no list sits right under the tabs:
 
@@ -69,9 +69,9 @@ In Settings, the playlist editor and the Library Browser's split view, the line 
 
 On the line, the search rests as a magnifier after the toolbar's buttons. Click it or press `/` and it opens to the left, and the buttons move over to make room.
 
-The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, which comes back as the window widens.
+The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing, the [layout](#lists) and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, which comes back as the window widens.
 
-![The line in a narrow window: the tabs as icons with ALBUMS after them, the sort as a ⇅ button, and the ⋮ menu open with Sort Ascending, Refresh Data, Center on Playing and Show/hide columns](../../../assets/one-strip-narrow.webp)
+![The line in a narrow window: the tabs as icons with ALBUMS after them, the sort as a ⇅ button, and the ⋮ menu open with Sort Ascending, Refresh Data, Center on Playing, Layout and Show/hide columns](../../../assets/one-strip-narrow.webp)
 
 ### Single View Button
 
@@ -96,17 +96,59 @@ The menu button is the nokkvi longship. It sits at the start of the top bar or s
 
 `Shift + Enter` (or, with [Slot Text Links](#click-through-expansion) on, a click on a row's count, e.g. "*N* songs" on an album or "*N* albums" on an artist) expands the item so its contents render indented below it — albums under an artist, tracks under an album or playlist, albums under a genre. Only one parent can be expanded at a time; changing sort or search collapses it.
 
-Expanded child rows carry a **dotted-decimal sub-index** at the start — e.g. `236.1`, `236.2` for the first two children of the parent at row 236, with a slight indent so the parent's own number stays prominent. They show whether or not the **Index** column is on. That one is for the parent's own number, and a new install starts with it off.
+In slots, expanded child rows carry a **dotted-decimal sub-index** at the start — e.g. `236.1`, `236.2` for the first two children of the parent at row 236, with a slight indent so the parent's own number stays prominent. They show whether or not the **Index** column is on. That one is for the parent's own number, and a new install starts with it off. In a [list](#lists), an album's songs show their track numbers instead, and rows under an artist, genre or playlist count 1, 2, 3 while Index is on.
 
 ## The slot list
 
 ![Slot list in the Radio view: nine equal-height rows with the focused station highlighted](../../../assets/slot-list.webp)
 
-The scrollable list at the center of each library view is a **slot list** — a center-anchored, whole-row viewport in the spirit of [rmpc](https://github.com/mierak/rmpc) and similar terminal music players. The viewport is built from a fixed odd number of equal-height slots (typically 9 — adapting up to 29 on tall windows, down to as few as 1 on short ones), with one designated center slot. Because the viewport is a stack of whole-row containers rather than a pixel-scrolling region, there are no half-cropped items at the top or bottom — only whole rows are ever shown. The Queue can also be a freely scrolling list, with or without album headers: see [Layouts](/guides/queue/#layouts).
+The scrollable list at the center of each library view is a **slot list** — a center-anchored, whole-row viewport in the spirit of [rmpc](https://github.com/mierak/rmpc) and similar terminal music players. The viewport is built from a fixed odd number of equal-height slots (typically 9 — adapting up to 29 on tall windows, down to as few as 1 on short ones), with one designated center slot. Because the viewport is a stack of whole-row containers rather than a pixel-scrolling region, there are no half-cropped items at the top or bottom — only whole rows are ever shown. Any view can be a freely scrolling list instead: see [Lists](#lists).
 
 Everything *inside* a slot scales with the row height: title, subtitle, and metadata text sizes, album artwork thumbnails, and the star/heart icons (sized to roughly 30% of the row height). The view header above the list and the player bar at the bottom are fixed-height, so as the window grows taller the slots themselves are what stretches — you get more rows *and* each row gets bigger and more readable. For bigger text everywhere, not just in the rows, use the [Interface Scale](/guides/text-and-fonts/).
 
 Navigation steps the focused item up or down by one (`Backspace` / `Tab`, or the mouse scroll wheel); there's no page-step key. The "focused" or "centered" row is the one selected for keyboard actions. By default (`stable_viewport = true`), a mouse click highlights the clicked row in place without scrolling — click again on the centered row to play it. Set `stable_viewport = false` in `config.toml` to make a single click center *and* play in one step.
+
+## Lists
+
+Every library view can also be a **list**: rows of one height that scroll freely, like a playlist in most players. Slots stay the default everywhere, on a new install too. (The Queue has its own [three layouts](/guides/queue/#layouts), and there a new install starts in the list with album headers.)
+
+<Tabs syncKey="list-row-height">
+  <TabItem label="Two Lines">
+    ![The Albums view as a list with Row Height on Two Lines: each album in a row with its cover, the artist under the title, its stars, length and heart, and the last row cut off by the bottom edge](../../../assets/list-two-lines.webp)
+  </TabItem>
+  <TabItem label="One Line">
+    ![The same albums with Row Height on One Line: short rows with a tiny cover and the artist right after the title, and all 23 albums fit on screen](../../../assets/list-one-line.webp)
+  </TabItem>
+</Tabs>
+
+There are two ways to switch a view:
+
+- The **layout button** in its toolbar, just left of the columns button. It goes back and forth between Slots and List and shows an icon for the one you're in.
+- **Settings → Interface → Show as a List** has a badge for every view: Albums, Artists, Songs, Genres, Playlists, Similar, Radios and the Playlist Editor. The lit ones are lists. The playlist editor has no button of its own, and the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) has none with the Full toolbar, so switch those here.
+
+In the config file it's [`library_lists`](/reference/config/#interface-settings).
+
+### Row height and spacing
+
+Click the columns button while a view is a list (the playlist editor has none, so use Settings or another list's menu): **Row Height in Every List** and **Spacing in Every List** sit at the top of its menu, over the view's own ticks. They're one choice for all your lists, the Queue's too. Settings has them as **List Row Height** and **List Spacing**, under Show as a List.
+
+![The columns menu of the Albums list: Row Height in Every List with One Line and Two Lines, Spacing in Every List with Tight, Medium and Roomy, then the ticks under Columns in Albums](../../../assets/list-columns-menu.webp)
+
+- **Two Lines** (default) puts the artist under the title, and counts such as "9 albums · 100 songs" under the name.
+- **One Line** puts everything on one short row, with the counts in columns, so many more rows fit.
+- **Spacing** goes from Tight (default) to Roomy. It adds room around the rows and makes the covers bigger. The letters stay the same size: that's **Row Density**, in the same part of Settings.
+
+In a narrow list, columns drop out so the names keep their room, with one line or two. The one you sort by goes last, and the time and the heart always stay.
+
+### Moving around
+
+The mouse wheel, a touchpad and the scrollbar move the list and leave the highlighted row where it is, so you can look around without losing your place. `Up` / `Down`, or `Backspace` / `Tab`, move the highlight and bring it back into view, and `Shift + C` centers what's playing (not in Playlists or the playlist editor).
+
+Albums, Artists and Songs are as long as your whole library from the start, so you can drag the scrollbar straight to the end. Rows that are still on their way show their number until they arrive.
+
+[Expanding a row](#inline-expansion) works as in slots. The opened album, artist, genre or playlist then stays at the top of the list while you scroll through what's in it. The row's right-click menu can show and hide its songs or albums too. The rows inside use the columns you picked for the Songs or the Albums list, not the ones of the view you're in.
+
+![The Albums list with Yoshimi Battles the Pink Robots opened: its row, now with the year and the song count, stays at the top while its numbered songs scroll by under it, and the next albums follow](../../../assets/list-open-album.webp)
 
 ## Player bar
 
@@ -333,6 +375,6 @@ How the songs are picked is the same as [Harbour's Instant Mix](/guides/harbour/
 
 ## Columns
 
-Most views have a columns button in the toolbar that toggles optional columns (Stars, Plays, Album, Love, etc.). Each view keeps its own set, and the Queue [has two](/guides/queue/#columns).
+Most views have a columns button in the toolbar that toggles optional columns (Stars, Plays, Album, Love, etc.). Each view keeps its own set, and a second one for when it's a [list](#lists). Lists have some columns slots don't, such as Artist, and Year and Duration in Albums. The Queue [has two sets](/guides/queue/#columns) as well.
 
-A new install starts with fewer of them, so titles have more room: Index is off in every view, and so are Album in Songs and the Queue, Song Count in Albums, and Stars, Song Count and Plays in Artists. An older setup keeps the ones it had.
+In slots, a new install starts with fewer of them, so titles have more room: Index is off in every view, and so are Album in Songs and the Queue, Song Count in Albums, and Stars, Song Count and Plays in Artists. An older setup keeps the ones it had.

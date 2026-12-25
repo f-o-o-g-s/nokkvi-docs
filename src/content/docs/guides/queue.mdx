@@ -39,11 +39,11 @@ In a [pane layout](/guides/layout/), click the queue's pane first. The browser s
 
 ## Layouts
 
-The Queue can draw its rows three ways. The layout button in its toolbar, right after Center on Playing, steps through them and shows an icon for the one you're in; hover it for the name. **Settings → Interface → Queue Layout** sets the same thing ([`queue_layout`](/reference/config/#interface-settings)). A new install starts in Albums. An older setup keeps the one it has, which is Slots unless you changed it. Only the Queue has this: the playlist editor and the library views always draw slots.
+The Queue can draw its rows three ways. The layout button in its toolbar, right after Center on Playing, steps through them and shows an icon for the one you're in; hover it for the name. **Settings → Interface → Queue Layout** sets the same thing ([`queue_layout`](/reference/config/#interface-settings)). A new install starts in Albums. An older setup keeps the one it has, which is Slots unless you changed it. The other views have Slots and a list too, with a button of their own: see [Lists](/guides/library-basics/#lists).
 
 <Tabs syncKey="queue-layout">
   <TabItem label="Slots">
-    The [slot list](/guides/library-basics/#the-slot-list) every other view uses. Rows stretch to fill the height and move one step at a time.
+    The [slot list](/guides/library-basics/#the-slot-list), as in the library views. Rows stretch to fill the height and move one step at a time.
 
     ![The Queue in the Slots layout: Let It Happen playing at the top, then the songs of Wave and Yoshimi Battles the Pink Robots in equal rows that fill the height, each with its own cover](../../../assets/queue-layout-slots.webp)
   </TabItem>
@@ -63,14 +63,14 @@ A layout only changes the look. It never reorders the queue.
 
 ### Row Height
 
-In List and Albums, a song takes one line or two. Click the columns button in the toolbar: **Row Height** sits at the top of its menu, over the ticks. It's also **Settings → Interface → Queue Row Height** ([`queue_row_height`](/reference/config/#interface-settings)).
+In List and Albums, a song takes one line or two. Click the columns button in the toolbar: **Row Height in Every List** sits at the top of its menu, over the ticks. As the name says, it also sets the [other views' lists](/guides/library-basics/#lists). It's **Settings → Interface → List Row Height** too ([`list_row_height`](/reference/config/#interface-settings)).
 
 - **Two Lines** (default): the artist under the title. Songs under an album header are a single line even so.
-- **One Line**: short rows with the artist right after the title, so many more songs fit. Songs under a header get a little shorter too at most densities, and the headers stay as they are.
+- **One Line**: short rows with the artist right after the title, so many more songs fit. Songs under a header get a little shorter too at most densities. The headers stay the same with Tight spacing, and with Medium or Roomy they're a bit lower than on Two Lines.
 
 ![The Queue in the List layout with Row Height on One Line: twelve songs in short rows, each with its number, a tiny cover, the title with the artist right after it, the album, the stars, the time and the heart](../../../assets/queue-one-line.webp)
 
-**Settings → Interface → Row Density** sets how tall both kinds are, and how big their letters.
+**Spacing in Every List**, right under it (**List Spacing** in Settings), gives the rows more room and bigger covers: Tight, Medium or Roomy. **Settings → Interface → Row Density** sets how tall both kinds of row are to begin with, and how big their letters.
 
 When the list is narrow, One Line drops columns so the title keeps its room: plays first, then genre, album and stars. The column you sort by goes last of those, and the time and the heart always stay. In a very narrow list the index goes too, then the cover. An artist that doesn't fit beside the title is cut short, or left out.
 
@@ -204,7 +204,7 @@ It's there once a sort or Group Albums has moved something, and goes away after 
 
 The columns button in the queue header toggles optional columns. Slots has its own set, and List and Albums share another. The two start out the same: List and Albums show what Slots shows, plus the artist, until you change a tick in their menu. From then on they're separate.
 
-![The columns menu in the List layout: Row Height at the top with One Line picked, then a tick each for Select, Index, Thumbnail, Stars, Artist, Album, Genre, Duration, Love and Plays](../../../assets/queue-columns-menu.webp)
+![The columns menu in the List layout: Row Height in Every List and Spacing in Every List at the top, then a tick each for Select, Index, Thumbnail, Stars, Artist, Album, Genre, Duration, Love and Plays](../../../assets/queue-columns-menu.webp)
 
 | Column | Notes |
 | :----- | :---- |
