@@ -204,7 +204,7 @@ On a connection that can't read a song at least four times faster than it plays,
 
 ### Mode buttons
 
-**Settings → Interface → Player Bar → Queue Mode Buttons** (Shuffle, Repeat, Consume, Autoplay) and **Audio Mode Buttons** (Crossfade, Bit-Perfect, EQ, Visualizer, SFX, Lyrics) choose which mode buttons sit on the bar. A button you turn off moves into the overflow (⋮) menu, where it still shows whether it's on and still toggles. Turn them all off and the bar keeps only the menu. With fewer buttons on, the rest stay on the bar in a narrower window. **Show Active Mode Buttons** brings a turned-off button back to the bar while its mode is on; otherwise the menu's button shows a dot.
+**Settings → Interface → Player Bar → Queue Mode Buttons** (Shuffle, Repeat, Consume, Autoplay) and **Audio Mode Buttons** (Crossfade, Bit-Perfect, EQ, Visualizer, SFX, Lyrics) choose which mode buttons sit on the bar. A button you turn off moves into the overflow (⋮) menu, where it still shows whether it's on and still works. Turn them all off and the bar keeps only the menu. With fewer buttons on, the rest stay on the bar in a narrower window. **Show Active Mode Buttons** brings a turned-off button back to the bar while its mode is on; otherwise the menu's button shows a dot. These three are for the player bar. The Now Playing card has [Card Mode Keys](#over-the-cover) instead.
 
 Right-click the player bar for a menu of its own settings: its style, [Over the Cover](#over-the-cover), its seek bar style and the mode buttons.
 
@@ -230,7 +230,7 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 </Tabs>
 
 
-- **Card** (default): a Now Playing card with the song's title, artist and album, five rating stars and a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Where there's room, a small sharp copy of the cover sits beside the controls. Click a star to rate the song, or the last filled one to take a star off. Beside the small cover stand eight small **mode keys**: Consume, Autoplay, Crossfade, Bit-Perfect, EQ, Visualizer, UI Sounds and Lyrics. A key is lit while its mode is on, and hovering it says which one it is. On a card without room for them there, they sit on the artist's line, under the stars. With no navigation bar or Navigation pane on screen, the card adds the longship button for the app menu. The scroll wheel anywhere on the card sets the volume. On a narrower cover the card gives things up in steps: first the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest covers shuffle and repeat move into a ⋮ menu. The stars step aside whenever the title would get too little room.
+- **Card** (default): a Now Playing card with the song's title, artist and album, five rating stars and a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Where there's room, a small sharp copy of the cover sits beside the controls. Click a star to rate the song, or the last filled one to take a star off. Beside the small cover stand eight small **mode keys**: Consume, Autoplay, Crossfade, Bit-Perfect, EQ, Visualizer, UI Sounds and Lyrics. A key is lit while its mode is on, and hovering it says which one it is. Click a key to switch its mode. Visualizer and Bit-Perfect step through their modes, and EQ opens the [equalizer](/guides/equalizer/). On a card without room for them there, they sit on the artist's line, under the stars. **Card Mode Keys**, below, can show fewer of them. With no navigation bar or Navigation pane on screen, the card adds the longship button for the app menu. The scroll wheel anywhere on the card sets the volume, except over the UI Sounds key: while that's lit, the wheel sets how loud the [UI sounds](/guides/audio/#ui-sound-effects) are. On a narrower cover the card gives things up in steps: first the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest covers shuffle and repeat move into a ⋮ menu. The stars step aside whenever the title would get too little room.
 - **Bar**: the player bar itself, along the bottom of the pane (or of the Queue's column). A Standard bar shows the [metadata strip](/reference/track-info-display/) above its controls, whatever Track Info Display says, unless a Metadata Strip pane or the top bar already shows it.
 
 A Browsing Art pane following a library view keeps that view's details along its bottom, so there the bar comes down from the top edge, and so does a card set to Bottom.
@@ -241,7 +241,23 @@ Five more settings shape the card:
 - **Card Corners**: **Match App** rounds the card and its small cover only while [Rounded Corners](/reference/config/#interface-settings) is On, so under Player Only they're square. **Square** and **Round** keep them that way whatever the rest of the app does. A new install starts on Square, an older setup on Match App. The buttons and sliders on the card follow Rounded Corners either way.
 - **Card Position**: along the top of the cover, across its middle, or along its bottom (default). A card waiting at the bottom of the window sits there whatever this says.
 - **Rating Stars** (on by default): the five stars beside the heart. Turn it off for a card without them.
-- **All Mode Keys** (on by default): the eight mode keys. Turn it off and the card follows the player bar's [mode buttons](#mode-buttons) instead: it keeps a key for each mode that has a button there, and the rest go in the card's own ⋮ menu. Shuffle and Repeat stay where they are.
+- **Card Mode Keys**: which of the eight mode keys the card shows. **All** (default) shows every one, **Only Active** just the modes that are on, and **None** leaves them out. With Only Active or None the card gets a ⋮ menu that lists all eight, and with None its button shows a dot while one of them is on. Shuffle and Repeat keep their own buttons either way.
+
+  With Only Active, the keys hold still while the pointer is on the card. Turn a mode off with its key and the key goes dark but stays put, so you can click it again to bring the mode back. It leaves once the pointer is off the card. A mode you turn on meanwhile gets a key without moving the others.
+
+<Tabs>
+  <TabItem label="All">
+    ![The Now Playing card with Card Mode Keys on All: eight small keys in two columns beside the small cover, with Crossfade, Visualizer and UI Sounds lit](../../../assets/card-keys-all.webp)
+  </TabItem>
+  <TabItem label="Only Active">
+    ![The same card on Only Active: one column with the three lit keys, and the ⋮ menu button beside the heart](../../../assets/card-keys-only-active.webp)
+  </TabItem>
+  <TabItem label="None">
+    ![The same card on None: no keys, a longer seek bar and volume slider, and a dot on the ⋮ menu button](../../../assets/card-keys-none.webp)
+  </TabItem>
+</Tabs>
+
+The three kinds of Card Surface:
 
 <Tabs syncKey="card-surface">
   <TabItem label="Tinted">
@@ -259,11 +275,11 @@ With Card Corners on Square, the card stays square while the lists keep their ro
 
 ![A close-up of the Queue's round rows and, over the Currents cover beside them, the Now Playing card with Card Corners set to Square: the card and its small cover have square corners, and its buttons and slider handles stay round](../../../assets/over-the-cover-card-square.webp)
 
-Card Surface, Card Corners, Rating Stars and All Mode Keys show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
+Card Surface, Card Corners, Rating Stars and Card Mode Keys show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too. Card Mode Keys is a little apart from the others, right under Show Active Mode Buttons. Settings itself always shows the player bar in place of the card, so the card's right-click menu is the better place to try things out.
 
 The controls slide over the cover when you point at it or press a playback key. While the window has focus, a new song brings up the card too, or a bar that shows the song's name. With **Auto-Hide** on (default), they slide away a moment after the pointer stops on the cover, unless it's on the controls themselves, or once it leaves the cover. Turn it off and they stay up, even while the window is in the background; controls waiting at the bottom of the window still slide away.
 
-You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu. A card in its own pane, as on a new install, lists Card Surface, Card Corners, Rating Stars, All Mode Keys and the seek bar style. Over a cover it has all of these: Over the Cover, its style, Card Surface, Card Corners, Card Position, Rating Stars, All Mode Keys, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. While a visualizer is on, the menu can also [put it in the card](/reference/visualizer/#in-the-now-playing-card). Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
+You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu. A card in its own pane, as on a new install, lists Card Surface, Card Corners, Card Mode Keys, Rating Stars and the seek bar style. Over a cover it has all of these: Over the Cover, its style, Card Surface, Card Corners, Card Position, Card Mode Keys, Rating Stars, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. While a visualizer is on, the menu can also [put it in the card](/reference/visualizer/#in-the-now-playing-card). Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
 
 [`nokkvi status`](/guides/cli/) reports where the bar is.
 
