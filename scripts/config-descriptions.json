@@ -5,26 +5,29 @@
   "albums_ascending": {
     "description": "Ascending order in the Albums view."
   },
+  "albums_list_columns": {
+    "description": "The columns Albums shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `stars`, `artist`, `year`, `songcount`, `duration`, `plays`, `love`. Its slots have the `albums_show_*` keys. An empty list shows the names alone. Albums under an open artist or genre in a list follow it too."
+  },
   "albums_show_index": {
-    "description": "Show the row index column in the albums view. New installs start with `false`."
+    "description": "Show the row index column in the albums view's slots. For its list, see `albums_list_columns`. New installs start with `false`."
   },
   "albums_show_love": {
-    "description": "Show the loved/heart column in the albums view."
+    "description": "Show the loved/heart column in the albums view's slots. For its list, see `albums_list_columns`."
   },
   "albums_show_plays": {
-    "description": "Show the play count column in the albums view."
+    "description": "Show the play count column in the albums view's slots. For its list, see `albums_list_columns`."
   },
   "albums_show_select": {
-    "description": "Show the multi-select checkbox column in the albums view."
+    "description": "Show the multi-select checkbox column in the albums view's slots. For its list, see `albums_list_columns`."
   },
   "albums_show_songcount": {
-    "description": "Show the song count column in the albums view. New installs start with `false`."
+    "description": "Show the song count column in the albums view's slots. For its list, see `albums_list_columns`. New installs start with `false`."
   },
   "albums_show_stars": {
-    "description": "Show the star rating column in the albums view."
+    "description": "Show the star rating column in the albums view's slots. For its list, see `albums_list_columns`."
   },
   "albums_show_thumbnail": {
-    "description": "Show the thumbnail column in the albums view."
+    "description": "Show the thumbnail column in the albums view's slots. For its list, see `albums_list_columns`."
   },
   "albums_sort": {
     "description": "Sort mode for the Albums view."
@@ -35,29 +38,32 @@
   "artists_ascending": {
     "description": "Ascending order in the Artists view."
   },
+  "artists_list_columns": {
+    "description": "The columns Artists shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `stars`, `albumcount`, `songcount`, `plays`, `love`. Its slots have the `artists_show_*` keys. An empty list shows the names alone."
+  },
   "artists_show_albumcount": {
-    "description": "Show the album count column in the artists view."
+    "description": "Show the album count column in the artists view's slots. For its list, see `artists_list_columns`."
   },
   "artists_show_index": {
-    "description": "Show the row index column in the artists view. New installs start with `false`."
+    "description": "Show the row index column in the artists view's slots. For its list, see `artists_list_columns`. New installs start with `false`."
   },
   "artists_show_love": {
-    "description": "Show the loved/heart column in the artists view."
+    "description": "Show the loved/heart column in the artists view's slots. For its list, see `artists_list_columns`."
   },
   "artists_show_plays": {
-    "description": "Show the play count column in the artists view. New installs start with `false`."
+    "description": "Show the play count column in the artists view's slots. For its list, see `artists_list_columns`. New installs start with `false`."
   },
   "artists_show_select": {
-    "description": "Show the multi-select checkbox column in the artists view."
+    "description": "Show the multi-select checkbox column in the artists view's slots. For its list, see `artists_list_columns`."
   },
   "artists_show_songcount": {
-    "description": "Show the song count column in the artists view. New installs start with `false`."
+    "description": "Show the song count column in the artists view's slots. For its list, see `artists_list_columns`. New installs start with `false`."
   },
   "artists_show_stars": {
-    "description": "Show the star rating column in the artists view. New installs start with `false`."
+    "description": "Show the star rating column in the artists view's slots. For its list, see `artists_list_columns`. New installs start with `false`."
   },
   "artists_show_thumbnail": {
-    "description": "Show the thumbnail column in the artists view."
+    "description": "Show the thumbnail column in the artists view's slots. For its list, see `artists_list_columns`."
   },
   "artists_sort": {
     "description": "Sort mode for the Artists view."
@@ -197,20 +203,23 @@
   "genres_ascending": {
     "description": "Ascending order in the Genres view."
   },
+  "genres_list_columns": {
+    "description": "The columns Genres shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `albumcount`, `songcount`. Its slots have the `genres_show_*` keys. An empty list shows the names alone."
+  },
   "genres_show_albumcount": {
-    "description": "Show the album count column in the genres view."
+    "description": "Show the album count column in the genres view's slots. For its list, see `genres_list_columns`."
   },
   "genres_show_index": {
-    "description": "Show the row index column in the genres view. New installs start with `false`."
+    "description": "Show the row index column in the genres view's slots. For its list, see `genres_list_columns`. New installs start with `false`."
   },
   "genres_show_select": {
-    "description": "Show the multi-select checkbox column in the genres view."
+    "description": "Show the multi-select checkbox column in the genres view's slots. For its list, see `genres_list_columns`."
   },
   "genres_show_songcount": {
-    "description": "Show the song count column in the genres view."
+    "description": "Show the song count column in the genres view's slots. For its list, see `genres_list_columns`."
   },
   "genres_show_thumbnail": {
-    "description": "Show the thumbnail column in the genres view."
+    "description": "Show the thumbnail column in the genres view's slots. For its list, see `genres_list_columns`."
   },
   "genres_sort": {
     "description": "Sort mode for the Genres view."
@@ -230,11 +239,20 @@
   "layout_rules": {
     "description": "Saved layouts the window's size switches to, one `\"<conditions>: <name>\"` string each, such as `\"w<=900: Narrow\"`. Conditions: `w` or `h` with `<=`, `<`, `>=` or `>` and a size in pixels, `portrait`, `landscape`, joined with `&`. The first rule that holds wins. See [Layout rules](/guides/layout/#layout-rules)."
   },
+  "library_lists": {
+    "description": "The views drawn as a freely scrolling list instead of slots. A list of names: `albums`, `artists`, `songs`, `genres`, `playlists`, `similar`, `radios`, `playlist_editor`. Set from **Settings → Interface → Show as a List**, or with the layout button in a view's toolbar. The Queue has `queue_layout`. See [Lists](/guides/library-basics/#lists)."
+  },
   "library_page_size": {
     "description": "How many items to fetch per request. Options: `small` (100), `default` (500), `large` (1000), `massive` (5000)."
   },
   "light_mode": {
     "description": "Use the light variant of the active theme."
+  },
+  "list_row_height": {
+    "description": "List Row Height: how many lines a row takes in every list, the Queue's `list` and `albums` layouts included. Options: `one_line` (short rows, the artist beside the title), `two_lines` (tall rows, the artist under it; songs under an album header stay one line). `one_line` rows are 28, 40, 50 or 56 px tall, by `slot_row_height`. Album headers stay the same with `tight` spacing. Also **Row Height** in a list's columns menu. See [Lists](/guides/library-basics/#lists)."
+  },
+  "list_spacing": {
+    "description": "List Spacing: the room a row has on top of what its letters need, in every list. Options: `tight`, `medium`, `roomy`. A two-line row and the album headers over it gain 10 px with `medium` and 20 with `roomy`. A single-line row gains 6 and 12, songs under a header included, and with `one_line` the headers stay the same. Row covers grow with it, letters don't. Also **Spacing** in a list's columns menu."
   },
   "local_music_path": {
     "description": "Absolute path to your local music library. If set, Nokkvi will try to open files directly (for things like \"Show in File Manager\")."
@@ -347,29 +365,32 @@
   "playlists_ascending": {
     "description": "Ascending order in the Playlists view."
   },
+  "playlists_list_columns": {
+    "description": "The columns Playlists shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `stars`, `songcount`, `duration`, `updatedat`, `love`. Its slots have the `playlists_show_*` keys. An empty list shows the names alone."
+  },
   "playlists_show_duration": {
-    "description": "Show the total duration column in the playlists view."
+    "description": "Show the total duration column in the playlists view's slots. For its list, see `playlists_list_columns`."
   },
   "playlists_show_index": {
-    "description": "Show the row index column in the playlists view. New installs start with `false`."
+    "description": "Show the row index column in the playlists view's slots. For its list, see `playlists_list_columns`. New installs start with `false`."
   },
   "playlists_show_love": {
-    "description": "Show the loved/heart column in the playlists view. Needs a server that stars playlists (Navidrome 0.64+)."
+    "description": "Show the loved/heart column in the playlists view's slots. For its list, see `playlists_list_columns`. Needs a server that stars playlists (Navidrome 0.64+)."
   },
   "playlists_show_select": {
-    "description": "Show the multi-select checkbox column in the playlists view."
+    "description": "Show the multi-select checkbox column in the playlists view's slots. For its list, see `playlists_list_columns`."
   },
   "playlists_show_songcount": {
-    "description": "Show the song count column in the playlists view."
+    "description": "Show the song count column in the playlists view's slots. For its list, see `playlists_list_columns`."
   },
   "playlists_show_stars": {
-    "description": "Show the star rating column in the playlists view. Needs a server that rates playlists (Navidrome 0.64+)."
+    "description": "Show the star rating column in the playlists view's slots. For its list, see `playlists_list_columns`. Needs a server that rates playlists (Navidrome 0.64+)."
   },
   "playlists_show_thumbnail": {
-    "description": "Show the thumbnail column in the playlists view."
+    "description": "Show the thumbnail column in the playlists view's slots. For its list, see `playlists_list_columns`."
   },
   "playlists_show_updatedat": {
-    "description": "Show the last updated column in the playlists view."
+    "description": "Show the last updated column in the playlists view's slots. For its list, see `playlists_list_columns`."
   },
   "playlists_sort": {
     "description": "Sort mode for the Playlists view."
@@ -393,13 +414,10 @@
     "description": "Ascending order in the Queue view."
   },
   "queue_layout": {
-    "description": "How the Queue lays out its rows. Options: `slots` (rows that fill the height, one step at a time, like every other view), `list` (rows that scroll freely, as tall as `queue_row_height` and `slot_row_height` make them), `albums` (the list, with each album's songs under a header). Only changes the look, never the order. Also the layout button in the Queue's toolbar. See [Layouts](/guides/queue/#layouts). New installs start with `\"albums\"`."
+    "description": "How the Queue lays out its rows. Options: `slots` (rows that fill the height, one step at a time), `list` (rows that scroll freely, as tall as `list_row_height`, `list_spacing` and `slot_row_height` make them), `albums` (the list, with each album's songs under a header). Only changes the look, never the order. Also the layout button in the Queue's toolbar. The other views have `library_lists`. See [Layouts](/guides/queue/#layouts). New installs start with `\"albums\"`."
   },
   "queue_list_columns": {
     "description": "The columns the Queue's `list` and `albums` layouts share. `\"same_as_slots\"`: what the `queue_show_*` keys show, plus the artist. Or a list of the ones to show: `select`, `index`, `thumbnail`, `stars`, `artist`, `album`, `genre`, `duration`, `love`, `plays`. The first tick you change in their columns menu writes the list. An empty list shows the titles alone. See [Columns](/guides/queue/#columns)."
-  },
-  "queue_row_height": {
-    "description": "Queue Row Height: how tall a song is in the Queue's `list` and `albums` layouts. Options: `one_line` (short rows, the artist beside the title), `two_lines` (tall rows, the artist under it; songs under an album header stay one line). `one_line` rows are 28, 40, 50 or 56 px tall, by `slot_row_height`. Album headers stay as they are. Also **Row Height** in the columns menu of those two layouts. See [Row Height](/guides/queue/#row-height)."
   },
   "queue_show_album": {
     "description": "Show the album column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. New installs start with `false`."
@@ -512,23 +530,26 @@
   "similar_artists_online": {
     "description": "List similar artists from ListenBrainz under the centered artist's biography in Artists, and in the Similar Artists popup. Sends the artist's MusicBrainz ID to ListenBrainz; `false` sends nothing there. With this and `similar_artists_deezer` both off, no list shows. See [Similar artists](/guides/artists/#similar-artists)."
   },
+  "similar_list_columns": {
+    "description": "The columns Similar shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `artist`, `album`, `duration`, `love`. Its slots have the `similar_show_*` keys. An empty list shows the names alone."
+  },
   "similar_show_album": {
-    "description": "Show the album column in the similar songs view."
+    "description": "Show the album column in the similar songs view's slots. For its list, see `similar_list_columns`."
   },
   "similar_show_duration": {
-    "description": "Show the duration column in the similar songs view."
+    "description": "Show the duration column in the similar songs view's slots. For its list, see `similar_list_columns`."
   },
   "similar_show_index": {
-    "description": "Show the row index column in the similar songs view (Find Similar / Top Songs results). New installs start with `false`."
+    "description": "Show the row index column in the similar songs view's slots (Find Similar / Top Songs results). For its list, see `similar_list_columns`. New installs start with `false`."
   },
   "similar_show_love": {
-    "description": "Show the loved/heart column in the similar songs view."
+    "description": "Show the loved/heart column in the similar songs view's slots. For its list, see `similar_list_columns`."
   },
   "similar_show_select": {
-    "description": "Show the multi-select checkbox column in the similar songs view."
+    "description": "Show the multi-select checkbox column in the similar songs view's slots. For its list, see `similar_list_columns`."
   },
   "similar_show_thumbnail": {
-    "description": "Show the thumbnail column in the similar songs view."
+    "description": "Show the thumbnail column in the similar songs view's slots. For its list, see `similar_list_columns`."
   },
   "skip_low_rated": {
     "description": "Skip Low-Rated Songs: the highest rating Autoplay and [Instant Mix](/guides/library-basics/#instant-mix) leave out of the songs they add. Options: `one_star` (songs rated 1 star), `two_stars` (2 stars and below), `three_stars` (3 stars and below). Unrated songs always stay in, and what you queue or play yourself is never limited. A change counts from the next Autoplay batch or mix. Set from **Settings → Playback → Transitions → Skip Low-Rated Songs**. See [Autoplay](/guides/queue/#autoplay)."
@@ -537,7 +558,7 @@
     "description": "Trim near-silent lead-ins from tracks prepared in advance and start the blend early over a silent outro. Bit-perfect streams never trim."
   },
   "slot_row_height": {
-    "description": "Row density in lists. Options: `compact` (50px), `default` (70px), `comfortable` (90px), `spacious` (110px)."
+    "description": "Row Density: how tall rows are and how big their letters. Options: `compact` (50px), `default` (70px), `comfortable` (90px), `spacious` (110px). Slots stretch from there to fill the height. A [list](/guides/library-basics/#lists)'s rows start from it too, with `list_row_height` and `list_spacing` on top."
   },
   "slot_text_links": {
     "description": "Make artist and album names inside list rows clickable links to their respective views."
@@ -554,32 +575,35 @@
   "songs_ascending": {
     "description": "Ascending order in the Songs view."
   },
+  "songs_list_columns": {
+    "description": "The columns Songs shows as a [list](/guides/library-basics/#lists), by name: `select`, `index`, `thumbnail`, `stars`, `artist`, `album`, `genre`, `duration`, `plays`, `love`, and `albumheaders` for the [album headers](/guides/songs/#album-headers). Its slots have the `songs_show_*` keys. An empty list shows the names alone. Songs under an open album or playlist in a list follow it too."
+  },
   "songs_show_album": {
-    "description": "Show the album column in the songs view. New installs start with `false`."
+    "description": "Show the album column in the songs view's slots. For its list, see `songs_list_columns`. New installs start with `false`."
   },
   "songs_show_duration": {
-    "description": "Show the duration column in the songs view."
+    "description": "Show the duration column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_genre": {
-    "description": "Show the genre column in the songs view."
+    "description": "Show the genre column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_index": {
-    "description": "Show the row index column in the songs view. New installs start with `false`."
+    "description": "Show the row index column in the songs view's slots. For its list, see `songs_list_columns`. New installs start with `false`."
   },
   "songs_show_love": {
-    "description": "Show the loved/heart column in the songs view."
+    "description": "Show the loved/heart column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_plays": {
-    "description": "Show the play count column in the songs view."
+    "description": "Show the play count column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_select": {
-    "description": "Show the multi-select checkbox column in the songs view."
+    "description": "Show the multi-select checkbox column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_stars": {
-    "description": "Show the star rating column in the songs view."
+    "description": "Show the star rating column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_show_thumbnail": {
-    "description": "Show the thumbnail column in the songs view."
+    "description": "Show the thumbnail column in the songs view's slots. For its list, see `songs_list_columns`."
   },
   "songs_sort": {
     "description": "Sort mode for the Songs view."

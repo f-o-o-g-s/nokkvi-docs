@@ -74,6 +74,8 @@ function canonicalFromMd(raw) {
   if (s === '[0.0, ...]') return JSON.stringify(new Array(10).fill(0));
   // Empty array.
   if (s === '[]') return '[]';
+  // A list of names, however it is spaced.
+  if (/^\["[^\]]*\]$/.test(s)) return JSON.stringify(JSON.parse(s));
   return s; // raw fallback
 }
 

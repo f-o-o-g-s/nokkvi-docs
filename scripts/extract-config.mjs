@@ -23,6 +23,7 @@ const FILES = {
   eq: 'data/src/audio/eq.rs',
   persisted: 'data/src/types/settings.rs',
   paneLayout: 'data/src/types/pane_layout.rs',
+  listColumns: 'data/src/types/list_columns.rs',
 };
 
 // Maps the `// -- X --` markers in toml_settings.rs to the canonical doc section.
@@ -365,6 +366,10 @@ function resolveDefault(expr, enums, nested, fns = {}, consts = {}, tomlKeys = {
     if (v !== undefined) return v;
   }
 
+  // NameSet (a list of names that are on): empty, or a view's starting columns.
+  if (e === 'NameSet::default()') return [];
+  if ((m = e.match(/^(\w+)::starting\(\)$/)) && listColumnStarts[m[1]]) return listColumnStarts[m[1]];
+
   // EnumName::default()
   if ((m = e.match(/^(\w+)::default\(\)$/))) {
     if (enums[m[1]]) return enums[m[1]].default;
@@ -383,6 +388,16 @@ function resolveDefault(expr, enums, nested, fns = {}, consts = {}, tomlKeys = {
   return { __unresolved: e };
 }
 
+// The columns each library view's list starts with, by enum name: the `= on`
+// rows of `library <Name>ListColumn @ <key> { Variant("wire", "Label") = on }`.
+function parseListColumnStarts(src) {
+  const starts = {};
+  for (const [, name, body] of src.matchAll(/^    library (\w+) @ \w+ \{\n([\s\S]*?)^    \}/gm)) {
+    starts[name] = [...body.matchAll(/\w+\("(\w+)", "[^"]*"\) = on\b/g)].map(c => c[1]);
+  }
+  return starts;
+}
+
 // ── Main extraction ─────────────────────────────────────────────────────────
 
 const tomlSrc = read(FILES.toml);
@@ -396,7 +411,9 @@ const viewColumnsSrc = read(FILES.viewColumns);
 const eqSrc = read(FILES.eq);
 const persistedSrc = read(FILES.persisted);
 const paneLayoutSrc = read(FILES.paneLayout);
+const listColumnsSrc = read(FILES.listColumns);
 
+const listColumnStarts = parseListColumnStarts(listColumnsSrc);
 const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc) };
 const fns = { ...parseSimpleFns(vizSrc), ...parseSimpleFns(tomlSrc) };
 // eqSrc carries EQ_BAND_COUNT (used by `eq_gains: [0.0; EQ_BAND_COUNT]`).
