@@ -39,16 +39,16 @@ In a [pane layout](/guides/layout/), click the queue's pane first. The browser s
 
 ## Layouts
 
-The Queue can draw its rows three ways. The layout button in its toolbar, right after Center on Playing, steps through them and shows an icon for the one you're in; hover it for the name. **Settings → Interface → Queue Layout** sets the same thing ([`queue_layout`](/reference/config/#interface-settings)). Only the Queue has this: the playlist editor and the library views always draw slots.
+The Queue can draw its rows three ways. The layout button in its toolbar, right after Center on Playing, steps through them and shows an icon for the one you're in; hover it for the name. **Settings → Interface → Queue Layout** sets the same thing ([`queue_layout`](/reference/config/#interface-settings)). A new install starts in Albums. An older setup keeps the one it has, which is Slots unless you changed it. Only the Queue has this: the playlist editor and the library views always draw slots.
 
 <Tabs syncKey="queue-layout">
   <TabItem label="Slots">
-    The [slot list](/guides/library-basics/#the-slot-list) every other view uses, and the default. Rows stretch to fill the height and move one step at a time.
+    The [slot list](/guides/library-basics/#the-slot-list) every other view uses. Rows stretch to fill the height and move one step at a time.
 
     ![The Queue in the Slots layout: Let It Happen playing at the top, then the songs of Wave and Yoshimi Battles the Pink Robots in equal rows that fill the height, each with its own cover](../../../assets/queue-layout-slots.webp)
   </TabItem>
   <TabItem label="List">
-    A plain list that scrolls freely. Rows keep the height you picked as **Row Height** instead of stretching.
+    A plain list that scrolls freely. Rows keep one height instead of stretching to fill the window: see [Row Height](#row-height).
 
     ![The same queue in the List layout: slightly shorter rows, more of them on screen, and the last one cut off by the bottom edge](../../../assets/queue-layout-list.webp)
   </TabItem>
@@ -61,6 +61,19 @@ The Queue can draw its rows three ways. The layout button in its toolbar, right 
 
 A layout only changes the look. It never reorders the queue.
 
+### Row Height
+
+In List and Albums, a song takes one line or two. Click the columns button in the toolbar: **Row Height** sits at the top of its menu, over the ticks. It's also **Settings → Interface → Queue Row Height** ([`queue_row_height`](/reference/config/#interface-settings)).
+
+- **Two Lines** (default): the artist under the title. Songs under an album header are a single line even so.
+- **One Line**: short rows with the artist right after the title, so many more songs fit. Songs under a header get a little shorter too at most densities, and the headers stay as they are.
+
+![The Queue in the List layout with Row Height on One Line: twelve songs in short rows, each with its number, a tiny cover, the title with the artist right after it, the album, the stars, the time and the heart](../../../assets/queue-one-line.webp)
+
+**Settings → Interface → Row Density** sets how tall both kinds are, and how big their letters.
+
+When the list is narrow, One Line drops columns so the title keeps its room: plays first, then genre, album and stars. The column you sort by goes last of those, and the time and the heart always stay. In a very narrow list the index goes too, then the cover. An artist that doesn't fit beside the title is cut short, or left out.
+
 ### Scrolling in List and Albums
 
 The mouse wheel, a touchpad and the scrollbar move the list without moving the highlighted row, so you can look around without losing your place. `Up` / `Down`, or `Backspace` / `Tab`, move the highlight and bring it back into view. `Shift + C` centers the playing song.
@@ -69,7 +82,7 @@ If the highlighted song is out of sight, the first `Ctrl + D` only scrolls to it
 
 ### Album headers
 
-Two or more songs in a row from the same album get a header. A song on its own keeps its usual row, with its cover and artist. Under a header the rows are shorter and start with the track number, and a song names its artist only when it isn't the header's. An album with songs from more than one disc gets a small *Disc 1*, *Disc 2* line where each starts.
+Two or more songs in a row from the same album get a header. A song on its own keeps its usual row, with its cover and artist. Under a header, songs start with their track number and name their artist only when it isn't the header's or Autoplay added the song. Their rows are shorter too, except with One Line, where every song is the same height. An album with songs from more than one disc gets a small *Disc 1*, *Disc 2* line where each starts.
 
 While you scroll through a long album, its header stays at the top of the list.
 
@@ -83,7 +96,7 @@ A header stands for its whole album:
 
 ### Group Albums
 
-Headers only cover songs that sit next to each other, so an album scattered around the queue shows up in pieces. A message points that out when you switch to Albums, or when another queue replaces the one you had. **Group Albums**, in the sort menu while the Albums layout is on, brings each album's songs together where its first one is.
+Headers only cover songs that sit next to each other, so an album scattered around the queue shows up in pieces. A message points that out when you switch to Albums. If another queue replaces yours while you're there it says so too, but only once per run. **Group Albums**, in the sort menu while the Albums layout is on, brings each album's songs together where its first one is.
 
 It never moves a song that's still to come above the one that's playing, where it would be skipped. So an album with songs on both sides of the playing one stays in two parts. With shuffle on, the songs above it move down and join the rest instead.
 
@@ -189,23 +202,28 @@ It's there once a sort or Group Albums has moved something, and goes away after 
 
 ## Columns
 
-The gear icon in the queue header toggles optional columns. Toggles persist per-view.
+The columns button in the queue header toggles optional columns. Slots has its own set, and List and Albums share another. The two start out the same: List and Albums show what Slots shows, plus the artist, until you change a tick in their menu. From then on they're separate.
+
+![The columns menu in the List layout: Row Height at the top with One Line picked, then a tick each for Select, Index, Thumbnail, Stars, Artist, Album, Genre, Duration, Love and Plays](../../../assets/queue-columns-menu.webp)
 
 | Column | Notes |
 | :----- | :---- |
 | **Select** | Adds a leading checkbox column and a tri-state header. See [Library Basics → Multi-select](/guides/library-basics/#multi-select). |
 | **Index** | Row number. |
 | **Thumbnail** | Per-track album cover. |
-| **Stars** | 0–5 star rating. |
-| **Album** | Album name (clickable — see [Click-through expansion](/guides/library-basics/#click-through-expansion)). |
-| **Genre** | Stacks under Album when both are visible; takes over the Album slot at album-size font when Album is hidden; auto-shows when the queue is sorted by Genre. |
+| **Stars** | 0–5 star rating. Hidden while the list is narrow. |
+| **Artist** | List and Albums only. Untick it to show titles alone. An album header still names its artist, and Slots always shows it. |
+| **Album** | Album name. Songs under an album header leave it out. Clickable with [Slot Text Links](/guides/library-basics/#click-through-expansion) on. |
+| **Genre** | Stacks under Album when both are visible; takes over the Album slot at album-size font when Album is hidden; auto-shows when the queue is sorted by Genre. With One Line it has a column of its own. |
 | **Duration** | Track length. |
 | **Love** | Heart icon for the favorited flag. |
 | **Plays** | Server-tracked play count. |
 
+A new install starts with Index and Album off, so titles have more room. In the config file, Slots' columns are the `queue_show_*` keys and the other set is [`queue_list_columns`](/reference/config/#interface-settings).
+
 ## Playback Modes
 
-Random, Repeat, and Consume follow long-standing [MPD](https://github.com/MusicPlayerDaemon/MPD) conventions — the same names and behaviors that have been used across MPD clients for years. Autoplay is the fourth queue mode. Toggle them from the player bar or with [keyboard shortcuts](/reference/hotkeys/#playback).
+Random, Repeat, and Consume follow long-standing [MPD](https://github.com/MusicPlayerDaemon/MPD) conventions — the same names and behaviors that have been used across MPD clients for years. Autoplay is the fourth queue mode. Toggle them from the player bar or with [keyboard shortcuts](/reference/hotkeys/#playback). The Now Playing card has buttons for Shuffle and Repeat, and the other two in its ⋮ menu.
 
 | Key | Mode | Behavior |
 | :-- | :--- | :------- |
@@ -218,7 +236,7 @@ All four do nothing while a [radio station](/guides/radio/) plays.
 
 ### Autoplay
 
-Autoplay keeps the queue from running dry. It's off by default. Turn it on with the infinity button in the player bar (it sits right after Consume, or in the ⋮ menu on a narrow bar or when it's off under **Queue Mode Buttons**), the `A` key, `nokkvi autoplay`, or **Settings → Playback → Autoplay**.
+Autoplay keeps the queue from running dry. It's off by default. Turn it on with the infinity button in the player bar (it sits right after Consume, or in the ⋮ menu on a narrow bar, on the Now Playing card, or when it's off under **Queue Mode Buttons**), the `A` key, `nokkvi autoplay`, or **Settings → Playback → Autoplay**.
 
 **When it adds.** While a queue song is playing or paused and at most one song is left after it, Autoplay adds 10 songs to the end of the queue. It checks all the time, so it doesn't matter how the queue got short: a song ending, you removing rows, or turning Autoplay on near the end. A stopped queue asks for nothing, and neither does one still loading a big Songs play.
 
@@ -226,7 +244,7 @@ Autoplay keeps the queue from running dry. It's off by default. Turn it on with 
 
 **Skipping more low-rated songs.** **Settings → Playback → Skip Low-Rated Songs** raises the cut from 1 star to 2 or 3 stars and below ([`skip_low_rated`](/reference/config/#playback-settings)). Unrated songs always stay in, and songs you queue yourself are never limited. A change counts from the next batch. [Instant Mix](/guides/library-basics/#instant-mix) follows the same setting.
 
-**The mark.** Songs Autoplay added show a small infinity sign before the artist in the Queue (hover it for *Added by Autoplay*). The mark only lasts until you quit Nokkvi.
+**The mark.** Songs Autoplay added show a small infinity sign before the artist in the Queue, or after the title when the artist isn't shown (hover it for *Added by Autoplay*). The mark only lasts until you quit Nokkvi.
 
 **Your songs go first.** With shuffle off, songs you add (`Shift + A`, Add to Queue, Append and Play) go in ahead of the Autoplay songs that haven't played yet, so your picks never wait behind them.
 
@@ -240,6 +258,6 @@ Autoplay keeps the queue from running dry. It's off by default. Turn it on with 
 
 ## Artwork column
 
-The right-hand artwork column shows the cover for the now-playing track. Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-column). In a [pane layout](/guides/layout/#panels), a queue beside other panes is the list alone; put a Now Playing pane beside it instead, with Lyrics and Visualizer panes of their own if you want those apart from the cover. A Browsing Art pane works too: it shows the playing song while the Queue has the keyboard, and the centered album or artist when you move to another view.
+The right-hand artwork column shows the cover for the now-playing track. (In the [Gallery](/guides/layout/#gallery) layout a new install starts with, the cover beside the list is a Browsing Art pane, which does the same under the Queue.) Right-click it for **Refresh Artwork** when a cover changes server-side. For sizing and visibility controls, see [Artwork & Performance](/guides/artwork/#the-artwork-column). In a [pane layout](/guides/layout/#panels), a queue beside other panes is the list alone; put a Now Playing pane beside it instead, with Lyrics and Visualizer panes of their own if you want those apart from the cover. A Browsing Art pane works too: it shows the playing song while the Queue has the keyboard, and the centered album or artist when you move to another view.
 
 This cover is also where [lyrics](/guides/lyrics/) display when Lyrics is On (or Auto, for songs that have them), synced ones following the track line by line and plain ones drifting with playback — and where the over-cover [visualizer](/reference/visualizer/) draws. All three coexist: the visualizer keeps playing beneath the words. While the column sits beside the list, its right-click menu has an [Over the Cover](/guides/library-basics/#over-the-cover) row, and with that on the player controls come up over it too.
