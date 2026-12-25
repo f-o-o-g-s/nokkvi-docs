@@ -106,7 +106,7 @@ Bit-perfect output sends each track to your DAC exactly as it was decoded — no
 
 It's a Linux/PipeWire feature: volume moves onto the PipeWire node, so it only engages on nokkvi's native PipeWire output — the cpal fallback stays on the normal path. The full-precision decode that makes it lossless applies to all playback anyway; bit-perfect just stops anything from touching the samples afterward.
 
-There are three modes. The player-bar mode button, the kebab (⋮) menu (on the Now Playing card too), and the [`B`](/reference/hotkeys/#playback) hotkey each cycle through them in order; you can also set [`bit_perfect`](/reference/config/#playback-settings) directly:
+There are three modes. The mode button in the player bar (or in its kebab (⋮) menu), the key on the Now Playing card, and the [`B`](/reference/hotkeys/#playback) hotkey each cycle through them in order; you can also set [`bit_perfect`](/reference/config/#playback-settings) directly:
 
 - **Off** — the standard path. EQ, software volume, and [crossfade](#gapless-playback--crossfade) all apply.
 - **Strict** — untouched samples to the DAC, hard-cut between every track. Nothing ever touches the audio.
@@ -154,7 +154,7 @@ You can't seek in a song the server transcodes on its own. A seek there says *Ca
 
 ## UI Sound Effects
 
-Nokkvi can play short dance-arcade sounds as you get around the app: a swish as you move through a list, a chord stab when you play something, a record scratch when you change the sort. They're off by default. Turn them on with `S`, or with **UI Sound Effects** in the ⋮ menu. While they're on, the player bar has an SFX button that turns them off again. While they're on and the window is wide enough, a second slider beside the volume slider sets their level ([`sfx_volume`](/reference/config/#audio-engine-internal)). The [Now Playing card](/guides/library-basics/#over-the-cover) has the switch in its ⋮ menu but no slider for the level: that's on the player bar, which you also get in Settings and [Theater Mode](/guides/theater-mode/).
+Nokkvi can play short dance-arcade sounds as you get around the app: a swish as you move through a list, a chord stab when you play something, a record scratch when you change the sort. They're off by default. Turn them on with `S`, with **UI Sound Effects** in the ⋮ menu, or with the UI Sounds key on the [Now Playing card](/guides/library-basics/#over-the-cover). While they're on, the player bar has an SFX button that turns them off again. While they're on and the window is wide enough, a second slider beside the volume slider sets their level ([`sfx_volume`](/reference/config/#audio-engine-internal)). The Now Playing card has no slider for the level: that's on the player bar, which you also get in Settings and [Theater Mode](/guides/theater-mode/).
 
 | Sound | Plays when you | File that replaces it |
 | :--- | :--- | :--- |

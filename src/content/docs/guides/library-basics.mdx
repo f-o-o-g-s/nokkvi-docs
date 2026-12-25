@@ -222,7 +222,7 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 
 <Tabs syncKey="over-the-cover-style">
   <TabItem label="Card">
-    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: a small copy of the cover beside Let It Happen, Tame Impala · Currents, five rating stars, a heart and the ⋮ button, the seek bar and its times, shuffle and repeat, previous, pause and next, and the volume](../../../assets/over-the-cover-card.webp)
+    ![The Queue with Currents playing and the Now Playing card over the bottom of its cover: a small copy of the cover beside Let It Happen, Tame Impala · Currents, five rating stars and a heart, the seek bar and its times, shuffle and repeat, previous, pause and next, the volume, and two columns of small mode keys next to the small cover](../../../assets/over-the-cover-card.webp)
   </TabItem>
   <TabItem label="Bar">
     ![The Queue with Currents playing and the player bar along the bottom of its cover, the metadata strip above its controls](../../../assets/over-the-cover-bar.webp)
@@ -230,24 +230,25 @@ Right-click the player bar for a menu of its own settings: its style, [Over the 
 </Tabs>
 
 
-- **Card** (default): a Now Playing card with the song's title, artist and album, five rating stars and a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Where there's room, a small sharp copy of the cover sits beside the controls. Click a star to rate the song, or the last filled one to take a star off. Its ⋮ button opens a menu of the playback modes the card has no button for, such as Consume, Crossfade and the Equalizer. With no navigation bar or Navigation pane on screen, the card adds the longship button for the app menu. The scroll wheel anywhere on the card sets the volume. On a narrower cover the card gives things up in steps: first the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest covers shuffle and repeat move into the ⋮ menu. The stars step aside whenever the title would get too little room.
+- **Card** (default): a Now Playing card with the song's title, artist and album, five rating stars and a heart that loves the song, the seek bar and its times, the transport with shuffle and repeat beside it, and the volume. Where there's room, a small sharp copy of the cover sits beside the controls. Click a star to rate the song, or the last filled one to take a star off. Beside the small cover stand eight small **mode keys**: Consume, Autoplay, Crossfade, Bit-Perfect, EQ, Visualizer, UI Sounds and Lyrics. A key is lit while its mode is on, and hovering it says which one it is. On a card without room for them there, they sit on the artist's line, under the stars. With no navigation bar or Navigation pane on screen, the card adds the longship button for the app menu. The scroll wheel anywhere on the card sets the volume. On a narrower cover the card gives things up in steps: first the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest covers shuffle and repeat move into a ⋮ menu. The stars step aside whenever the title would get too little room.
 - **Bar**: the player bar itself, along the bottom of the pane (or of the Queue's column). A Standard bar shows the [metadata strip](/reference/track-info-display/) above its controls, whatever Track Info Display says, unless a Metadata Strip pane or the top bar already shows it.
 
 A Browsing Art pane following a library view keeps that view's details along its bottom, so there the bar comes down from the top edge, and so does a card set to Bottom.
 
-Four more settings shape the card:
+Five more settings shape the card:
 
 - **Card Surface**: **Tinted** draws the card in a shade of the playing cover's main color, **Frosted** on the whole playing cover, blurred, and **Theme** on the theme's own raised surface. A new install starts on Theme, an older setup on Tinted. The small cover shows on all three. Over a Browsing Art pane following a library view, which shows that view's album rather than the playing one, Tinted takes the theme's surface and Frosted keeps its frost.
 - **Card Corners**: **Match App** rounds the card and its small cover only while [Rounded Corners](/reference/config/#interface-settings) is On, so under Player Only they're square. **Square** and **Round** keep them that way whatever the rest of the app does. A new install starts on Square, an older setup on Match App. The buttons and sliders on the card follow Rounded Corners either way.
 - **Card Position**: along the top of the cover, across its middle, or along its bottom (default). A card waiting at the bottom of the window sits there whatever this says.
 - **Rating Stars** (on by default): the five stars beside the heart. Turn it off for a card without them.
+- **All Mode Keys** (on by default): the eight mode keys. Turn it off and the card follows the player bar's [mode buttons](#mode-buttons) instead: it keeps a key for each mode that has a button there, and the rest go in the card's own ⋮ menu. Shuffle and Repeat stay where they are.
 
 <Tabs syncKey="card-surface">
   <TabItem label="Tinted">
-    ![The Now Playing card over the Currents cover with Card Surface set to Tinted: a dark shade of the cover's purple behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume and the small sharp cover](../../../assets/over-the-cover-card.webp)
+    ![The Now Playing card over the Currents cover with Card Surface set to Tinted: a dark shade of the cover's purple behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume, the mode keys and the small sharp cover](../../../assets/over-the-cover-card.webp)
   </TabItem>
   <TabItem label="Frosted">
-    ![The Now Playing card over the Currents cover with Card Surface set to Frosted: the cover shows through the card, blurred, behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume and the small sharp cover](../../../assets/over-the-cover-card-frosted.webp)
+    ![The Now Playing card over the Currents cover with Card Surface set to Frosted: the cover shows through the card, blurred, behind Let It Happen, the five stars, the heart, the seek bar, the transport, the volume, the mode keys and the small sharp cover](../../../assets/over-the-cover-card-frosted.webp)
   </TabItem>
   <TabItem label="Theme">
     ![The Now Playing card over the Currents cover with Card Surface set to Theme: the theme's own dark green-grey surface behind the card's rows and the small sharp cover](../../../assets/over-the-cover-card-theme.webp)
@@ -258,11 +259,11 @@ With Card Corners on Square, the card stays square while the lists keep their ro
 
 ![A close-up of the Queue's round rows and, over the Currents cover beside them, the Now Playing card with Card Corners set to Square: the card and its small cover have square corners, and its buttons and slider handles stay round](../../../assets/over-the-cover-card-square.webp)
 
-Card Surface, Card Corners and Rating Stars show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
+Card Surface, Card Corners, Rating Stars and All Mode Keys show in Settings for the Card style, and also while your layout holds a Now Playing Card pane, which uses them with Over the Cover off too.
 
 The controls slide over the cover when you point at it or press a playback key. While the window has focus, a new song brings up the card too, or a bar that shows the song's name. With **Auto-Hide** on (default), they slide away a moment after the pointer stops on the cover, unless it's on the controls themselves, or once it leaves the cover. Turn it off and they stay up, even while the window is in the background; controls waiting at the bottom of the window still slide away.
 
-You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu. A card in its own pane, as on a new install, lists Card Surface, Card Corners, Rating Stars and the seek bar style. Over a cover it has all of these: Over the Cover, its style, Card Surface, Card Corners, Card Position, Rating Stars, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. While a visualizer is on, the menu can also [put it in the card](/reference/visualizer/#in-the-now-playing-card). Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
+You don't need Settings to change any of this. The player bar's right-click menu, and that of the cover the controls sit on (or would), list a **Player Bar** row under **Over the Cover**, then the style and Auto-Hide while it's on. Right-click the card itself for its own menu. A card in its own pane, as on a new install, lists Card Surface, Card Corners, Rating Stars, All Mode Keys and the seek bar style. Over a cover it has all of these: Over the Cover, its style, Card Surface, Card Corners, Card Position, Rating Stars, All Mode Keys, Auto-Hide and the seek bar style, with a **Reset to Defaults** for just those. While a visualizer is on, the menu can also [put it in the card](/reference/visualizer/#in-the-now-playing-card). Right-click the song's title or artist on the card for the song's menu, as on the metadata strip.
 
 [`nokkvi status`](/guides/cli/) reports where the bar is.
 

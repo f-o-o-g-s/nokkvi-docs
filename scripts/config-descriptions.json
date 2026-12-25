@@ -338,11 +338,14 @@
   "player_bar_card_rating": {
     "description": "Rating Stars: five stars for the playing song beside the Now Playing card's heart. Click one to rate the song, or the last filled one to take a star off. A card too narrow for them leaves them out. Applies to the Over the Cover card (`player_bar_over_cover_style = \"card\"`) and to a Now Playing Card pane. Also in the card's right-click menu."
   },
+  "player_bar_card_mode_keys": {
+    "description": "All Mode Keys: a small key on the Now Playing card for each of Consume, Autoplay, Crossfade, Bit-Perfect, EQ, Visualizer, UI Sounds and Lyrics, lit while the mode is on. `false`: the card follows `player_bar_menu_modes` and `player_bar_show_active_modes`, as the player bar does, and the modes without a key are in its ⋮ menu. Applies to the Over the Cover card (`player_bar_over_cover_style = \"card\"`) and to a Now Playing Card pane. Also in the card's right-click menu."
+  },
   "player_bar_card_surface": {
     "description": "What the Now Playing card is drawn on. Options: `tinted` (a shade of the playing cover's main color, darkened under light text or lightened under dark), `frosted` (the whole playing cover, blurred and dimmed as far as the card's text needs), `theme` (the theme's own raised surface). Where there's room, a small sharp copy of the cover sits beside the controls on all three. Over a Browsing Art pane following a library view, `tinted` takes the theme's surface. Applies to the Over the Cover card (`player_bar_over_cover_style = \"card\"`) and to a Now Playing Card pane. New installs start with `\"theme\"`."
   },
   "player_bar_menu_modes": {
-    "description": "Mode buttons kept off the player bar and in its overflow (⋮) menu only, where they still show their state and toggle. Keys: `shuffle`, `repeat`, `consume`, `autoplay`, `crossfade`, `bit_perfect`, `eq`, `visualizer`, `sfx`, `lyrics`. Set from **Settings → Interface → Player Bar → Queue Mode Buttons** and **Audio Mode Buttons**."
+    "description": "Mode buttons kept off the player bar and in its overflow (⋮) menu only, where they still show their state and toggle. Keys: `shuffle`, `repeat`, `consume`, `autoplay`, `crossfade`, `bit_perfect`, `eq`, `visualizer`, `sfx`, `lyrics`. Set from **Settings → Interface → Player Bar → Queue Mode Buttons** and **Audio Mode Buttons**. The Now Playing card follows this for its keys (but for Shuffle and Repeat) while `player_bar_card_mode_keys` is off."
   },
   "player_bar_over_cover": {
     "description": "Over the Cover: take the player bar out of its dock and show the controls over a cover on screen. With one view filling the window, that's the Queue's artwork column beside the list, and other views keep the bar docked; in a pane layout, a Now Playing, Browsing Art, Visualizer or Lyrics pane. Where no such cover has room, the controls wait out of sight at the bottom of the window and come up when you point there. A layout holding a Now Playing Card pane lifts nothing: the card stays in its pane. Also in the player bar's and the cover's right-click menus. [Learn more &rarr;](/guides/library-basics/#over-the-cover)"
@@ -354,7 +357,7 @@
     "description": "What Over the Cover shows. Options: `card` (a Now Playing card with the song and its rating stars, the seek bar, the transport and the volume, and a small copy of the cover where there's room), `bar` (the player bar itself, along the bottom of the pane or the Queue's column, or down from the top of a Browsing Art pane following a library view). Only applies when `player_bar_over_cover` is on."
   },
   "player_bar_show_active_modes": {
-    "description": "Bring a mode button listed in `player_bar_menu_modes` back to the player bar while its mode is on. Off: it stays in the overflow menu, whose button shows a dot while a mode in it is on."
+    "description": "Bring a mode button listed in `player_bar_menu_modes` back to the player bar while its mode is on. Off: it stays in the overflow menu, whose button shows a dot while a mode in it is on. The Now Playing card does the same with its keys while `player_bar_card_mode_keys` is off."
   },
   "player_bar_style": {
     "description": "The player bar's shape. Options: `standard` (the transport, the seek bar, the mode buttons and the volume in one row), `mini_player` (a cover with the title, artist and album beside the transport, and the seek bar across the top). The mini player names the song itself, so a `track_info_display` set to the player bar shows no strip with it. See [Mini player](/reference/track-info-display/#mini-player)."
