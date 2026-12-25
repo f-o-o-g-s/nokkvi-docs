@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Harbour is Nokkvi's home view and where it opens by default: a landing page with a one-press [**Instant Mix**](#instant-mix), then one-press discovery shelves (your recent plays, your newest album, your most-played music), followed by a block of one-press **Random** rows, with a **whole-library search** in the header. It's the one screen that reaches across everything at once, rather than browsing a single entity type.
 
-![The Harbour home view: the Trawl row, the Instant Mix row naming the song it would mix from, the six one-press discovery shelves each showing the cover and facts of what it plays, and the five Random rows below them on the left; the centered Recently Played shelf's cover previewed in the artwork column on the right](../../../assets/harbour.webp)
+![Harbour in the Gallery layout: on the left the Trawl row, the Instant Mix row naming the song it would mix from, the six one-press discovery shelves each showing the cover and facts of what it plays, and the five Random rows, over the Now Playing card; on the right the big cover of the highlighted Recently Played shelf](../../../assets/harbour.webp)
 
 ## Getting to Harbour
 
@@ -81,11 +81,11 @@ Until a pick lands, a row shows its entity glyph and names what a press would do
 Harbour borrows the large horizontal [artwork column](/guides/artwork/#the-artwork-column) and drives it from whatever you've centered:
 
 - Center an **album or track** and its full-size cover fills the column.
-- Center a **shelf** and the panel previews its top pick: the pick's cover under a pill with the shelf's name and the pick's facts. The Most Played Genre shelf shows a cover collage of that genre instead.
+- Center a **shelf** and the panel previews its top pick: the pick's cover, and along the bottom a strip with the shelf's name and the pick's facts. The Most Played Genre shelf shows a cover collage of that genre instead.
 - Center a **playlist or genre** in search results or an expanded shelf and Nokkvi builds a **cover collage** (up to a 3×3 grid) from the items inside. A playlist with its own uploaded cover shows that instead.
-- Center a **Random row** and the panel previews its pre-drawn pick under a quiet pill — `RANDOM`, the entity noun, and the pick's facts. A row with nothing drawn yet shows the pill over a blank square.
-- Center the **Instant Mix row** and the panel shows the cover of what it mixes from, the playing song or the first seed, under an `INSTANT MIX` pill. With a song playing, the pill reminds you that the queue after it gets replaced; with seeds, it says where they came from and names each one.
-- Center the **Trawl row** — where Harbour first opens — and the panel comes alive instead: the nokkvi longship sails a rippling sea, endlessly dragging its anchor behind it. That's *trawling*, the mix-builder's namesake; the crate's current size and blend ride in the pill on top.
+- Center a **Random row** and the panel previews its pre-drawn pick, with `RANDOM`, the entity noun, and the pick's facts on the strip. A row with nothing drawn yet shows the strip under a blank square.
+- Center the **Instant Mix row** and the panel shows the cover of what it mixes from, the playing song or the first seed, with an `INSTANT MIX` strip. With a song playing, the strip reminds you that the queue after it gets replaced; with seeds, it says where they came from and names each one.
+- Center the **Trawl row** — where Harbour first opens — and the panel comes alive instead: the nokkvi longship sails a rippling sea, endlessly dragging its anchor behind it. That's *trawling*, the mix-builder's namesake; the crate's current size and blend are on the strip below.
 
 So arrowing down the shelves is also a way to flip through cover art, one centered item at a time.
 

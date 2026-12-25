@@ -9,7 +9,7 @@ The layout editor splits the window into panes, and each pane shows a view or a 
 
 A new install starts with three panes, the [Gallery](#gallery) layout. An older setup keeps the layout it has, which is one view at a time unless you changed it.
 
-![A layout with the cover over the queue on the left, the Artists view in the middle, the lyrics on the right and the visualizer along the bottom](../../../assets/layout-stage.webp)
+![A layout with the cover over the queue on the left, the Artists view in the middle, the lyrics on the right, the visualizer along the bottom and the Now Playing card under it](../../../assets/layout-stage.webp)
 
 ## Quick start
 
@@ -40,7 +40,7 @@ The words this page uses:
 
 Press **Done**, `Ctrl + L` or `Escape` to close it. While it's open, every pane has a title bar and the bar along the top holds the layouts.
 
-![The layout editor: the layouts along the top, a title bar on every pane with its buttons, and a handle over the player bar](../../../assets/layout-editor.webp)
+![The layout editor: the layouts along the top, a title bar on every pane with its buttons, and a handle named Player over the Now Playing card](../../../assets/layout-editor.webp)
 
 ## Built-in layouts
 
@@ -64,7 +64,7 @@ Only Gallery has a pane for the player, and it's the Now Playing card. In the ot
 
 What a new install starts with. To try it on an older setup, press `Ctrl + L` and pick **Gallery**, or run `nokkvi layout gallery`. **Classic** brings your single view back.
 
-What a new install starts with: the list and the playing song on the left, a big cover on the right.
+The list and the playing song are on the left, a big cover on the right.
 
 ![The Gallery layout on Albums: on the left the albums with Yoshimi Battles the Pink Robots highlighted, over the Now Playing card where Let It Happen plays, and on the right Yoshimi's big cover with its artist, date, length and genres below](../../../assets/layout-gallery.webp)
 
@@ -122,7 +122,7 @@ Every pane's title bar has buttons on the right:
 
 - **Move** a pane by dragging the empty part of its title bar onto another pane. Drop it near the window's edge to put it across the whole window there.
 - **Resize** by dragging the gap between two panes, editor open or not. Turn on **Settings → Interface → Lock Pane Sizes** to allow it only while the editor is open.
-- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar, Now Playing Card and Navigation). After the groups come **Empty** and, when you're choosing another panel, **Cancel**. In a small pane the chips stack and the picker scrolls. Hover a panel for a tooltip saying what it shows (Browsing Art's says it follows the view you're browsing, and the playing song under the Queue), and pick one.
+- An empty pane lists every panel it can show, in three groups: **Views** (the main view, the eight views and Browsing Art), **Playing song** (Now Playing, Visualizer, Lyrics and Track Info) and **Controls** (Metadata Strip, Seek Bar, Player Bar, Now Playing Card and Navigation). When you're choosing another panel for a pane, **Empty** and **Cancel** come after the groups. In a small pane the chips stack and the picker scrolls. Hover a panel for a tooltip saying what it shows (Browsing Art's says it follows the view you're browsing, and the playing song under the Queue), and pick one.
 
 ![An empty pane listing what it can show in three groups: Views with the main view, the eight views and Browsing Art; Playing song with Now Playing, Visualizer, Lyrics and Track Info; Controls with Metadata Strip, Seek Bar, Player Bar, Now Playing Card and Navigation](../../../assets/layout-picker.webp)
 
@@ -132,11 +132,11 @@ A layout holds up to 12 panels, tabs included. An edit that would leave a pane w
 
 A pane can hold several panels behind tabs and show one at a time. Use **Add a tab** in its title bar, or [write it](#writing-a-layout-by-hand) as `tabs(lyrics, *now-playing, visualizer)` (the star marks the tab that's up). `Ctrl + Tab` and `Ctrl + Shift + Tab` step through a pane's tabs, and a nav tab for a view kept behind a tab brings that tab up. The tabs show names while the pane is wide enough, and icons in a narrower one. The main view can't be a tab.
 
-![A pane on the right holding Lyrics, Now Playing and Visualizer as tabs over the queue, with the Artists view on the left](../../../assets/layout-tabs.webp)
+![A pane on the right holding Lyrics, Now Playing and Visualizer as tabs over the queue, with the Artists view on the left and the Now Playing card along the bottom](../../../assets/layout-tabs.webp)
 
 ### Lines between panes
 
-In the editor, a small dot sits on every gap between two panes. Click it to draw a thin line in that gap, like the line under the top bar. Click it again to remove it.
+In the editor, a small button with a line in it sits on every gap between two panes. Click it to draw a thin line in that gap, like the line under the top bar. Click it again to remove it.
 
 ### Pixel sizes and square panes
 
@@ -161,9 +161,9 @@ Besides the views, a pane can show:
 | **Now Playing Card** | The player as the [Now Playing card](/guides/library-basics/#the-now-playing-card), filling its pane: the song with its rating stars and heart, the seek bar, the transport, small keys for the playback modes, the volume, and a small cover where there's room. It grows with its pane, and in a tall or narrow pane the small cover sits above the rows. The visualizer can [play in it](/reference/visualizer/#in-the-now-playing-card) too. With Over the Cover on it stays in its pane, so nothing goes over a cover in the layout. A layout holds a Player Bar pane or a Now Playing Card pane, not both |
 | **Navigation** | The view tabs, Harbour among them, and the app menu. A short pane shows them as a row, a taller one as a list. Text, icons or both follow **Settings → Interface → Nav Display**. The current item is raised a little, with a thin accent line along the bottom in a row and on the left edge in a list. Its items have the same right-click menus as the bars', and its tabs drag to reorder. An item shown as an icon alone shows its name when you point at it |
 
-![A layout with the Albums view on the left and, on the right, the Currents cover in a Now Playing pane above a Now Playing Card pane: Let It Happen, five stars, a heart, the seek bar, the transport, the volume, the mode keys and a small cover, and no player bar](../../../assets/now-playing-card-pane.webp)
+![A layout with the Albums list on the left and, on the right, the Currents cover in a Now Playing pane above a Now Playing Card pane: Let It Happen, five stars, a heart, the seek bar, the transport, the volume, the mode keys and a small cover](../../../assets/now-playing-card-pane.webp)
 
-![The Albums view with Yoshimi Battles the Pink Robots centered, the queue playing Currents beside it, and a Browsing Art pane on the right showing Yoshimi's cover and details](../../../assets/layout-artwork.webp)
+![The Albums list with Yoshimi Battles the Pink Robots highlighted, the queue playing Currents beside it, and a Browsing Art pane on the right showing Yoshimi's cover and details, with the Now Playing card along the bottom](../../../assets/layout-artwork.webp)
 
 <Aside type="note" title="Layouts from older versions">
 Older layouts keep working. The Cover panel is part of Now Playing now, so `cover` loads as `now-playing`, and the old Artwork pane's keys (`artwork`, `art`, `view-artwork`) load as `browsing-art`. A layout that had both a Cover and a Now Playing pane gets an empty pane where the Cover was (or loses the Cover tab, if it was a tab), so pick something for it. A former Cover pane stays the cover alone: it loads as `now-playing:cover`, a Now Playing pane with the lyrics and the visualizer off. Tick them back on from its right-click menu.
@@ -178,7 +178,7 @@ Some panels take over from the bars:
 - A library view in a pane keeps its artwork column while the pane is wide enough for it.
 - While a **Browsing Art** pane is on screen, no view in a pane draws its own artwork column, so each cover is drawn once and the lists don't reflow as you click from pane to pane. The [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) beside the queue keeps its own.
 
-![Track Info in a pane under a square cover, beside the Artists view](../../../assets/layout-track-info.webp)
+![Track Info in a pane under a square cover, beside the Artists view, with the Now Playing card along the bottom](../../../assets/layout-track-info.webp)
 
 ### Right-click menus
 
@@ -215,7 +215,7 @@ In the editor, the player and the top navigation bar each carry a handle. Drag i
 - The top bar's handle has **Hide**, which sets the navigation to None. The editor's bar also has **Navigation: Top / Side / None**, the same setting as in Settings. Those choices are hidden while a [Navigation pane](#panels) is showing, since the pane is the navigation then.
 - With [One Strip](/guides/library-basics/#one-strip) on, a top bar docked right above the main view's pane (on that pane's top edge, or on the window's top edge when that pane is the only one under it) shares its line with the pane's toolbar. Docked anywhere else, with the player in between, or while the editor is open, it keeps a strip of its own.
 
-![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the player bar](../../../assets/layout-navigation-pane.webp)
+![A layout with a Navigation pane over the Artists view and a square Now Playing pane over the Now Playing card](../../../assets/layout-navigation-pane.webp)
 
 ## Saved layouts
 
