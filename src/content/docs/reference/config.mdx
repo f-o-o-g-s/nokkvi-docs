@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 Nokkvi stores your preferences in `~/.config/nokkvi/config.toml`. While most of these can be toggled in the in-app **Settings** menu (Default: `` ` `` backtick), this guide provides a complete technical reference for each key.
 
 :::tip[Verbose Config]
-By default, Nokkvi only writes settings you have changed to the file. The **Verbose Config** setting controls this: `Clean` (default) keeps the file sparse with no comments at all, `Off` stays sparse but adds a `# description` comment above each `[visualizer]` key it writes, and `On` writes *every* default value for easier manual editing.
+By default, Nokkvi only writes settings that differ from the defaults on this page: the ones you've changed, and the look a [new install starts with](#what-a-new-install-starts-with). The **Verbose Config** setting controls this: `Clean` (default) keeps the file sparse with no comments at all, `Off` stays sparse but adds a `# description` comment above each `[visualizer]` key it writes, and `On` writes *every* setting for easier manual editing.
 :::
 
 :::note[What lives elsewhere]
@@ -53,9 +53,56 @@ auto_sensitivity = true
 led_bars = true
 ```
 
+## What a new install starts with
+
+The **Default** column in the tables below is what Nokkvi uses for a key that isn't in your `config.toml`. Those values stay the same from one version to the next, so an update never changes the look of a setup you already have.
+
+A new install starts with another value for some keys, and writes those into its `config.toml`. Their descriptions say so: "New installs start with ...". Together they are the look you see on a first start: the [Gallery](/guides/layout/#built-in-layouts) layout, one view button instead of tabs, the Queue's Albums layout, fewer columns, and a few wide 3D bars in the visualizer.
+
+Want that look on a setup you already have? Quit Nokkvi and put these keys in your `config.toml`, under the `[settings]` and `[visualizer.bars]` you already have. Where one is already there, change it instead of adding it twice:
+
+```toml
+[settings]
+pane_layout = "row(-square, col(-24px, over(main, nav), now-playing-card, line), browsing-art, line)"
+nav_view_button = true
+nav_display_mode = "text_and_icons"
+rounded_mode = "player_only"
+player_bar_card_surface = "theme"
+player_bar_card_corners = "square"
+queue_layout = "albums"
+queue_show_album = false
+queue_show_index = false
+albums_show_songcount = false
+albums_show_index = false
+songs_show_album = false
+songs_show_index = false
+artists_show_stars = false
+artists_show_songcount = false
+artists_show_plays = false
+artists_show_index = false
+genres_show_index = false
+playlists_show_index = false
+similar_show_index = false
+
+[visualizer.bars]
+bar_width_min = 6.0
+bar_spacing = 5.0
+gradient_mode = "drift"
+peak_gradient_mode = "height"
+peak_mode = "fall"
+peak_hold_time = 1000
+peak_height_ratio = 40
+bar_depth_3d = 2.0
+max_bars = 24
+```
+
+In the app's Settings, resetting a setting to its default also gives it the value a new install starts with.
+
 ## Values Nokkvi can't read
 
-If one value in `[settings]`, `[hotkeys]` or `[views]` has the wrong type (text where a number belongs, for example), that value keeps what it already was and everything else in the section loads. When you edit the file while Nokkvi runs, a warning names the value; at startup it is only in the log. `[visualizer]` is still read as a whole.
+If one value has the wrong type (text where a number belongs, for example), only that value is skipped. It keeps what it was, or its default, and everything else in the file loads. A message names the value, both when you edit the file while Nokkvi runs and when it starts. Fix it before you change a setting in the app: the next save writes over it.
+
+Some mistakes say nothing. An option name `[visualizer]` doesn't know (a misspelled `gradient_mode`, say) becomes that key's default, and a number there that's out of range is pulled back into it. A bad entry in a list like `nav_tab_order` or `saved_layouts` is left out, and a list that isn't one at all counts as empty. A key in the wrong section is ignored.
 
 ## Top-level keys
 
@@ -84,46 +131,46 @@ All keys in this section live under `[settings]`.
 | `harbour_expandable_shelves` | `false` | Harbour shelves open to browse their picks instead of playing in one press. See [Harbour](/guides/harbour/). |
 | `similar_artists_online` | `true` | List similar artists from ListenBrainz under the centered artist's biography in Artists, and in the Similar Artists popup. Sends the artist's MusicBrainz ID to ListenBrainz; `false` sends nothing there. With this and `similar_artists_deezer` both off, no list shows. See [Similar artists](/guides/artists/#similar-artists). |
 | `similar_artists_deezer` | `true` | Add Deezer's related artists to the similar artists list under the centered artist's biography in Artists, and in the Similar Artists popup, blended with ListenBrainz's. Deezer covers more small, new and non-English artists. Sends the artist's name to Deezer, with no account or key; `false` sends nothing there. See [Similar artists](/guides/artists/#similar-artists). |
-| `verbose_config` | `"clean"` | How `config.toml` is rewritten when you change settings. Options: `off` (sparse — only non-default keys, with `# description` comments above each `[visualizer]` key), `on` (writes every setting, including unchanged defaults — a full template for manual editing), `clean` (sparse like `off`, but no comments). Legacy `true`/`false` values still load (`true` → `on`, `false` → `off`). |
-| `queue_show_stars` | `true` | Show the star rating column in the queue. |
-| `queue_show_album` | `true` | Show the album column in the queue. |
-| `queue_show_duration` | `true` | Show the duration column in the queue. |
-| `queue_show_love` | `true` | Show the loved/heart column in the queue. |
-| `queue_show_plays` | `false` | Show the play count column in the queue. |
-| `queue_show_index` | `true` | Show the row index column in the queue. |
-| `queue_show_thumbnail` | `true` | Show the thumbnail column in the queue. |
-| `queue_show_genre` | `false` | Show the genre column in the queue. |
-| `queue_show_select` | `false` | Show the multi-select checkbox column in the queue. |
+| `verbose_config` | `"clean"` | How `config.toml` is rewritten when you change settings. Options: `off` (sparse: only what differs from the defaults on this page, so your changes and the look a new install starts with, with `# description` comments above each `[visualizer]` key), `on` (writes every setting, a full template for manual editing), `clean` (sparse like `off`, but no comments). Legacy `true`/`false` values still load (`true` → `on`, `false` → `off`). |
+| `queue_show_stars` | `true` | Show the star rating column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_album` | `true` | Show the album column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. New installs start with `false`. |
+| `queue_show_duration` | `true` | Show the duration column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_love` | `true` | Show the loved/heart column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_plays` | `false` | Show the play count column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_index` | `true` | Show the row index column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. New installs start with `false`. |
+| `queue_show_thumbnail` | `true` | Show the thumbnail column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_genre` | `false` | Show the genre column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
+| `queue_show_select` | `false` | Show the multi-select checkbox column in the Queue's Slots layout. For List and Albums, see `queue_list_columns`. |
 | `albums_show_stars` | `false` | Show the star rating column in the albums view. |
-| `albums_show_songcount` | `true` | Show the song count column in the albums view. |
+| `albums_show_songcount` | `true` | Show the song count column in the albums view. New installs start with `false`. |
 | `albums_show_plays` | `false` | Show the play count column in the albums view. |
 | `albums_show_love` | `true` | Show the loved/heart column in the albums view. |
-| `albums_show_index` | `true` | Show the row index column in the albums view. |
+| `albums_show_index` | `true` | Show the row index column in the albums view. New installs start with `false`. |
 | `albums_show_thumbnail` | `true` | Show the thumbnail column in the albums view. |
 | `albums_show_select` | `false` | Show the multi-select checkbox column in the albums view. |
 | `songs_show_stars` | `false` | Show the star rating column in the songs view. |
-| `songs_show_album` | `true` | Show the album column in the songs view. |
+| `songs_show_album` | `true` | Show the album column in the songs view. New installs start with `false`. |
 | `songs_show_duration` | `true` | Show the duration column in the songs view. |
 | `songs_show_plays` | `false` | Show the play count column in the songs view. |
 | `songs_show_love` | `true` | Show the loved/heart column in the songs view. |
-| `songs_show_index` | `true` | Show the row index column in the songs view. |
+| `songs_show_index` | `true` | Show the row index column in the songs view. New installs start with `false`. |
 | `songs_show_thumbnail` | `true` | Show the thumbnail column in the songs view. |
 | `songs_show_genre` | `false` | Show the genre column in the songs view. |
 | `songs_show_select` | `false` | Show the multi-select checkbox column in the songs view. |
-| `artists_show_stars` | `true` | Show the star rating column in the artists view. |
+| `artists_show_stars` | `true` | Show the star rating column in the artists view. New installs start with `false`. |
 | `artists_show_albumcount` | `true` | Show the album count column in the artists view. |
-| `artists_show_songcount` | `true` | Show the song count column in the artists view. |
-| `artists_show_plays` | `true` | Show the play count column in the artists view. |
+| `artists_show_songcount` | `true` | Show the song count column in the artists view. New installs start with `false`. |
+| `artists_show_plays` | `true` | Show the play count column in the artists view. New installs start with `false`. |
 | `artists_show_love` | `true` | Show the loved/heart column in the artists view. |
-| `artists_show_index` | `true` | Show the row index column in the artists view. |
+| `artists_show_index` | `true` | Show the row index column in the artists view. New installs start with `false`. |
 | `artists_show_thumbnail` | `true` | Show the thumbnail column in the artists view. |
 | `artists_show_select` | `false` | Show the multi-select checkbox column in the artists view. |
-| `genres_show_index` | `true` | Show the row index column in the genres view. |
+| `genres_show_index` | `true` | Show the row index column in the genres view. New installs start with `false`. |
 | `genres_show_thumbnail` | `true` | Show the thumbnail column in the genres view. |
 | `genres_show_albumcount` | `true` | Show the album count column in the genres view. |
 | `genres_show_songcount` | `true` | Show the song count column in the genres view. |
 | `genres_show_select` | `false` | Show the multi-select checkbox column in the genres view. |
-| `playlists_show_index` | `true` | Show the row index column in the playlists view. |
+| `playlists_show_index` | `true` | Show the row index column in the playlists view. New installs start with `false`. |
 | `playlists_show_thumbnail` | `true` | Show the thumbnail column in the playlists view. |
 | `playlists_show_songcount` | `false` | Show the song count column in the playlists view. |
 | `playlists_show_duration` | `false` | Show the total duration column in the playlists view. |
@@ -131,7 +178,7 @@ All keys in this section live under `[settings]`.
 | `playlists_show_select` | `false` | Show the multi-select checkbox column in the playlists view. |
 | `playlists_show_stars` | `false` | Show the star rating column in the playlists view. Needs a server that rates playlists (Navidrome 0.64+). |
 | `playlists_show_love` | `true` | Show the loved/heart column in the playlists view. Needs a server that stars playlists (Navidrome 0.64+). |
-| `similar_show_index` | `true` | Show the row index column in the similar songs view (Find Similar / Top Songs results). |
+| `similar_show_index` | `true` | Show the row index column in the similar songs view (Find Similar / Top Songs results). New installs start with `false`. |
 | `similar_show_thumbnail` | `true` | Show the thumbnail column in the similar songs view. |
 | `similar_show_album` | `true` | Show the album column in the similar songs view. |
 | `similar_show_duration` | `true` | Show the duration column in the similar songs view. |
@@ -168,14 +215,14 @@ All keys in this section live under `[settings]`.
 | :--- | :--- | :--- |
 | `light_mode` | `false` | Use the light variant of the active theme. |
 | `nav_layout` | `"top"` | Placement of view tabs. Options: `top` (horizontal bar), `side` (vertical sidebar), `none` (hidden — only the active view and player bar render). |
-| `nav_one_strip` | `true` | One Strip: the top bar's tabs and the toolbar (sort, search, count) of the list under them share one line, and the list gets the room. Needs `nav_layout = "top"` and `toolbar_style = "compact"`. Two strips stay where no list sits right under the tabs: `track_info_display` set to `top_bar` or `top_bar_under`, a cover above the list (`always_vertical_*`, or `auto` in a tall, narrow window), anything but the main view's pane right under the tabs (panes side by side, a pinned view or a cover pane on top), and the layout editor. On the line the search rests as a magnifier and opens when you click it or press `/`. Where the line is short the tabs turn to icons and the toolbar's buttons fold into a ⋮ menu. A very short line drops the library picker, which comes back as the window widens. `false`: always two strips. Set from **Settings → Interface → Navigation → One Strip**, shown with Navigation Layout Top and the Compact toolbar. See [One Strip](/guides/library-basics/#one-strip). |
-| `nav_view_button` | `false` | Single View Button: One Strip's line shows one button with the current view's name (only its icon with `nav_display_mode = "icons_only"`) in place of the tabs. Click it for a menu of the views, Harbour included. The shorter line leaves more room for the toolbar's buttons. Only acts while the tabs and a list's toolbar share a line (`nav_one_strip`). Set from **Settings → Interface → Navigation → Single View Button**, shown under One Strip while that is on. See [Single View Button](/guides/library-basics/#single-view-button). |
-| `nav_display_mode` | `"text_only"` | Content of tabs. Options: `text_only`, `text_and_icons`, `icons_only`. On the One Strip line (`nav_one_strip`), tabs with no room for their labels show as icons whatever this says. In the top bar and sidebar Harbour is an icon in every mode, and a tab shown as an icon alone shows its name when you point at it. |
+| `nav_one_strip` | `true` | One Strip: the top bar's tabs and the toolbar (sort, search, count) of the list under them share one line, and the list gets the room. Needs `nav_layout = "top"` and `toolbar_style = "compact"`. Two strips stay where no list sits right under the tabs: `track_info_display` set to `top_bar` or `top_bar_under`, a cover above the list (`always_vertical_*`, or `auto` in a tall, narrow window), anything but the main view's pane right under the tabs (a top bar across several panes side by side, a pinned view or a cover pane on top), and the layout editor. On the line the search rests as a magnifier and opens when you click it or press `/`. Where the line is short the tabs turn to icons and the toolbar's buttons fold into a ⋮ menu. A very short line drops the library picker, which comes back as the window widens. `false`: always two strips. Set from **Settings → Interface → Navigation → One Strip**, shown with Navigation Layout Top and the Compact toolbar. See [One Strip](/guides/library-basics/#one-strip). |
+| `nav_view_button` | `false` | Single View Button: One Strip's line shows one button with the current view's name (only its icon with `nav_display_mode = "icons_only"`) in place of the tabs. Click it for a menu of the views, Harbour included. The shorter line leaves more room for the toolbar's buttons. Only acts while the tabs and a list's toolbar share a line (`nav_one_strip`). Set from **Settings → Interface → Navigation → Single View Button**, shown under One Strip while that is on. See [Single View Button](/guides/library-basics/#single-view-button). New installs start with `true`. |
+| `nav_display_mode` | `"text_only"` | Content of tabs. Options: `text_only`, `text_and_icons`, `icons_only`. On the One Strip line (`nav_one_strip`), tabs with no room for their labels show as icons whatever this says. In the top bar and sidebar Harbour is an icon in every mode, and a tab shown as an icon alone shows its name when you point at it. New installs start with `"text_and_icons"`. |
 | `nav_tab_order` | `[]` | The order of the tabs in the top bar, the sidebar, a Navigation pane and the Single View Button's menu, set by dragging a tab. Keys: `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radio`, plus `harbour`, which is left out while Harbour is last. Unknown keys are dropped and missing tabs go last; empty is the built-in order. See [Navigation tabs](/guides/library-basics/#navigation-tabs). |
 | `number_keys_follow_tab_order` | `false` | `1` to `7` open the tab in that place of the order shown instead of a fixed view. Harbour isn't counted and keeps its own key. A number bound to something other than a tab keeps it, and a tab on any other key keeps that key. |
 | `nav_hidden_items` | `[]` | Tabs and buttons hidden from the top bar, the sidebar, a Navigation pane and the Single View Button's menu. Keys: the keys of `nav_tab_order`, `harbour` included, plus `libraries` (the library picker). While a Navigation pane is on screen the library picker sits at the end of the main list's toolbar, and `libraries` hides it there too. A hidden tab keeps its place in `nav_tab_order` and its view still opens from its hotkey. The app menu button can't be hidden. Set from **Settings → Interface → Visible Tabs** and **Visible Buttons**, or an item's right-click menu. |
 | `nav_menu_at_end` | `false` | Put the app menu button at the right end of the top bar, or the bottom of the sidebar, instead of the start. Also **Move to Other End** in the button's right-click menu. |
-| `pane_layout` | `""` | Your pane layout as a written spec, such as `"row(60, main, queue)"`. Empty is the plain single view. Written by the layout editor and `nokkvi layout`, and read back at every launch, so it can be edited by hand. See [Pane Layout](/guides/layout/#writing-a-layout-by-hand). |
+| `pane_layout` | `""` | Your pane layout as a written spec, such as `"row(60, main, queue)"`. Empty is the plain single view. Written by the layout editor and `nokkvi layout`, and read back at every launch, so it can be edited by hand. See [Pane Layout](/guides/layout/#writing-a-layout-by-hand). New installs start with `"row(-square, col(-24px, over(main, nav), now-playing-card, line), browsing-art, line)"`, the [Gallery](/guides/layout/#built-in-layouts) layout. |
 | `saved_layouts` | `[]` | Layouts kept under a name, one `"<name>: <spec>"` string each, such as `"Desk: row(60, main, queue)"`. Up to 24. An entry that can't be read is skipped. See [Saved layouts](/guides/layout/#saved-layouts). |
 | `layout_rules` | `[]` | Saved layouts the window's size switches to, one `"<conditions>: <name>"` string each, such as `"w<=900: Narrow"`. Conditions: `w` or `h` with `<=`, `<`, `>=` or `>` and a size in pixels, `portrait`, `landscape`, joined with `&`. The first rule that holds wins. See [Layout rules](/guides/layout/#layout-rules). |
 | `lock_pane_sizes` | `false` | Let the gaps between panes resize them only while the layout editor is open. Off: drag a gap at any time. |
@@ -183,13 +230,15 @@ All keys in this section live under `[settings]`.
 | `slot_row_height` | `"compact"` | Row density in lists. Options: `compact` (50px), `default` (70px), `comfortable` (90px), `spacious` (110px). |
 | `font_family` | `""` | The font Nokkvi draws its text in. Empty: the built-in Fira Sans. `"system"`: your desktop's sans-serif font (what `fc-match sans-serif` names). Anything else: an installed font's name, such as `"Inter"`. Set from **Settings → Interface → Font Family**. See [Text Size & Fonts](/guides/text-and-fonts/#choosing-a-font). |
 | `ui_scale` | `1.0` | Interface Scale: the whole window drawn bigger or smaller, like a browser's zoom, text, icons and spacing together. `0.5` to `2.0` (50% to 200%). Also `Ctrl+=` / `Ctrl+-` / `Ctrl+0` and `nokkvi zoom`. See [Text Size & Fonts](/guides/text-and-fonts/). |
-| `rounded_mode` | `"on"` | Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat). The Now Playing card and its small cover are round only with `on`, unless `player_bar_card_corners` says otherwise; the buttons and sliders on the card are round with `player_only` too. |
+| `rounded_mode` | `"on"` | Rounded corners on UI elements. Options: `off` (flat throughout), `on` (rounded everywhere), `player_only` (rounded player bar/progress/volume/transport and bottom metadata strip; rest of the UI stays flat). The Now Playing card and its small cover are round only with `on`, unless `player_bar_card_corners` says otherwise; the buttons and sliders on the card are round with `player_only` too. New installs start with `"player_only"`. |
 | `opacity_gradient` | `false` | Apply a subtle opacity fade to items that are not in the center of the list. |
 | `dynamic_accent` | `false` | Take the accent color from the playing cover (or the radio station's logo) instead of the theme. Covers highlights, active buttons, the progress bar, the now-playing row, and rating stars and love hearts; the rest of the theme stays. The color is adjusted to stay readable, and black-and-white covers give a grey accent. Only while something is playing or paused. See [Colors from the album art](/guides/theming/#colors-from-the-album-art). |
 | `dynamic_visualizer` | `false` | Build the visualizer gradient from the playing cover's colors (up to four of its hues) instead of the theme's `bar_gradient_colors` / `peak_gradient_colors`. Applies to `bars`, `lines`, `scope`, and Nokkvi's own MilkDrop presets. Independent of `dynamic_accent`. See [Colors from the album art](/guides/theming/#colors-from-the-album-art). |
 | `slot_text_links` | `false` | Make artist and album names inside list rows clickable links to their respective views. |
 | `scrollbar_visibility` | `"always"` | How the slot-list scrollbar is shown. Options: `on_hover` (transient fade handle, reserves no width), `always` (permanent track, reserves a right-side gutter), `hidden` (no scrollbar; mouse-wheel still scrolls). |
-| `queue_layout` | `"slots"` | How the Queue lays out its rows. Options: `slots` (rows that fill the height, one step at a time, like every other view), `list` (rows at your `slot_row_height` that scroll freely), `albums` (the list, with each album's songs under a header). Only changes the look, never the order. Also the layout button in the Queue's toolbar. See [Layouts](/guides/queue/#layouts). |
+| `queue_layout` | `"slots"` | How the Queue lays out its rows. Options: `slots` (rows that fill the height, one step at a time, like every other view), `list` (rows that scroll freely, as tall as `queue_row_height` and `slot_row_height` make them), `albums` (the list, with each album's songs under a header). Only changes the look, never the order. Also the layout button in the Queue's toolbar. See [Layouts](/guides/queue/#layouts). New installs start with `"albums"`. |
+| `queue_row_height` | `"two_lines"` | Queue Row Height: how tall a song is in the Queue's `list` and `albums` layouts. Options: `one_line` (short rows, the artist beside the title), `two_lines` (tall rows, the artist under it; songs under an album header stay one line). `one_line` rows are 28, 40, 50 or 56 px tall, by `slot_row_height`. Album headers stay as they are. Also **Row Height** in the columns menu of those two layouts. See [Row Height](/guides/queue/#row-height). |
+| `queue_list_columns` | `"same_as_slots"` | The columns the Queue's `list` and `albums` layouts share. `"same_as_slots"`: what the `queue_show_*` keys show, plus the artist. Or a list of the ones to show: `select`, `index`, `thumbnail`, `stars`, `artist`, `album`, `genre`, `duration`, `love`, `plays`. The first tick you change in their columns menu writes the list. An empty list shows the titles alone. See [Columns](/guides/queue/#columns). |
 | `icon_set` | `"phosphor"` | Which icon family the UI renders its glyphs from. Options: `phosphor` (default — Phosphor glyphs at Regular weight, with the transport and rating glyphs forced to Fill so the play button and stars stay solid), `lucide` (the original thin stroked outlines the app first shipped). |
 | `horizontal_volume` | `false` | Stack volume sliders horizontally instead of vertically in the player bar. |
 | `seekbar_style` | `"classic"` | How the player bar draws its seek bar, in the `standard` player bar style. Options: `classic` (a track with a drag handle), `line` (a thin track that thickens and shows its handle under the cursor), `capsule` (a solid block with the times inside), `cells` (a row of blocks), `waveform` (the song's shape, worked out once per song in the background and saved; draws `line` until it is ready, and always for radio). Every style but `classic` shows the time under the cursor. See [Seek bar styles](/guides/library-basics/#seek-bar-styles). |
@@ -203,8 +252,8 @@ All keys in this section live under `[settings]`.
 | `player_bar_show_active_modes` | `false` | Bring a mode button listed in `player_bar_menu_modes` back to the player bar while its mode is on. Off: it stays in the overflow menu, whose button shows a dot while a mode in it is on. |
 | `player_bar_over_cover` | `false` | Over the Cover: take the player bar out of its dock and show the controls over a cover on screen. With one view filling the window, that's the Queue's artwork column beside the list, and other views keep the bar docked; in a pane layout, a Now Playing, Browsing Art, Visualizer or Lyrics pane. Where no such cover has room, the controls wait out of sight at the bottom of the window and come up when you point there. A layout holding a Now Playing Card pane lifts nothing: the card stays in its pane. Also in the player bar's and the cover's right-click menus. [Learn more &rarr;](/guides/library-basics/#over-the-cover) |
 | `player_bar_over_cover_style` | `"card"` | What Over the Cover shows. Options: `card` (a Now Playing card with the song and its rating stars, the seek bar, the transport and the volume, and a small copy of the cover where there's room), `bar` (the player bar itself, along the bottom of the pane or the Queue's column, or down from the top of a Browsing Art pane following a library view). Only applies when `player_bar_over_cover` is on. |
-| `player_bar_card_surface` | `"tinted"` | What the Now Playing card is drawn on. Options: `tinted` (a shade of the playing cover's main color, darkened under light text or lightened under dark), `frosted` (the whole playing cover, blurred and dimmed as far as the card's text needs), `theme` (the theme's own raised surface). Where there's room, a small sharp copy of the cover sits beside the controls on all three. Over a Browsing Art pane following a library view, `tinted` takes the theme's surface. Applies to the Over the Cover card (`player_bar_over_cover_style = "card"`) and to a Now Playing Card pane. |
-| `player_bar_card_corners` | `"match_app"` | Card Corners: the corners of the Now Playing card and its small cover. Options: `match_app` (round only while `rounded_mode = "on"`), `square` (square in a rounded app too), `round` (round in a square app too). The card's buttons and sliders follow `rounded_mode` whatever this says. Applies to the Over the Cover card (`player_bar_over_cover_style = "card"`) and to a Now Playing Card pane. Also in the card's right-click menu. |
+| `player_bar_card_surface` | `"tinted"` | What the Now Playing card is drawn on. Options: `tinted` (a shade of the playing cover's main color, darkened under light text or lightened under dark), `frosted` (the whole playing cover, blurred and dimmed as far as the card's text needs), `theme` (the theme's own raised surface). Where there's room, a small sharp copy of the cover sits beside the controls on all three. Over a Browsing Art pane following a library view, `tinted` takes the theme's surface. Applies to the Over the Cover card (`player_bar_over_cover_style = "card"`) and to a Now Playing Card pane. New installs start with `"theme"`. |
+| `player_bar_card_corners` | `"match_app"` | Card Corners: the corners of the Now Playing card and its small cover. Options: `match_app` (round only while `rounded_mode = "on"`), `square` (square in a rounded app too), `round` (round in a square app too). The card's buttons and sliders follow `rounded_mode` whatever this says. Applies to the Over the Cover card (`player_bar_over_cover_style = "card"`) and to a Now Playing Card pane. Also in the card's right-click menu. New installs start with `"square"`. |
 | `player_bar_card_position` | `"bottom"` | Where the Over the Cover card sits on its cover. Options: `top`, `middle`, `bottom` (along the bottom edge, or the top edge over a Browsing Art pane following a library view, whose details sit at the bottom). A card waiting at the bottom of the window sits there whatever this says. Only applies when `player_bar_over_cover_style = "card"`. |
 | `player_bar_card_rating` | `true` | Rating Stars: five stars for the playing song beside the Now Playing card's heart. Click one to rate the song, or the last filled one to take a star off. A card too narrow for them leaves them out. Applies to the Over the Cover card (`player_bar_over_cover_style = "card"`) and to a Now Playing Card pane. Also in the card's right-click menu. |
 | `player_bar_over_cover_auto_hide` | `true` | Slide the Over the Cover card or bar away a moment after the pointer stops on the cover (unless it's on the controls themselves) or once it leaves the cover. It comes back when you point at the cover or press a playback key. `false` keeps it up over the cover, even while the window is in the background; controls waiting at the bottom of the window still slide away. Only applies when `player_bar_over_cover` is on. |
@@ -433,6 +482,8 @@ Nokkvi features a high-performance GPU visualizer with four modes: `bars`, `line
 | `visualizer.lower_cutoff_freq` | `20` | Bass floor in Hz. Frequencies below this are excluded from the spectrum (minimum `20`). |
 | `visualizer.higher_cutoff_freq` | `10000` | Treble ceiling in Hz. Capped at the Nyquist limit (22050). |
 | `visualizer.height_percent` | `0.4` | Percentage of window height occupied by the visualizer (0.1 to 0.6). |
+| `visualizer.card_height_percent` | `0.7` | How tall Bars and Lines are in the Now Playing card (0.1 to 1.0), as a share of the card's cover when they're drawn on it, or of the whole card when they're behind it. Only used with `now_playing_card` placement. |
+| `visualizer.card_over_cover` | `true` | On a Now Playing card with its cover above the controls, draw Bars and Lines on that cover. `false` draws them behind the whole card, dimmed so the text stays readable. A card with its cover beside the controls always draws them behind. |
 | `visualizer.opacity` | `1.0` | Transparency of the visualizer (0.0 to 1.0). |
 | `visualizer.bloom` | `true` | Bloom glow post-processing — bright bars, peak flashes, and the neon line core bleed a soft additive halo. Applies to all modes. |
 | `visualizer.bloom_intensity` | `0.6` | Bloom glow strength (0.0 disables; up to 1.0 for maximum additive glow). |
@@ -445,29 +496,29 @@ Nokkvi features a high-performance GPU visualizer with four modes: `bars`, `line
 {/* config-table:start id="visualizer-bars" */}
 | Key | Default | Description |
 | :--- | :--- | :--- |
-| `visualizer.bars.max_bars` | `512` | Maximum number of bars the dynamic layout will try to fit (16 to 2048). |
-| `visualizer.bars.bar_width_min` | `10` | Minimum bar width in pixels for small windows (1.0 to 10.0). |
+| `visualizer.bars.max_bars` | `512` | Maximum number of bars the dynamic layout will try to fit (16 to 2048). New installs start with `24`. |
+| `visualizer.bars.bar_width_min` | `10` | Minimum bar width in pixels for small windows (1.0 to 10.0). New installs start with `6`. |
 | `visualizer.bars.bar_width_max` | `20` | Maximum bar width in pixels for large windows. Must be ≥ `bar_width_min` (up to 20.0). Equal min/max gives uniform bar widths regardless of window size. |
-| `visualizer.bars.bar_spacing` | `2` | Gap between bars in pixels. Also sets the gap between LED segments when `led_bars` is on. |
+| `visualizer.bars.bar_spacing` | `2` | Gap between bars in pixels. Also sets the gap between LED segments when `led_bars` is on. New installs start with `5`. |
 | `visualizer.bars.border_width` | `2.0` | Border thickness in pixels. Outlines each bar and, when `led_bars` is on, each LED segment (0.0 to 5.0). |
 | `visualizer.bars.led_bars` | `false` | Render bars as discrete LED segments (VU meter style). |
 | `visualizer.bars.led_segment_height_percent` | `0.02` | Height of each LED segment as a share of the bars' full height (`0.02` = 2%), so a column keeps about the same number of LEDs at any window size (LED mode only; 0.005 to 0.10). |
-| `visualizer.bars.gradient_mode` | `"wave"` | Color mapping mode. [Learn more &rarr;](/reference/visualizer/#gradient-modes) |
+| `visualizer.bars.gradient_mode` | `"wave"` | Color mapping mode. [Learn more &rarr;](/reference/visualizer/#gradient-modes) New installs start with `"drift"`. |
 | `visualizer.bars.gradient_orientation` | `"vertical"` | Axis for color mapping (`vertical` or `horizontal`). |
-| `visualizer.bars.peak_mode` | `"fall_fade"` | Behavior of peak indicators. [Learn more &rarr;](/reference/visualizer/#peak-behavior) |
-| `visualizer.bars.peak_gradient_mode` | `"static"` | Color mode for peaks (`static`, `cycle`, `height`, `match`). |
-| `visualizer.bars.peak_hold_time` | `1950` | Duration in milliseconds peaks stay at maximum before falling/fading. |
+| `visualizer.bars.peak_mode` | `"fall_fade"` | Behavior of peak indicators. [Learn more &rarr;](/reference/visualizer/#peak-behavior) New installs start with `"fall"`. |
+| `visualizer.bars.peak_gradient_mode` | `"static"` | Color mode for peaks (`static`, `cycle`, `height`, `match`). New installs start with `"height"`. |
+| `visualizer.bars.peak_hold_time` | `1950` | Duration in milliseconds peaks stay at maximum before falling/fading. New installs start with `1000`. |
 | `visualizer.bars.peak_fade_time` | `750` | Fade-out duration in milliseconds (`fade` and `fall_fade` modes only). |
-| `visualizer.bars.peak_height_ratio` | `35` | Peak indicator height as a percentage of bar width (10 to 100; ignored in LED mode). |
+| `visualizer.bars.peak_height_ratio` | `35` | Peak indicator height as a percentage of bar width (10 to 100; ignored in LED mode). New installs start with `40`. |
 | `visualizer.bars.peak_fall_speed` | `5` | Peak fall velocity scale (1 = slow, 5 = default, 20 = fast; does not affect `fade` mode). |
-| `visualizer.bars.bar_depth_3d` | `0` | 3D isometric depth in pixels (0.0 disables; up to 20.0). |
+| `visualizer.bars.bar_depth_3d` | `0` | 3D isometric depth in pixels (0.0 disables; up to 20.0). New installs start with `2`. |
 | `visualizer.bars.flash_intensity` | `0.6` | Peak-flash bloom strength for Bars mode (0.0 disables; up to 1.0). Bars bloom toward the peak color on transients/beats. |
 | `visualizer.bars.trails` | `0.0` | Motion trails — bars leave a fading after-image (0.0 disables; 1.0 = long comet trails). |
 | `visualizer.bars.echo` | `0.0` | Milkdrop-style zoom/rotate feedback — the bars spiral and tunnel into themselves, swirling with the bass/beat (0.0 disables; 1.0 = strong persistence). Takes over the display when on. |
 | `visualizer.bars.reflection` | `false` | Stand the bars on a waterline and mirror them in dark, rippling water below it; beats send ripples across. [Learn more &rarr;](/reference/visualizer/#reflection) |
 | `visualizer.bars.reflection_below_cover` | `true` | Over the cover, hang the Reflection's water below the cover, over the UI there, with the bars standing on the cover's bottom edge; `false` keeps the water on the cover. [Learn more &rarr;](/reference/visualizer/#reflection) |
 | `visualizer.bars.horizon` | `false` | About the last second and a half of bars recede behind the live ones in rows toward a misty horizon. [Learn more &rarr;](/reference/visualizer/#horizon) |
-| `visualizer.bars.placement` | `"over_cover"` | Where the Bars visualizer is drawn. Options: `over_cover` (over the cover art on the Queue and Radios panels and in Theater Mode; holds still while paused), `bottom_band` (a band above the player bar on every view, as wide as the bar: beside the artwork column, over the list only). |
+| `visualizer.bars.placement` | `"over_cover"` | Where the Bars visualizer is drawn. Options: `over_cover` (over the now-playing cover art and in Theater Mode; holds still while paused), `bottom_band` (a band above the player bar on every view, as wide as the bar: beside the artwork column, over the list only), `now_playing_card` (in the Now Playing card; over the cover while no card is on screen). See [Placement](/reference/visualizer/#placement). |
 {/* config-table:end */}
 
 ### Lines Mode
@@ -491,12 +542,12 @@ Nokkvi features a high-performance GPU visualizer with four modes: `bars`, `line
 | `visualizer.lines.reflection` | `false` | Stand the line above a waterline and mirror it in dark, rippling water below it; beats send ripples across. [Learn more &rarr;](/reference/visualizer/#reflection) |
 | `visualizer.lines.reflection_below_cover` | `true` | Over the cover, hang the Reflection's water below the cover, over the UI there, with the line riding down to the cover's bottom edge; `false` keeps the water on the cover. [Learn more &rarr;](/reference/visualizer/#reflection) |
 | `visualizer.lines.horizon` | `false` | About the last second and a half of the line recedes behind it as misty waves toward a horizon. [Learn more &rarr;](/reference/visualizer/#horizon) |
-| `visualizer.lines.placement` | `"over_cover"` | Where the Lines visualizer is drawn. Options: `over_cover` (over the cover art on the Queue and Radios panels and in Theater Mode; holds still while paused), `bottom_band` (a band above the player bar on every view, as wide as the bar: beside the artwork column, over the list only). |
+| `visualizer.lines.placement` | `"over_cover"` | Where the Lines visualizer is drawn. Options: `over_cover` (over the now-playing cover art and in Theater Mode; holds still while paused), `bottom_band` (a band above the player bar on every view, as wide as the bar: beside the artwork column, over the list only), `now_playing_card` (in the Now Playing card; over the cover while no card is on screen). See [Placement](/reference/visualizer/#placement). |
 {/* config-table:end */}
 
 ### Scope Mode
 
-The `scope` mode draws a circular oscilloscope — a time-domain waveform ring — over the now-playing cover art. It reuses the Lines appearance knobs (gradient, style, glow, outline) plus ring-specific geometry, an optional glowing particle field, and a tunnel of the recent spectrum spiralling down behind the ring. Unlike Bars and Lines, Scope has no `placement` of its own — it is always drawn over the cover. See the [Visualizer Reference](/reference/visualizer/#scope-mode).
+The `scope` mode draws a circular oscilloscope — a time-domain waveform ring — over the now-playing cover art. It reuses the Lines appearance knobs (gradient, style, glow, outline) plus ring-specific geometry, an optional glowing particle field, and a tunnel of the recent spectrum spiralling down behind the ring. It has no bottom band: it's drawn over the cover, or on the Now Playing card's own cover. See the [Visualizer Reference](/reference/visualizer/#scope-mode).
 
 {/* config-table:start id="visualizer-scope" */}
 | Key | Default | Description |
@@ -519,11 +570,12 @@ The `scope` mode draws a circular oscilloscope — a time-domain waveform ring �
 | `visualizer.scope.trails` | `0.0` | Motion trails — the ring leaves a fading after-image (0.0 disables; 1.0 = long comet trails). |
 | `visualizer.scope.echo` | `0.0` | Milkdrop-style zoom/rotate feedback — the ring spirals and tunnels inward, swirling with the bass/beat (0.0 disables; 1.0 = strong persistence). Takes over the ring when on; the Tunnel stays sharp beneath it. |
 | `visualizer.scope.tunnel` | `true` | About the last second of the spectrum spirals down into the cover behind the ring, lighting a ring on each kick as it falls away. The ring's Fill has no effect while it is on. [Learn more &rarr;](/reference/visualizer/#tunnel) |
+| `visualizer.scope.placement` | `"over_cover"` | Where Scope is drawn. Options: `over_cover` (over the now-playing cover art and in Theater Mode), `now_playing_card` (on the Now Playing card's own small cover, where it's only the ring if that cover is under 240 px; over the big cover while no card shows one). |
 {/* config-table:end */}
 
 ### MilkDrop Mode
 
-The `milkdrop` mode plays MilkDrop presets in place of the now-playing cover (and fills [Theater Mode](/guides/theater-mode/)). These keys control how presets change and how sharply they render. See the [MilkDrop guide](/guides/milkdrop/).
+The `milkdrop` mode plays MilkDrop presets in place of the now-playing cover, or of the small one on the Now Playing card (and fills [Theater Mode](/guides/theater-mode/)). These keys control how presets change and how sharply they render. See the [MilkDrop guide](/guides/milkdrop/).
 
 {/* config-table:start id="visualizer-milkdrop" */}
 | Key | Default | Description |
@@ -534,6 +586,7 @@ The `milkdrop` mode plays MilkDrop presets in place of the now-playing cover (an
 | `visualizer.milkdrop.preset_source` | `"all"` | Which presets are drawn: `all` (every preset you haven't hidden), `favorites_only` (your favorites) or `nokkvi` (Nokkvi's own presets, drawn in your theme's colours with the playing cover); all of them while the choice has none left. |
 | `visualizer.milkdrop.render_quality` | `"medium"` | Pixels rendered on the shorter side of the panel before scaling: `low` (480), `medium` (720), `high` (1080) or `native` (the panel's own size, the most expensive on a big window). |
 | `visualizer.milkdrop.show_preset_names` | `true` | Show each preset's name in a toast when it appears. |
+| `visualizer.milkdrop.placement` | `"over_cover"` | Where MilkDrop plays. Options: `over_cover` (in place of the now-playing cover art and in Theater Mode), `now_playing_card` (on the Now Playing card's own small cover; over the big cover while no card shows one). |
 {/* config-table:end */}
 
 ## Audio Engine (Internal)

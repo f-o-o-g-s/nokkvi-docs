@@ -37,7 +37,9 @@ while ((m = rowRe.exec(mdx)) !== null) {
   const defaultCell = m[2].trim();
   if (!defaultCell.startsWith('`')) continue;
   const lineNumber = mdx.slice(0, m.index).split('\n').length;
-  docKeys.set(key, { default: defaultCell, line: lineNumber });
+  // Where a new install starts with another value, the description says so.
+  const startsWith = m[3].match(/New installs start with `([^`]+)`/);
+  docKeys.set(key, { default: defaultCell, newInstall: startsWith?.[1] ?? null, line: lineNumber });
 }
 
 // ── Canonicalize default values for comparison ──────────────────────────────
@@ -82,6 +84,7 @@ const codeKeys = new Set(schema.settings.map(s => s.key));
 const added = [];
 const removed = [];
 const changedDefault = [];
+const changedNewInstall = [];
 const missingDescription = [];
 
 for (const setting of schema.settings) {
@@ -100,6 +103,16 @@ for (const setting of schema.settings) {
       docsLine: inDocs.line,
     });
   }
+  const codeStart = 'newInstall' in setting ? canonicalFromCode(setting.newInstall) : null;
+  const docStart = inDocs.newInstall === null ? null : canonicalFromMd(inDocs.newInstall);
+  if (codeStart !== docStart) {
+    changedNewInstall.push({
+      key: setting.key,
+      docs: docStart,
+      code: codeStart,
+      docsLine: inDocs.line,
+    });
+  }
   if (!descriptions[setting.key]) {
     missingDescription.push(setting);
   }
@@ -111,7 +124,8 @@ for (const [key, info] of docKeys) {
 
 // ── Report ──────────────────────────────────────────────────────────────────
 
-const total = added.length + removed.length + changedDefault.length + missingDescription.length;
+const total = added.length + removed.length + changedDefault.length
+  + changedNewInstall.length + missingDescription.length;
 const json = process.argv.includes('--json');
 
 if (json) {
@@ -120,6 +134,7 @@ if (json) {
     added,
     removed,
     changedDefault,
+    changedNewInstall,
     missingDescription,
   }, null, 2));
   process.exit(total === 0 ? 0 : 1);
@@ -152,6 +167,14 @@ if (changedDefault.length) {
   console.log(`CHANGED defaults: ${changedDefault.length}`);
   for (const c of changedDefault) {
     console.log(`  ! ${c.key}  docs=${c.docs}  code=${c.code}  (config.mdx:${c.docsLine})`);
+  }
+  console.log();
+}
+
+if (changedNewInstall.length) {
+  console.log(`NEW-INSTALL values ("New installs start with ..." in the description): ${changedNewInstall.length}`);
+  for (const c of changedNewInstall) {
+    console.log(`  ! ${c.key}  docs=${c.docs ?? 'says nothing'}  code=${c.code ?? 'same as the default'}  (config.mdx:${c.docsLine})`);
   }
   console.log();
 }

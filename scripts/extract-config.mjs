@@ -21,6 +21,8 @@ const FILES = {
   queueSortMode: 'data/src/types/queue_sort_mode.rs',
   viewColumns: 'data/src/types/view_columns.rs',
   eq: 'data/src/audio/eq.rs',
+  persisted: 'data/src/types/settings.rs',
+  paneLayout: 'data/src/types/pane_layout.rs',
 };
 
 // Maps the `// -- X --` markers in toml_settings.rs to the canonical doc section.
@@ -48,6 +50,8 @@ const WIRE_OVERRIDES = {
   lyrics_enabled: { default: false, values: [false, true, 'auto'] },
   // StreamMaxBitrate serializes as the plain kbps number, not a variant name.
   stream_max_bitrate: { default: 128, values: [64, 96, 128, 160, 192, 256, 320] },
+  // QueueListColumns is a list of names, or this word while it follows Slots.
+  queue_list_columns: { default: 'same_as_slots', values: null },
 };
 
 // Per-key section overrides where the docs group differently than the source.
@@ -329,6 +333,11 @@ function resolveDefault(expr, enums, nested, fns = {}, consts = {}, tomlKeys = {
     return resolveDefault(value, enums, nested, fns, consts, tomlKeys);
   }
 
+  // `SOME_CONST.to_string()` is the constant's own text.
+  if (/^(?:\w+::)*[A-Z][A-Z0-9_]*\.to_string\(\)$/.test(e)) {
+    return resolveDefault(e.replace(/\.to_string\(\)$/, ''), enums, nested, fns, consts, tomlKeys);
+  }
+
   let m;
   if ((m = e.match(/^"([^"]*)"$/))) return m[1];
   if ((m = e.match(/^"([^"]*)"\.to_string\(\)$/))) return m[1];
@@ -385,11 +394,13 @@ const sortModeSrc = read(FILES.sortMode);
 const queueSortModeSrc = read(FILES.queueSortMode);
 const viewColumnsSrc = read(FILES.viewColumns);
 const eqSrc = read(FILES.eq);
+const persistedSrc = read(FILES.persisted);
+const paneLayoutSrc = read(FILES.paneLayout);
 
 const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc) };
 const fns = { ...parseSimpleFns(vizSrc), ...parseSimpleFns(tomlSrc) };
 // eqSrc carries EQ_BAND_COUNT (used by `eq_gains: [0.0; EQ_BAND_COUNT]`).
-const consts = { ...parseConsts(enumSrc), ...parseConsts(vizSrc), ...parseConsts(tomlSrc), ...parseConsts(eqSrc) };
+const consts = { ...parseConsts(enumSrc), ...parseConsts(vizSrc), ...parseConsts(tomlSrc), ...parseConsts(eqSrc), ...parseConsts(paneLayoutSrc) };
 const tomlKeys = parseTomlKeyTables(sortModeSrc, queueSortModeSrc);
 
 // Phase 1: collect field definitions from each struct.
@@ -563,6 +574,39 @@ for (const f of vizFields) {
   }
 }
 
+// ── What a new install starts with ──────────────────────────────────────────
+// A key missing from config.toml keeps the frozen meaning extracted above.
+// A new install starts with other values for some keys and writes those out:
+// the schema macro's defaults (settings.rs), `ViewColumns::shipped()` and
+// `VisualizerConfig::shipped()`. `newInstall` is set only where the two differ.
+
+function extractShippedBlock(source, implHeader, innerStruct) {
+  const implBody = extractBlock(source, implHeader);
+  const fnBody = implBody && extractBlock(implBody, 'fn shipped()');
+  const self = fnBody && extractBlock(fnBody, 'Self');
+  return innerStruct ? self && extractBlock(self, innerStruct) : self;
+}
+
+const persistedDefaults = {};
+for (const m of persistedSrc.matchAll(/^    same (\w+): [^=\n]+ = (.+),$/gm)) {
+  persistedDefaults[m[1]] = m[2];
+}
+const shippedExprs = { ...persistedDefaults };
+Object.assign(shippedExprs, parseDefaultExprs(extractShippedBlock(viewColumnsSrc, 'impl ViewColumns ')));
+const shippedBars = parseDefaultExprs(extractShippedBlock(vizSrc, 'impl VisualizerConfig ', 'BarsConfig'));
+for (const [name, expr] of Object.entries(shippedBars)) shippedExprs[`visualizer.bars.${name}`] = expr;
+if (!Object.keys(shippedBars).length || !persistedDefaults.pane_layout) {
+  console.error('could not read the new-install values (settings.rs, view_columns.rs, visualizer_config.rs)');
+  process.exit(1);
+}
+
+for (const s of settings) {
+  if (!(s.key in shippedExprs) || WIRE_OVERRIDES[s.key]) continue;
+  const value = resolveDefault(shippedExprs[s.key], enums, nestedDefaults, fns, consts, tomlKeys);
+  if (value && typeof value === 'object' && value.__unresolved) continue;
+  if (JSON.stringify(value) !== JSON.stringify(s.default)) s.newInstall = value;
+}
+
 const out = {
   generated_at: new Date().toISOString(),
   nokkvi_path: NOKKVI,
@@ -577,6 +621,7 @@ const unresolvedCount = settings.filter(s =>
 ).length;
 
 console.log(`extracted ${settings.length} settings → ${outPath}`);
+console.log(`  ${settings.filter(s => 'newInstall' in s).length} start with another value on a new install`);
 if (unresolvedCount) {
   console.warn(`  ${unresolvedCount} default value(s) could not be resolved automatically`);
 }

@@ -11,13 +11,15 @@ Sync the config reference page (`src/content/docs/reference/config.mdx`) against
 
 2. **Detect drift.** Run `node scripts/check-drift.mjs --json` and capture the JSON. The shape is:
    ```
-   { clean, added[], removed[], changedDefault[], missingDescription[] }
+   { clean, added[], removed[], changedDefault[], changedNewInstall[], missingDescription[] }
    ```
    If `clean === true`, report "docs in sync" and stop.
 
 3. **Walk each drift category** and propose changes. Do not edit `config.mdx` until the user confirms.
 
    - **`changedDefault`** — factual corrections. Show each as `<key>: docs=X → code=Y`. These are safe to batch into a single confirmation: "Apply N default-value corrections?" On yes, edit the relevant rows in `config.mdx` (use the Edit tool with the precise old row; the row's `key` makes it unique within its sentinel-bracketed table).
+
+   - **`changedNewInstall`**: the value a new install starts with (`newInstall` in the schema) and what the row's description says about it don't match. The Default column always holds what a missing key means; where a new install starts with another value, the description ends with ``New installs start with `X`.`` Fix that sentence in both `config.mdx` and `config-descriptions.json` (add it, change the value, or drop it), and bring the paste block under "What a new install starts with" in line.
 
    - **`added`** — new settings present in code but missing from the docs. For each:
      - Check if `scripts/config-descriptions.json` already has a description override (it shouldn't, since it's new).
