@@ -79,7 +79,7 @@ The line only spans the list, so an [artwork column](/guides/artwork/) beside it
 
 One button can stand in for the row of tabs. That's how a new install starts; an older setup keeps its tabs. **Settings → Interface → Single View Button**, right under One Strip, turns it on and off. The line shows a button with the current view's name, and a click opens a menu of the views with the key that opens each. More of the toolbar's buttons fit beside it, so they fold into the ⋮ menu later as the window narrows.
 
-![The Single View Button on the One Strip line over the Albums view: the button reads ALBUMS, and its open menu lists Queue, Albums, Artists, Songs, Genres, Playlists, Radio and Harbour with the keys 1 to 8](../../../assets/view-button.webp)
+![The Single View Button on the One Strip line over the Albums list: the button reads ALBUMS, and its open menu lists Queue, Albums, Artists, Songs, Genres, Playlists, Radio and Harbour with the keys 1 to 8](../../../assets/view-button.webp)
 
 - The menu lists the views in your [tab order](#navigation-tabs), without the ones you've [hidden](#hiding-tabs-and-buttons). The button has no right-click menu of its own: hide views under **Visible Tabs**, and turn the button off for a moment to drag the tabs into another order.
 - While Settings is open the menu starts with **Close Settings**, and while you're editing a playlist it ends with **Editing**.
@@ -106,10 +106,10 @@ A view draws its rows as a **list** or as [slots](#the-slot-list). A list has ro
 
 <Tabs syncKey="list-row-height">
   <TabItem label="One Line">
-    ![The Albums view as a list with Row Height on One Line: short rows with a tiny cover and the artist right after the title, and all 23 albums fit on screen](../../../assets/list-one-line.webp)
+    ![The Albums view as a list with Row Height on One Line: short rows with a tiny cover, the title with the artist right after it, the year, the date it was added (the sort is Recently Added) and a heart, 22 albums on screen](../../../assets/list-one-line.webp)
   </TabItem>
   <TabItem label="Two Lines">
-    ![The same albums with Row Height on Two Lines: each album in a taller row with its cover, the artist under the title, its stars, length and heart, and the last row cut off by the bottom edge](../../../assets/list-two-lines.webp)
+    ![The same albums with Row Height on Two Lines: each album in a taller row with a bigger cover and the artist under the title, so 13 fit instead of 22](../../../assets/list-two-lines.webp)
   </TabItem>
 </Tabs>
 
@@ -124,7 +124,7 @@ In the config file it's [`library_lists`](/reference/config/#interface-settings)
 
 Click the columns button while a view is a list (the playlist editor has none, so use Settings or another list's menu): **Row Height in Every List** and **Spacing in Every List** sit at the top of its menu, over the view's own ticks. They're one choice for all your lists, the Queue's too. Settings has them as **List Row Height** and **List Spacing**, under Show as a List.
 
-![The columns menu of the Albums list: Row Height in Every List with One Line and Two Lines, Spacing in Every List with Tight, Medium and Roomy, then the ticks under Columns in Albums](../../../assets/list-columns-menu.webp)
+![The columns menu of the Albums list: Row Height in Every List with One Line lit, Spacing in Every List with Medium lit, then the ticks under Columns in Albums, with Thumbnail, Artist, Year and Love on](../../../assets/list-columns-menu.webp)
 
 - **One Line** puts everything on one short row, with the counts in columns, so many more rows fit. A new install starts on it.
 - **Two Lines** puts the artist under the title, and counts such as "9 albums · 100 songs" under the name. An older setup is on it unless you changed it.
@@ -140,7 +140,7 @@ Albums, Artists and Songs are as long as your whole library from the start, so y
 
 [Expanding a row](#inline-expansion) works as in slots. The opened album, artist, genre or playlist then stays at the top of the list while you scroll through what's in it. The row's right-click menu can show and hide its songs or albums too. The rows inside use the columns you picked for the Songs or the Albums list, not the ones of the view you're in.
 
-![The Albums list with Yoshimi Battles the Pink Robots opened: its row, now with the year and the song count, stays at the top while its numbered songs scroll by under it, and the next albums follow](../../../assets/list-open-album.webp)
+![The Albums list with Yoshimi Battles the Pink Robots opened and the list scrolled: its row, now taller and with the song count beside the year, stays at the top while its numbered songs scroll by under it, and the next albums follow in short rows](../../../assets/list-open-album.webp)
 
 ## The slot list
 
@@ -162,7 +162,21 @@ The player is on screen in every view, Settings and the playlist editor included
 | **Bar** | The [player bar](#the-player-bar): the controls in one row, with the song on a thin strip above them |
 | **Mini Player** | A bar with the cover and the song beside the controls, and the seek bar across its top. See [Mini player](/reference/track-info-display/#mini-player) |
 
+<Tabs syncKey="player-style">
+  <TabItem label="Card">
+    ![The bottom of a window with Player Style on Card, under the last rows of the Albums list: Let It Happen with its stars, heart and format on the left, the buttons over the seek bar in the middle, the mode keys over the volume on the right, and a small cover at the end](../../../assets/player-style-card.webp)
+  </TabItem>
+  <TabItem label="Bar">
+    ![The same window with Player Style on Bar: a thin strip with the format, title, artist, album and bitrate, and under it one row with the transport, the seek bar, nine mode buttons and an upright volume slider](../../../assets/player-style-bar.webp)
+  </TabItem>
+  <TabItem label="Mini Player">
+    ![The same window with Player Style on Mini Player: a filled seek bar across the top with the times and the format inside it, and under it the cover with title, artist and album, the transport in the middle and the mode buttons on the right](../../../assets/player-style-mini.webp)
+  </TabItem>
+</Tabs>
+
 To switch, right-click the player and pick one under **Player Style**, or use **Settings → Interface → Player → Player Style**. It changes at once, in every view.
+
+![The player bar's right-click menu open in an older setup, over the Albums view in slots: Player Style at its top with Card, Bar (ticked) and Mini Player, then Over the Cover, Seekbar Style and the mode buttons](../../../assets/player-style-menu.webp)
 
 An update keeps the player you have: the bar, unless you had picked the mini player. To get the card, pick **Card**. Nothing else changes with it, and picking the old style again brings the old player back.
 
@@ -172,9 +186,11 @@ In the config file, the style is [`player_bar_card`](/reference/config/#interfac
 
 ### The Now Playing card
 
-![A layout with the Albums view on the left and, on the right, the Currents cover in a Now Playing pane above the Now Playing card: Let It Happen, five stars, a heart, the seek bar, the transport, the volume, the mode keys and a small cover](../../../assets/now-playing-card-pane.webp)
+![A layout with the Albums list on the left and, on the right, the Currents cover in a Now Playing pane above the Now Playing card: Let It Happen, five stars, a heart, the seek bar, the transport, the volume, the mode keys and a small cover](../../../assets/now-playing-card-pane.webp)
 
 The card names the song, its artist and its album. Beside them are five rating stars and a heart that loves the song. Under them are the seek bar with the elapsed and remaining time, then previous, play and next with Shuffle and Repeat beside them, and the volume. Where there's room, a small sharp copy of the cover sits at the right.
+
+![The parts of the card, each with its name: title, artist and album at the top left, the stars and the heart, the mode keys and the cover at the right, the seek bar across the middle, and under it Shuffle and Repeat, the format line, previous, play and next, and the volume. Below the card, the eight mode keys with their names: Equalizer, Visualizer, UI Sounds, Lyrics, Consume, Autoplay, Crossfade and Bit-Perfect](../../../assets/card-parts.webp)
 
 - **Stars**: click one to rate the song, or the last filled one to take a star off.
 - **The song's name**: a click on the title or the artist runs the **Click Action** (Settings → Interface → Metadata Strip, [`strip_click_action`](/reference/config/#metadata-strip-customization)), which opens the Queue unless you changed it. Right-click it for the song's menu, which ends with **Player Style…**, a shortcut to that setting. (A radio station has no such menu.)
@@ -186,11 +202,17 @@ The card names the song, its artist and its album. Beside them are five rating s
 The card takes the shape its room allows:
 
 - **Wide**, from about 1140 pixels (1240 with the longship on it), docked or in a low pane: three columns, with the song on the left, the buttons over the seek bar in the middle, and the mode keys over the volume on the right, before the cover.
+
+  ![The card in a wide window under the Albums list: song, stars, heart and format on the left, the buttons over the seek bar in the middle, eight mode keys in a row over the volume on the right, and the cover](../../../assets/card-wide.webp)
 - **Narrow**: it gives things up in steps. First the volume slider turns into its icon, then the small cover goes and the slider comes back, then the album goes and the volume is an icon again, and on the narrowest cards Shuffle and Repeat move into a ⋮ menu. Where the mode keys have no room beside the small cover, they sit on the artist's line, under the stars. The stars step aside whenever the title would get too little room.
 - **In a low window**, under about 590 pixels (more if your panes need the height): half as tall, with the controls on the song's line and the seek bar under them, so the list keeps its room. The mode keys are in its ⋮ menu then, unless the card is wide enough for the three columns, and the stars only show on a card about 1450 pixels wide. As this one narrows, Shuffle and Repeat move into the ⋮ menu first, then the volume, the small cover and the heart go. The wheel still sets the volume.
+
+  ![The card in a window 900 pixels wide and 460 high: half as tall, with the song, the buttons, the volume, the heart and the ⋮ menu on one line, the seek bar under them, and the list keeping its rows above](../../../assets/card-low-window.webp)
 - **In a tall pane**: the small cover sits above the rows and grows with the pane.
 
 Its settings are in its right-click menu, and under **Settings → Interface → Player** while the player is the card:
+
+![Settings on Interface, scrolled to the Player part: Player Style on Card, Card Surface on Theme, Card Corners on Square, Rating Stars on and Card Mode Keys on All, with the card itself along the bottom of the window](../../../assets/card-in-settings.webp)
 
 - **Card Surface**: **Tinted** draws the card in a shade of the playing cover's main color, **Frosted** on the whole playing cover, blurred, and **Theme** on the theme's own raised surface. A new install starts on Theme, an older setup on Tinted. The small cover shows on all three.
 - **Card Corners**: **Match App** rounds the card and its small cover only while [Rounded Corners](/reference/config/#interface-settings) is On, so under Player Only they're square. **Square** and **Round** keep them that way whatever the rest of the app does. A new install starts on Square, an older setup on Match App. The buttons and sliders on the card follow Rounded Corners either way.
@@ -206,13 +228,13 @@ While a visualizer is on, the menu can also [put it in the card](/reference/visu
 
 <Tabs>
   <TabItem label="All">
-    ![The Now Playing card with Card Mode Keys on All: eight small keys in two columns beside the small cover, with Crossfade, Visualizer and UI Sounds lit](../../../assets/card-keys-all.webp)
+    ![The Now Playing card with Card Mode Keys on All: eight small keys in two columns beside the small cover, with Visualizer, UI Sounds and Crossfade lit](../../../assets/card-keys-all.webp)
   </TabItem>
   <TabItem label="Only Active">
     ![The same card on Only Active: one column with the three lit keys, and the ⋮ menu button beside the heart](../../../assets/card-keys-only-active.webp)
   </TabItem>
   <TabItem label="None">
-    ![The same card on None: no keys, a longer seek bar and volume slider, and a dot on the ⋮ menu button](../../../assets/card-keys-none.webp)
+    ![The same card on None: no keys, a longer seek bar, and a dot on the ⋮ menu button](../../../assets/card-keys-none.webp)
   </TabItem>
 </Tabs>
 
@@ -238,7 +260,7 @@ With Card Corners on Square, the card stays square while the lists keep their ro
 
 ![The player bar at the bottom of every view: the metadata strip along its top, then transport on the left, the progress bar in the middle, mode toggles and volume on the right](../../../assets/player-bar.webp)
 
-The bar has one height in every view. A metadata strip (the track's format, title, artist, album, and bitrate) runs along its top (unless you [move it](/reference/track-info-display/)), over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, autoplay, equalizer, sound effects, crossfade, bit-perfect, visualizer, lyrics) plus volume sliders on the right. **Horizontal Volume Controls** lays the sliders flat. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player).
+The bar has one height in every view. A metadata strip (the track's format, title, artist, album, and bitrate) runs along its top (unless you [move it](/reference/track-info-display/)), over the controls: a three-button transport (previous, play-pause, next) on the left, the seek bar with elapsed and total time in the middle (in one of [five styles](#seek-bar-styles)), and mode toggles (repeat, shuffle, consume, autoplay, equalizer, crossfade, bit-perfect, visualizer, lyrics, and UI sounds while they're on) plus volume sliders on the right. **Horizontal Volume Controls** lays the sliders flat. As the window narrows, the toggles fold one by one into a kebab (⋮) menu. [Track Info Display](/reference/track-info-display/) covers where else the metadata strip can go, and the [mini player](/reference/track-info-display/#mini-player).
 
 Stop isn't a transport button on any player; it's on the media keys and `nokkvi stop`. See [Keyboard Shortcuts](/reference/hotkeys/) for the transport key bindings, [Audio](/guides/audio/) for what the mode toggles do, and [Lyrics](/guides/lyrics/) for the lyrics overlay.
 
@@ -323,7 +345,7 @@ A Browsing Art pane following a library view keeps that view's details along its
 
 The controls slide over the cover when you point at it or press a playback key. While the window has focus, a new song brings up the card too, or a bar that shows the song's name. With **Auto-Hide** on (default), they slide away a moment after the pointer stops on the cover, unless it's on the controls themselves, or once it leaves the cover. Turn it off and they stay up, even while the window is in the background.
 
-You don't need Settings to change any of this. The player's right-click menu has a **Player** row under **Over the Cover**, and so has the menu of the cover it sits on, or would. While it's on, Auto-Hide follows, and Over the Cover Style when the player is a bar. A card in a pane of its own leaves the row out, since it stays there anyway. On a card over a cover, the card's own menu has Card Position too.
+You don't need Settings to change any of this. The player's right-click menu has a **Player** row under **Over the Cover**, and so has the menu of the cover it sits on, or would. While it's on, Auto-Hide follows, and for the Bar and the Mini Player also Over the Cover Style. (The menu of a card over a cover leaves that one out, since its Player Style does the same.) A card in a pane of its own leaves the row out, since it stays there anyway. On a card over a cover, the card's own menu has Card Position too.
 
 [`nokkvi status`](/guides/cli/#query) reports which player you have and where it is.
 

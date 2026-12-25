@@ -45,7 +45,7 @@ The Queue can draw its rows three ways. The layout button in its toolbar, right 
   <TabItem label="List">
     A plain list that scrolls freely. Rows keep one height instead of stretching to fill the window: see [Row Height](#row-height).
 
-    ![The Queue in the List layout: Let It Happen playing at the top, then the songs of Wave and Yoshimi Battles the Pink Robots in rows of one height, each with its own cover, and the last one cut off by the bottom edge](../../../assets/queue-layout-list.webp)
+    ![The Queue in the List layout: Let It Happen playing at the top, then the songs of Wave and Yoshimi Battles the Pink Robots in short rows of one height, each with its own tiny cover, the artist after the title, stars, time and heart](../../../assets/queue-layout-list.webp)
   </TabItem>
   <TabItem label="Albums">
     The list, with each album's songs under a header that shows the cover, the album, its artist, the song count and the total time.
@@ -55,7 +55,7 @@ The Queue can draw its rows three ways. The layout button in its toolbar, right 
   <TabItem label="Slots">
     The [slot list](/guides/library-basics/#the-slot-list). Rows stretch to fill the height and move one step at a time.
 
-    ![The same queue in the Slots layout: slightly taller rows that fill the height exactly, fewer of them on screen](../../../assets/queue-layout-slots.webp)
+    ![The same queue in the Slots layout: taller rows that fill the height exactly, with the artist under the title, and 13 of them on screen](../../../assets/queue-layout-slots.webp)
   </TabItem>
 </Tabs>
 
@@ -68,7 +68,14 @@ In List and Albums, a song takes one line or two. Click the columns button in th
 - **Two Lines**: the artist under the title. Songs under an album header are a single line even so.
 - **One Line**, how a new install starts: short rows with the artist right after the title, so many more songs fit.
 
-![The Queue in the List layout with Row Height on One Line: twelve songs in short rows, each with its number, a tiny cover, the title with the artist right after it, the album, the stars, the time and the heart](../../../assets/queue-one-line.webp)
+<Tabs syncKey="list-row-height">
+  <TabItem label="One Line">
+    ![The Queue in the List layout with Row Height on One Line: twelve songs in short rows, each with a tiny cover, the title with the artist right after it, the stars, the time and the heart](../../../assets/queue-one-line.webp)
+  </TabItem>
+  <TabItem label="Two Lines">
+    ![The same twelve songs with Row Height on Two Lines: taller rows with a bigger cover and the artist under the title](../../../assets/queue-two-lines.webp)
+  </TabItem>
+</Tabs>
 
 **Spacing in Every List**, right under it (**List Spacing** in Settings), gives the rows more room and bigger covers: Tight, Medium or Roomy. **Settings → Interface → Row Density** sets how tall both kinds of row are to begin with, and how big their letters.
 
@@ -187,7 +194,7 @@ Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome a
 Each pick from the sort dropdown physically reorders the queue. Manual reorder (drag, `Shift + ↑/↓`) keeps working from any mode.
 
 - **Album** puts the albums in order by name, and each album's songs in disc and track order. Flipping the direction turns the albums around, not the songs in them.
-- **Artist**, **Title**, **Duration**, **Genre**, **Rating**, **Most Played**
+- **Artist**, **Title**, **Duration**, **Genre**, **Rating**, **Most Played**. For the last two, the up arrow puts the highest first
 - **Random** — one-shot shuffle. Re-select it (or toggle the order arrow while Random is active) to reshuffle. The mode itself isn't persisted to `config.toml`, so a relaunch restores whichever deterministic sort was active before.
 
 After the modes comes a [Roulette](/guides/library-basics/#roulette) entry — same press-Enter-to-stop slot-machine pick as every other slot-list view. `Ctrl + R` triggers it from the keyboard. Under it are [Group Albums](#group-albums), while the Albums layout is on, and Restore Order, once there's an order to go back to.
@@ -200,13 +207,13 @@ Sorted the queue and want it back the way it was? **Restore Order**, at the end 
 
 It's there once a sort or Group Albums has moved something, and goes away after you use it, when a different queue replaces this one, or when you quit.
 
-![The Queue in the Albums layout, sorted by Rating, with the sort menu open: the sort modes, then Roulette, Group Albums and Restore Order](../../../assets/queue-sort-menu.webp)
+![The Queue sorted by Rating, from five stars down to none, with the sort menu open in the Albums layout: the sort modes, then Roulette, Group Albums and Restore Order](../../../assets/queue-sort-menu.webp)
 
 ## Columns
 
 The columns button in the queue header toggles optional columns. Slots has its own set, and List and Albums share another. The two start out the same: List and Albums show what Slots shows, plus the artist, until you change a tick in their menu. From then on they're separate.
 
-![The columns menu in the List layout: Row Height in Every List and Spacing in Every List at the top, then a tick each for Select, Index, Thumbnail, Stars, Artist, Album, Genre, Duration, Love and Plays](../../../assets/queue-columns-menu.webp)
+![The columns menu in the List layout: Row Height in Every List on One Line and Spacing in Every List on Medium at the top, then a tick each for Select, Index, Thumbnail, Stars, Artist, Album, Genre, Duration, Love and Plays, with Thumbnail, Stars, Artist, Duration and Love on](../../../assets/queue-columns-menu.webp)
 
 | Column | Notes |
 | :----- | :---- |
