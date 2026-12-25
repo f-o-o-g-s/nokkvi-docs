@@ -24,6 +24,7 @@ const FILES = {
   persisted: 'data/src/types/settings.rs',
   paneLayout: 'data/src/types/pane_layout.rs',
   listColumns: 'data/src/types/list_columns.rs',
+  libraryLists: 'data/src/types/library_lists.rs',
 };
 
 // Maps the `// -- X --` markers in toml_settings.rs to the canonical doc section.
@@ -366,9 +367,11 @@ function resolveDefault(expr, enums, nested, fns = {}, consts = {}, tomlKeys = {
     if (v !== undefined) return v;
   }
 
-  // NameSet (a list of names that are on): empty, or a view's starting columns.
+  // NameSet (a list of names that are on): empty, every name, or a view's
+  // columns (what a missing key means, or what a new install starts with).
   if (e === 'NameSet::default()') return [];
-  if ((m = e.match(/^(\w+)::starting\(\)$/)) && listColumnStarts[m[1]]) return listColumnStarts[m[1]];
+  if (e === 'NameSet::all::<LibraryList>()') return libraryListNames;
+  if ((m = e.match(/^(\w+)::(starting|shipped)\(\)$/)) && listColumns[m[1]]) return listColumns[m[1]][m[2]];
 
   // EnumName::default()
   if ((m = e.match(/^(\w+)::default\(\)$/))) {
@@ -388,14 +391,26 @@ function resolveDefault(expr, enums, nested, fns = {}, consts = {}, tomlKeys = {
   return { __unresolved: e };
 }
 
-// The columns each library view's list starts with, by enum name: the `= on`
-// rows of `library <Name>ListColumn @ <key> { Variant("wire", "Label") = on }`.
-function parseListColumnStarts(src) {
-  const starts = {};
+// The columns of each library view's list, by enum name: the rows of
+// `library <Name>ListColumn @ <key> { Variant("wire", "Label") = on => off }`.
+// The first word is what a missing key means (`starting`); a second one, where
+// it is there, is what a new install starts with (`shipped`).
+function parseListColumns(src) {
+  const columns = {};
   for (const [, name, body] of src.matchAll(/^    library (\w+) @ \w+ \{\n([\s\S]*?)^    \}/gm)) {
-    starts[name] = [...body.matchAll(/\w+\("(\w+)", "[^"]*"\) = on\b/g)].map(c => c[1]);
+    const rows = [...body.matchAll(/\w+\("(\w+)", "[^"]*"\) = (on|off)(?: => (on|off))?/g)];
+    columns[name] = {
+      starting: rows.filter(r => r[2] === 'on').map(r => r[1]),
+      shipped: rows.filter(r => (r[3] ?? r[2]) === 'on').map(r => r[1]),
+    };
   }
-  return starts;
+  return columns;
+}
+
+// The wire names of the views that can be a list, in their own order.
+function parseLibraryListNames(src) {
+  const names = extractBlock(src, 'define_library_lists!') ?? '';
+  return [...names.matchAll(/^    \w+\("(\w+)", "[^"]*"\),$/gm)].map(r => r[1]);
 }
 
 // ── Main extraction ─────────────────────────────────────────────────────────
@@ -413,7 +428,8 @@ const persistedSrc = read(FILES.persisted);
 const paneLayoutSrc = read(FILES.paneLayout);
 const listColumnsSrc = read(FILES.listColumns);
 
-const listColumnStarts = parseListColumnStarts(listColumnsSrc);
+const listColumns = parseListColumns(listColumnsSrc);
+const libraryListNames = parseLibraryListNames(read(FILES.libraryLists));
 const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc) };
 const fns = { ...parseSimpleFns(vizSrc), ...parseSimpleFns(tomlSrc) };
 // eqSrc carries EQ_BAND_COUNT (used by `eq_gains: [0.0; EQ_BAND_COUNT]`).
