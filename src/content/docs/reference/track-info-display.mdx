@@ -5,7 +5,7 @@ description: Where Nokkvi shows the now-playing metadata strip, and the mini pla
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The now-playing **metadata strip** (title, artist, album, and the track's format) can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the bottom player bar's controls; the others move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout, and a **Track Info** pane shows the playing song's title, artist, album and format at the pane's size, with the song's details below them in a taller pane.
+The now-playing **metadata strip** (title, artist, album, and the track's format) can sit in a few different places, set by **Settings → Interface → Metadata Strip** ([`track_info_display`](/reference/config/#interface-settings)). Default is `player_bar_above`, a strip on top of the bottom player bar's controls. In the [Gallery](/guides/layout/#gallery) layout a new install starts with, the Now Playing card names the song instead, and the strip shows only where the player bar does, such as in Settings. The other choices move the strip under the controls or into the top chrome, or hide it to give the list and artwork the whole window. A [Metadata Strip pane](/guides/layout/#panels) can also put it anywhere in a pane layout, and a **Track Info** pane shows the playing song's title, artist, album and format at the pane's size, with the song's details below them in a taller pane.
 
 <Tabs syncKey="track-info-display">
   <TabItem label="Player Bar Above">
@@ -57,7 +57,7 @@ The mini player suits a layout without the [artwork column](/guides/artwork/#the
 
 ## Bit-Perfect Status Badge
 
-When [bit-perfect output](/guides/audio/#bit-perfect-output) is engaged, the now-playing strip carries a small badge reporting the *real* state of your sound card's clock — read from `/proc/asound`, not the rate nokkvi requested. It shows only while bit-perfect output is in Strict or Relaxed mode and a song is streaming as its own file. Radio and [smaller copies](/guides/audio/#streaming-quality), including any transcode your server makes on its own, never get it, since neither is the original audio.
+When [bit-perfect output](/guides/audio/#bit-perfect-output) is engaged, the now-playing strip carries a small badge reporting the *real* state of your sound card's clock — read from `/proc/asound`, not the rate nokkvi requested. It shows only while bit-perfect output is in Strict or Relaxed mode and a song is streaming as its own file. The [Now Playing card](/guides/library-basics/#over-the-cover) has no badge, so with the card on screen, add a [Metadata Strip pane](/guides/layout/#panels), put the strip in the top bar, or look at the player bar in Settings or [Theater Mode](/guides/theater-mode/). Radio and [smaller copies](/guides/audio/#streaming-quality), including any transcode your server makes on its own, never get it, since neither is the original audio.
 
 ![The mini-player progress scrub showing the BIT-PERFECT badge beside the track's Opus 48.0 kHz format and bitrate](../../../assets/track-info-bit-perfect-badge.webp)
 
