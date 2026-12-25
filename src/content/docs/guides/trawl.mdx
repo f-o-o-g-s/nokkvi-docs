@@ -93,7 +93,7 @@ The modal is built to run from the keyboard. It opens with the cursor in the sea
 | `Shift + A` | Add the whole mix to the queue — the keyboard twin of the **Add to Queue** button (append) |
 | `Ctrl + Enter` | Play the mix — the keyboard twin of **Play Mix** (replaces the queue) |
 | `Shift + P` | Save the mix as a playlist — the keyboard twin of **Save as Playlist** |
-| `Escape` | Close the modal (the crate survives) |
+| `Escape` | Close the modal (the crate survives). If a filter's menu is open, the first press closes just that |
 
 `Tab` leaves the search field while `Backspace` stays in it — the same asymmetry as the [library views](/guides/library-basics/#search), where `Backspace` has to keep erasing your query.
 
@@ -110,6 +110,6 @@ The blend and the four filters — everything in the controls row — can be set
 | `Left` | Step the focused control to its previous value (wraps around) |
 | `Right` | Step the focused control to its next value (wraps around) |
 
-The ring has a resting slot — *nothing focused* — that every lap passes back through. That slot is how you let go of the arrow keys without leaving the modal: `Escape` is reserved for closing it, so stepping the ring back to nothing is what releases `Left` / `Right`. While nothing is focused, `Left` / `Right` do nothing.
+The ring has a resting slot — *nothing focused* — that every lap passes back through. That slot is how you let go of the arrow keys without leaving the modal: `Escape` closes an open menu or the modal itself, so stepping the ring back to nothing is what releases `Left` / `Right`. While nothing is focused, `Left` / `Right` do nothing.
 
 Typing in the search field or pressing `/` also clears the ring — a focused search field owns the arrow keys, so the ring never fights it over `Left` / `Right`.

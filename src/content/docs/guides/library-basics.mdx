@@ -29,31 +29,33 @@ For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Sho
 
 The current tab is raised a little and carries a thin accent line on the edge facing the list: along its bottom on the top bar, on the list's side in the sidebar. With rounded corners (the default) the tab is a pill and the line is a short bar inside it: under the label on the top bar, beside it in the sidebar. A [Navigation pane](/guides/layout/#panels)'s items and a pane's own tabs look the same.
 
-Drag a tab along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
+[Harbour](/guides/harbour/) is one of the tabs, last in the row until you move it. On the top bar and the sidebar it's always an icon, a house, even beside tabs with labels. Point at a tab shown as an icon alone to see its name.
+
+Drag a tab, Harbour included, along the top bar or the sidebar to move it. The order is the same in both, and it's kept across restarts.
 
 ![Dragging the Genres tab to the left on the top bar: Artists and Songs have stepped aside to make room](../../../assets/nav-tab-drag.webp)
 
 - A tab opens when you release the mouse button, so a drag never switches views. Press `Escape` while dragging to put the tab back.
-- The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7` open the first to seventh tab instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
-- The menu button, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs. Harbour follows the tab order: see [Which end the buttons sit at](#which-end-the-buttons-sit-at).
-- **Settings → Interface → Reset Tab Order** restores the original order. In the config file it is [`nav_tab_order`](/reference/config/#interface-settings).
+- The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7` open the first to seventh tab instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. Harbour isn't counted and stays on `8`. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
+- The menu button, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs.
+- **Settings → Interface → Reset Tab Order** restores the original order, with Harbour last. In the config file it is [`nav_tab_order`](/reference/config/#interface-settings).
 - A [Navigation pane](/guides/layout/#panels) shows the same tabs in the same order, and dragging there moves them on the bars too.
 
 ### Hiding tabs and buttons
 
-Right-click a tab and pick **Hide Tab**, or untick it under **Settings → Interface → Visible Tabs**. A hidden tab keeps its place in the order, so showing it again puts it back where it was, and its view still opens from its hotkey and from `nokkvi switch-view`. With [number keys following the tab order](#navigation-tabs), the numbers count only the tabs that show.
+Right-click a tab and pick **Hide Tab** (**Hide Harbour** on the house), or untick it under **Settings → Interface → Visible Tabs**. A hidden tab keeps its place in the order, so showing it again puts it back where it was, and its view still opens from its hotkey and from `nokkvi switch-view`. With [number keys following the tab order](#navigation-tabs), the numbers count only the tabs that show.
 
-**Settings → Interface → Visible Buttons** does the same for the Harbour button and the library picker, and the Harbour button's right-click menu has **Hide Button**. A [Navigation pane](/guides/layout/#panels)'s items have the same menus. The app menu button can't be hidden: it's the mouse's way to Settings. In the config file the hidden items are [`nav_hidden_items`](/reference/config/#interface-settings).
+**Settings → Interface → Visible Buttons** hides the library picker the same way. A [Navigation pane](/guides/layout/#panels)'s items have the same menus. The app menu button can't be hidden: it's the mouse's way to Settings. In the config file the hidden items are [`nav_hidden_items`](/reference/config/#interface-settings).
 
-### Which end the buttons sit at
+### Which end the menu button sits at
 
-The app menu button and the Harbour button each sit at one end of the top bar or the sidebar. Right-click either one for **Move to Other End**. The app menu's end is also **Settings → Interface → App Menu Button at End** ([`nav_menu_at_end`](/reference/config/#interface-settings)). Harbour's end follows its place in the tab order: the bars put it at the start while it comes before every tab that shows, and at the end otherwise. In a Navigation pane you can drag it among the tabs.
+The app menu button sits at the start of the top bar or the sidebar. Right-click it for **Move to Other End**, or turn on **Settings → Interface → App Menu Button at End** ([`nav_menu_at_end`](/reference/config/#interface-settings)).
 
 ### One Strip
 
 With the tabs along the top and the [Compact toolbar](#compact-toolbar), both the defaults, the tabs and the toolbar of the list under them share one line, so the list gets the room a second strip would take. The current tab is the list the tools beside it act on. **Settings → Interface → One Strip** turns it off; the row shows right under Navigation Layout while the tabs are on top and the toolbar is Compact. In the config file it's [`nav_one_strip`](/reference/config/#interface-settings).
 
-![The One Strip line over the Albums view: the app menu and the Queue, Albums, Artists, Songs, Genres, Playlists and Radio tabs with Albums raised and underlined, then the Albums toolbar (Recently Added, the sort direction, refresh, center on playing, the columns and the search magnifier), the album count, the library picker and the Harbour button, above the first two albums](../../../assets/one-strip.webp)
+![The One Strip line over the Albums view: the app menu and the Queue, Albums, Artists, Songs, Genres, Playlists and Radio tabs and Harbour's house with Albums raised and underlined, then the Albums toolbar (Recently Added, the sort direction, refresh, center on playing, the columns and the search magnifier), the album count and the library picker, above the first two albums](../../../assets/one-strip.webp)
 
 The tabs and the toolbar go back to two strips wherever no list sits right under the tabs:
 
@@ -67,15 +69,28 @@ In Settings, the playlist editor and the Library Browser's split view, the line 
 
 On the line, the search rests as a magnifier after the toolbar's buttons. Click it or press `/` and it opens to the left, and the buttons move over to make room.
 
-The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, then the Harbour button. Harbour still opens with its key (`8`), and both come back as the window widens.
+The line only spans the list, so an [artwork column](/guides/artwork/) beside it counts against its width. When the labels no longer fit, the tabs turn into icons with the current view's name after them, then icons alone. When the toolbar's buttons no longer fit, they fold all at once into a ⋮ menu, one row per button in the same order (on Albums: the sort direction, Refresh Data, Center on Playing and the columns), and the sort name shrinks to a ⇅ button. A very narrow line drops the library picker, which comes back as the window widens.
 
 ![The line in a narrow window: the tabs as icons with ALBUMS after them, the sort as a ⇅ button, and the ⋮ menu open with Sort Ascending, Refresh Data, Center on Playing and Show/hide columns](../../../assets/one-strip-narrow.webp)
+
+### Single View Button
+
+Prefer one button to a row of tabs? Turn on **Settings → Interface → Single View Button**, right under One Strip. The line then shows a button with the current view's name, and a click opens a menu of the views with the key that opens each. More of the toolbar's buttons fit beside it, so they fold into the ⋮ menu later as the window narrows.
+
+![The Single View Button on the One Strip line over the Albums view: the button reads ALBUMS, and its open menu lists Queue, Albums, Artists, Songs, Genres, Playlists, Radio and Harbour with the keys 1 to 8](../../../assets/view-button.webp)
+
+- The menu lists the views in your [tab order](#navigation-tabs), without the ones you've [hidden](#hiding-tabs-and-buttons). The button has no right-click menu of its own: hide views under **Visible Tabs**, and turn the button off for a moment to drag the tabs into another order.
+- While Settings is open the menu starts with **Close Settings**, and while you're editing a playlist it ends with **Editing**.
+- On a very narrow line, or with **Nav Display** on Icons Only, the button is just the view's icon and the arrow. Point at it to see the name.
+- It only stands in for the tabs on the shared line. Where the tabs and the toolbar keep two strips, and in the sidebar, you get the usual tabs.
+
+It's off by default. In the config file it's [`nav_view_button`](/reference/config/#interface-settings).
 
 ## App menu
 
 ![The app menu: Light Mode, Switch Account and Private Mode, then Settings, Edit Layout and About, then Close to Tray and Quit](../../../assets/app-menu.webp)
 
-The menu button (☰) sits at the start of the top bar or sidebar, or at the [other end](#which-end-the-buttons-sit-at). With `nav_layout = "none"` it moves to the player bar, unless a [Navigation pane](/guides/layout/#panels) is showing, which has its own Menu item. **Switch Account…** opens the [account switcher](/guides/navidrome/#switching). **Private Mode** stops nokkvi reporting what you play, and turns the button into a hat and glasses while it's on (see [Private Mode](/guides/navidrome/#private-mode)). **Edit Layout…** opens the [layout editor](/guides/layout/). **Close to Tray** is listed while the [tray icon](/reference/config/#system-tray) is on, and closes the window to the tray whatever `close_to_tray` says.
+The menu button is the nokkvi longship. It sits at the start of the top bar or sidebar, or at the [other end](#which-end-the-menu-button-sits-at). With `nav_layout = "none"` it moves to the player bar, unless a [Navigation pane](/guides/layout/#panels) is showing, which has its own Menu item. **Switch Account…** opens the [account switcher](/guides/navidrome/#switching). **Private Mode** stops nokkvi reporting what you play, and turns the button into a hat and glasses while it's on (see [Private Mode](/guides/navidrome/#private-mode)). **Edit Layout…** opens the [layout editor](/guides/layout/). **Close to Tray** is listed while the [tray icon](/reference/config/#system-tray) is on, and closes the window to the tray whatever `close_to_tray` says.
 
 ## Inline expansion
 
