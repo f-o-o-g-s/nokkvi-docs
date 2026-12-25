@@ -3,7 +3,7 @@ title: Albums
 description: Browse your album library in Nokkvi.
 ---
 
-The Albums view is Nokkvi's main album browser. Each row shows the cover, title, and album artist; the right side shows a large artwork column for the focused album with a metadata overlay. In a [pane layout](/guides/layout/#panels), it can sit in a Browsing Art pane of its own instead.
+The Albums view is Nokkvi's main album browser. Each row shows the cover, title, and album artist; the right side shows the highlighted album's cover and details. On a new install that big cover is a [Browsing Art pane](/guides/layout/#panels) of its own. With one view filling the window it's the view's artwork column, with the details over it.
 
 For navigation, search, multi-select, ratings, and shared right-click actions, see [Library Basics](/guides/library-basics/). For artwork column sizing and refresh, see [Artwork & Performance](/guides/artwork/#the-artwork-column).
 
@@ -17,19 +17,26 @@ The dynamic column on the right adapts to the current sort — release year, dur
 
 ## Columns
 
-Toggle them with the columns button in the toolbar: **Select** (a checkbox column for picking several rows), **Index**, **Thumbnail**, **Stars** (rating), **Song Count**, **Plays**, and **Love** (heart). Stars and Plays auto-show when you sort by them. A new install starts with Thumbnail and Love on.
+Toggle them with the columns button in the toolbar: **Select** (a checkbox column for picking several rows), **Index**, **Thumbnail**, **Stars** (rating), **Song Count**, **Plays**, and **Love** (heart). Stars and Plays auto-show when you sort by them. As a [list](/guides/library-basics/#lists), Albums has a set of its own with three more: **Artist**, **Year** and **Duration**.
 
-As a [list](/guides/library-basics/#lists), Albums has a set of its own with three more: **Artist**, **Year** and **Duration**. It starts with Thumbnail, Stars, Artist, Duration and Love. An album you open also says its year and how many songs it has.
+What's on until you change it:
+
+| | A new install | An older setup |
+| :-- | :-- | :-- |
+| **List** | Thumbnail, Artist, Year, Love | Thumbnail, Stars, Artist, Duration, Love |
+| **Slots** | Thumbnail, Love | Index, Thumbnail, Song Count, Love |
+
+In a list, an album you open also says its year and how many songs it has.
 
 ## Expanding to tracks
 
-`Shift + Enter` expands the focused album so its tracks appear indented below it. With **Song Count** and [Slot Text Links](/guides/library-basics/#click-through-expansion) on, a click on the "*N* songs" text does the same. Only one album can be expanded at a time; changing sort or search collapses it. In a list, an album with more than one disc gets a small *Disc 1*, *Disc 2* line where each starts.
+`Shift + Enter` expands the focused album so its tracks appear indented below it. With **Song Count** and [Clickable Text Links](/guides/library-basics/#click-through-expansion) on, a click on the "*N* songs" text does the same. Only one album can be expanded at a time; changing sort or search collapses it. In a list, an album with more than one disc gets a small *Disc 1*, *Disc 2* line where each starts.
 
 Album rows offer **Shuffle Play**, **Instant Mix**, **Add to Queue**, **Add to Playlist**, **Add to Mix**, **Find Similar**, **Similar Artists**, **Get Info** and **Show in File Manager**; expanded track rows add **Top Songs** (see [Similar Songs and Top Songs](/guides/queue/#similar-songs-and-top-songs)).
 
 ## Click-through expansion
 
-With [Slot Text Links](/guides/library-basics/#click-through-expansion) on:
+With [Clickable Text Links](/guides/library-basics/#click-through-expansion) on:
 
 - **Album artist** on every row → Artists view with that artist's albums expanded inline at the top.
 - **Genre** in the dynamic column when sorted by Genre → Genres view with that genre expanded inline.

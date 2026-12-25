@@ -9,7 +9,7 @@ The Radio view manages internet radio stations on your Navidrome server. Station
 
 For navigation, search, and multi-select, see [Library Basics](/guides/library-basics/). Radio has no expansion, no ratings, and no Add-to-Queue / Add-to-Playlist actions.
 
-Radio can be a [list](/guides/library-basics/#lists) too. It has no columns to pick, so its menu only has Row Height and Spacing.
+Radio is a [list](/guides/library-basics/#lists) on a new install, like the other views. It has no columns to pick, so its menu only has Row Height and Spacing.
 
 ## Sort and search
 
@@ -29,7 +29,7 @@ Behind the scenes, Nokkvi calls Navidrome's `createInternetRadioStation`, `updat
 
 ## Now playing
 
-When a station is streaming, the metadata strip shows:
+When a station is streaming, the [metadata strip](/reference/track-info-display/) shows:
 
 - The station name (with a radio-tower icon)
 - The current track's **artist** and **title**, parsed from the stream's ICY metadata in real time
@@ -37,9 +37,9 @@ When a station is streaming, the metadata strip shows:
 
 Most public Icecast/Shoutcast streams advertise ICY metadata; if a station you've added shows only the URL with no track info, it likely doesn't.
 
-The [Now Playing card](/guides/library-basics/#over-the-cover) shows the station's name, the artist and title under it, and a LIVE tag. It never shows the URL. Shuffle and Repeat are gone from the card while a station plays, and the Consume, Autoplay and Lyrics keys are dimmed and do nothing.
+The [Now Playing card](/guides/library-basics/#the-now-playing-card) shows the station's name, the artist and title under it, and a LIVE tag. It never shows the URL. Shuffle and Repeat are gone from the card while a station plays, and the Consume, Autoplay and Lyrics keys are dimmed and do nothing.
 
-While a radio is playing, `next` / `prev` (and the player-bar arrows) cycle through your stations in order, wrapping around at the ends — they don't act on the queue.
+While a radio is playing, `next` / `prev` (and the player's arrows) cycle through your stations in order, wrapping around at the ends — they don't act on the queue.
 
 ## Artwork
 

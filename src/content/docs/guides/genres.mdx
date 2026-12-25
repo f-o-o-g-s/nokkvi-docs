@@ -13,13 +13,20 @@ For navigation, search, multi-select, ratings, and shared right-click actions, s
 
 ## Columns
 
-Toggle them with the columns button in the toolbar: **Select** (a checkbox column for picking several rows), **Index**, **Thumbnail**, **Album Count**, and **Song Count**. A new install starts with Thumbnail and both counts on; an older setup has Index too. In slots, the Thumbnail toggle also controls whether nested child album rows in the genre→album expansion render their artwork.
+Toggle them with the columns button in the toolbar: **Select** (a checkbox column for picking several rows), **Index**, **Thumbnail**, **Album Count**, and **Song Count**. In slots, the Thumbnail toggle also controls whether nested child album rows in the genre→album expansion render their artwork. As a [list](/guides/library-basics/#lists), Genres has a set of its own, with the same columns.
 
-As a [list](/guides/library-basics/#lists), Genres has a set of its own, with the same columns. It starts with the two counts. With Row Height on Two Lines they sit under the name instead of in columns. The albums under an open genre follow the Albums list's columns.
+What's on until you change it:
+
+| | A new install | An older setup |
+| :-- | :-- | :-- |
+| **List** | Thumbnail, both counts | Both counts |
+| **Slots** | Thumbnail, both counts | Index, Thumbnail, both counts |
+
+In a list with Row Height on Two Lines they sit under the name instead of in columns. The albums under an open genre follow the Albums list's columns.
 
 ## Expansion
 
-`Shift + Enter` on a genre expands its albums inline. With [Slot Text Links](/guides/library-basics/#click-through-expansion) on, you can also click the "*N* albums" text on a genre row to focus and expand it directly. Only one genre can be expanded at a time; changing sort or search clears the expansion.
+`Shift + Enter` on a genre expands its albums inline. With [Clickable Text Links](/guides/library-basics/#click-through-expansion) on, you can also click the "*N* albums" text on a genre row to focus and expand it directly. Only one genre can be expanded at a time; changing sort or search clears the expansion.
 
 Right-clicking a genre row offers **Shuffle Play**, **Instant Mix**, **Add to Queue**, **Add to Playlist**, and **Add to Mix**; a genre has no **Get Info** or folder. Expanded album rows add **Get Info** and **Show in File Manager**.
 
@@ -29,7 +36,7 @@ Search matches the genre name.
 
 ## Click-through expansion
 
-From an expanded album row (the links need [Slot Text Links](/guides/library-basics/#click-through-expansion)):
+From an expanded album row (the links need [Clickable Text Links](/guides/library-basics/#click-through-expansion)):
 
 - "*N* songs" text or `Shift + Enter` on a centered child album → Albums view with that album expanded inline at the top.
 - **Album** name → Albums view with that album expanded inline at the top.
