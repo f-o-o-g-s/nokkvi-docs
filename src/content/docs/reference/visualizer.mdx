@@ -9,7 +9,7 @@ import { Tabs, TabItem, Card, CardGrid, Aside } from '@astrojs/starlight/compone
 
 Nokkvi features a custom-built, GPU-accelerated visualizer that runs an internal FFT over Nokkvi's own audio output and renders it with WGSL shaders. This reference explains the modes, effects, and color-mapping strategies available in `config.toml`.
 
-The colors come from the active theme's `[dark.visualizer]` / `[light.visualizer]` tables, or, with **Visualizer From Album Art** on (Settings → Theme), from the playing cover. See [Colors from the album art](/guides/theming/#colors-from-the-album-art).
+The colors come from the active theme's `[dark.visualizer]` / `[light.visualizer]` tables, or, with **Visualizer From Album Art** on (Settings → Theme), from the playing cover. The pictures on this page wear the playing cover's colors; turn that toggle off to get your theme's gradient. See [Colors from the album art](/guides/theming/#colors-from-the-album-art).
 
 A default on this page is what Nokkvi uses when the key isn't in `config.toml`. A new install starts with another look for Bars: a few wide 3D ones in drifting colors, with peaks that fall and no [Peak Flash](#peak-flash). It also starts with [Bloom Glow](#bloom-glow) off, in every mode, and takes its colors [from the album art](/guides/theming/#colors-from-the-album-art). [What a new install starts with](/reference/config/#what-a-new-install-starts-with) lists the values.
 
@@ -39,7 +39,7 @@ A default on this page is what Nokkvi uses when the key isn't in `config.toml`. 
 The `bars` mode renders frequency data as vertical columns. It is highly configurable with various gradient and peak behaviors.
 
 ### Gradient Modes
-Controls how colors from your theme's palette are mapped onto the bars.
+Controls how the gradient, your theme's or the playing cover's, is mapped onto the bars.
 
 | Mode | Description |
 | :--- | :--- |
@@ -87,12 +87,12 @@ Controls the coloring of the peak indicators.
 ### LED Mode
 [`visualizer.bars.led_bars`](/reference/config/#bars-mode) (default `false`) renders each bar as a stack of LED/VU-meter segments. [`led_segment_height_percent`](/reference/config/#bars-mode) sets each segment's height as a share of the bars' full height (default `0.02`, 2%), so a column holds about as many LEDs in a small window as in a fullscreen one. The gap between segments follows [`bar_spacing`](/reference/config/#bars-mode) (plus `border_width` when borders are on), so the LEDs are spaced vertically the same way the bars are spaced horizontally. Each LED gets its own `border_width` outline, like a bar; when `bar_spacing` is larger than `border_width` the background shows between neighbouring outlines, otherwise they merge. In LED mode the peak indicator is exactly one segment tall, so `peak_height_ratio` is ignored.
 
-![Nokkvi bars visualizer in LED mode: each bar rendered as a vertical stack of discrete VU-meter segments](../../../assets/visualizer-bars-led.webp)
+![Bars in LED mode over the blue cover of Orbital's Blue Album: each bar is a stack of small blue segments, lighter toward the top, with one near-white segment marking its peak](../../../assets/visualizer-bars-led.webp)
 
 ### Isometric Depth
 [`visualizer.bars.bar_depth_3d`](/reference/config/#bars-mode) (default `0`, off) extrudes each bar with shaded top and side faces for an isometric 3D look. Higher values deepen the extrusion (up to 20 px).
 
-![Nokkvi bars visualizer with isometric 3D depth: bars extruded with shaded top and side faces](../../../assets/visualizer-bars-3d.webp)
+![Bars with Isometric Depth over the same blue cover: each bar is a solid block with a light top and a dark side, and the peaks are small white slabs above them](../../../assets/visualizer-bars-3d.webp)
 
 ---
 
@@ -114,15 +114,15 @@ The `lines` mode renders frequency data as a continuous path (oscilloscope style
 | `gradient` | A blend of horizontal position and amplitude — peaks shift the palette further along, mixing the position and height mappings 50/50. |
 
 ### Glow
-[`visualizer.lines.glow_intensity`](/reference/config/#lines-mode) (default `0.5`, range `0.0`–`1.0`). A neon emissive halo drawn beyond the main stroke — over the dark backdrop it reads as a tube of light. The halo widens (≈3–10 px) with intensity, brightens with overall loudness, and flares on each beat. The dark outline never glows, so it stays crisp. `0` disables it.
+[`visualizer.lines.glow_intensity`](/reference/config/#lines-mode) (default `0.5`, range `0.0`–`1.0`). A neon emissive halo drawn beyond the main stroke — over the dark backdrop it reads as a tube of light. The halo widens (≈3–10 px) with intensity, brightens with overall loudness, and flares on each beat. The dark outline never glows, so it stays crisp. `0` disables it. The glow brightens the fill under the line too, so a thinner fill makes the halo stand out.
 
-![Nokkvi lines visualizer with a bright neon glow halo around the waveform](../../../assets/visualizer-lines-glow.webp)
+![Lines with Glow at 0.9 and a thin fill: a blue line crosses the dark blue cover with a soft halo of light on both sides](../../../assets/visualizer-lines-glow.webp)
 
 ### Fill & Mirror
 - **Fill.** [`visualizer.lines.fill_opacity`](/reference/config/#lines-mode) (default `0.5`) shades the area under the curve with the gradient.
 - **Mirror.** [`visualizer.lines.mirror`](/reference/config/#lines-mode) (default `false`) draws the waveform symmetrically from the centre, oscilloscope-style.
 
-![Nokkvi lines visualizer in mirror mode: the waveform drawn symmetrically from the centre](../../../assets/visualizer-lines-mirror.webp)
+![Lines with Mirror on: the wave has the same shape above and below its middle, filled with see-through blue, and the surfing boat rides its upper edge](../../../assets/visualizer-lines-mirror.webp)
 
 ### Surfing Boat
 
@@ -147,7 +147,7 @@ The same boat also sails the [Harbour](/guides/harbour/#the-artwork-preview) Tra
 
 The `scope` mode draws a circular oscilloscope (a time-domain waveform ring) over the now-playing cover art, or on the small cover of the [Now Playing card](#in-the-now-playing-card). It is cycled after Lines with the `V` hotkey, or set [`visualization_mode = "scope"`](/reference/config/#playback-settings). The ring reuses the Lines [gradient modes](#gradient-modes-1) and [style](#style) options, and adds geometry, tunnel and particle controls of its own.
 
-![Nokkvi's scope visualizer: a glowing circular oscilloscope ring with a drifting particle field, drawn over the now-playing cover art](../../../assets/visualizer-scope.webp)
+![Scope over the blue cover: a glowing blue ring bent by the sound, the tunnel's dark walls falling away inside it with one ring lit white by a kick, and glowing particles drifting outward](../../../assets/visualizer-scope.webp)
 
 ### Ring Geometry
 - **Radius.** [`visualizer.scope.radius`](/reference/config/#scope-mode) (default `0.7`) sets the ring's mean radius as a fraction of the space inside the cover — `0.1` is a tiny inner ring, `0.95` nearly fills the panel.
@@ -200,17 +200,17 @@ Bars and Lines go to one of two spots, depending on the card's shape:
   <TabItem label="Behind the controls">
     A wide card has its cover beside the controls, or no cover of its own when there's little room. Bars and Lines stand behind everything on it, dimmed so the text stays readable.
 
-    ![A wide Now Playing card in the Currents cover's dark purple: dim grey bars stand behind Let It Happen's seek bar, buttons and volume, and the small cover sits in front of them on the right](../../../assets/visualizer-card-behind.webp)
+    ![A wide Now Playing card with One Perfect Sunrise playing: dim blue bars stand behind the seek bar, buttons and volume, and the small cover sits in front of them on the right](../../../assets/visualizer-card-behind.webp)
   </TabItem>
   <TabItem label="Over the card's cover">
     A tall card has its cover above the controls, and they draw on that cover at full strength. Only a tall Now Playing Card pane has that shape. Turn off **Draw Over the Card's Cover** ([`visualizer.card_over_cover`](/reference/config/#general-visualizer)), in the card's right-click menu or under **Settings → Visualizer → Frame**, to put them behind the whole card instead.
 
-    ![Two tall Now Playing cards side by side, each with the Currents cover above the controls: on the left Bars play on the cover, on the right Lines do](../../../assets/visualizer-card-cover.webp)
+    ![Two tall Now Playing cards side by side, each with the blue cover of Orbital's Blue Album above the controls: on the left Bars play on the cover, on the right Lines do, both in the cover's blues](../../../assets/visualizer-card-cover.webp)
   </TabItem>
   <TabItem label="Scope and MilkDrop">
     These two fill the card's small cover, whatever its shape. On a cover under 240 pixels, Scope is only its ring, with no tunnel, echo, particles, glow, Bloom, Beat Reactivity or CRT.
 
-    ![Two tall Now Playing cards side by side: on the left Scope's ring and tunnel over the Currents cover, on the right a MilkDrop preset of glowing frames in the cover's place](../../../assets/visualizer-card-scope-milkdrop.webp)
+    ![Two tall Now Playing cards side by side: on the left Scope's blue ring and tunnel over the cover, on the right a MilkDrop preset of glowing frames in the cover's place](../../../assets/visualizer-card-scope-milkdrop.webp)
   </TabItem>
 </Tabs>
 
@@ -242,7 +242,7 @@ Both carry their own dark body (the water, the rows), so they read over a bright
 - **Boat.** In Lines mode the [surfing boat](#surfing-boat) rides the line above the water.
 - The water mirrors what is on screen, so [Motion Trails](#motion-trails) and [Echo](#echo) show in it too; [Bloom](#bloom-glow) glows across the surface.
 
-![Nokkvi bars visualizer with Reflection on: the bars stand on a waterline and are mirrored in dark, rippling water below](../../../assets/visualizer-reflection.webp)
+![Bars with Reflection on: the blue bars stand on a bright waterline, and dark, rippling water below mirrors them](../../../assets/visualizer-reflection.webp)
 
 ### Horizon
 [`visualizer.bars.horizon`](/reference/config/#bars-mode) / [`visualizer.lines.horizon`](/reference/config/#lines-mode) (default `false`). About the last second and a half of the spectrum recedes behind the live visualizer: a new row every tenth of a second, each one further back sitting higher, shorter and narrower as it heads for a horizon near the top, fading into mist on the way. The newest row sits on the live bars or line.
@@ -254,10 +254,10 @@ Both carry their own dark body (the water, the rows), so they read over a bright
 
 <CardGrid>
   <Card title="Bars">
-    ![Nokkvi bars visualizer with Horizon on: rows of past bars recede in perspective toward a misty horizon behind the live bars](../../../assets/visualizer-horizon.webp)
+    ![Bars with Horizon on: behind the bright blue live bars, rows of dimmer past bars recede toward a misty horizon, with the cover's blue loops rising above it](../../../assets/visualizer-horizon.webp)
   </Card>
   <Card title="Lines">
-    ![Nokkvi lines visualizer with Horizon and Reflection on: misty waves of the past spectrum recede behind the line, mirrored in the water below](../../../assets/visualizer-lines-fjord.webp)
+    ![Lines with Horizon and Reflection on: past waves with lit crests recede behind the live line, the boat rides the line, and dark water below mirrors the scene](../../../assets/visualizer-lines-fjord.webp)
   </Card>
 </CardGrid>
 
@@ -282,7 +282,7 @@ Echo is Milkdrop-style zoom/rotate feedback: the visualizer spirals and tunnels 
 ### CRT / Film
 [`visualizer.crt`](/reference/config/#general-visualizer) (default `0.0`, off) is a retro composite under one master amount: chromatic aberration, scanlines, vignette, film grain, and a beat zoom-punch. It is masked to the visualizer content, so it never tints the rest of the UI.
 
-![Nokkvi visualizer with the CRT / film effect: scanlines, grain, and vignette over the bars](../../../assets/visualizer-crt.webp)
+![Bars with the CRT effect at full strength: fine scanlines run across the blue bars, their edges show faint color fringes, and they darken toward the edges of the picture](../../../assets/visualizer-crt.webp)
 
 ---
 
