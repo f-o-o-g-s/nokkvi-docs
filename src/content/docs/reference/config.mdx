@@ -57,9 +57,9 @@ led_bars = true
 
 The **Default** column in the tables below is what Nokkvi uses for a key that isn't in your `config.toml`. Those values stay the same from one version to the next, so an update never changes the look of a setup you already have.
 
-A new install starts with another value for some keys, and writes those into its `config.toml`. Their descriptions say so: "New installs start with ...". Together they are the look you see on a first start: the [Now Playing card](/guides/library-basics/#the-now-playing-card) as the player, the [Gallery](/guides/layout/#gallery) layout, every library view as a [list](/guides/library-basics/#lists) of one-line rows, one view button instead of tabs, fewer columns, and a few wide 3D bars in the visualizer.
+A new install starts with another value for some keys, and writes those into its `config.toml`. Their descriptions say so: "New installs start with ...". Together they are the look you see on a first start: the [Now Playing card](/guides/library-basics/#the-now-playing-card) as the player, the [Gallery](/guides/layout/#gallery) layout, every library view as a [list](/guides/library-basics/#lists) of one-line rows, one view button instead of tabs, fewer columns, and a few wide 3D bars in the visualizer, without the bloom glow or the beat flash.
 
-Want that look on a setup you already have? For the card alone, right-click the player and pick **Card** under **Player Style**. For all of it, quit Nokkvi, copy your `config.toml` somewhere so you can go back, and put these keys in your `config.toml`, under the `[settings]` and `[visualizer.bars]` you already have. Where one is already there, change it instead of adding it twice:
+Want that look on a setup you already have? For the card alone, right-click the player and pick **Card** under **Player Style**. For all of it, quit Nokkvi, copy your `config.toml` somewhere so you can go back, and put these keys in your `config.toml`, under the `[settings]`, `[visualizer]` and `[visualizer.bars]` you already have. Where one is already there, change it instead of adding it twice:
 
 ```toml
 [settings]
@@ -92,6 +92,9 @@ genres_show_index = false
 playlists_show_index = false
 similar_show_index = false
 
+[visualizer]
+bloom = false
+
 [visualizer.bars]
 bar_width_min = 6.0
 bar_spacing = 5.0
@@ -101,6 +104,7 @@ peak_mode = "fall"
 peak_hold_time = 1000
 peak_height_ratio = 40
 bar_depth_3d = 2.0
+flash_intensity = 0.0
 max_bars = 24
 ```
 
@@ -503,7 +507,7 @@ Nokkvi features a high-performance GPU visualizer with four modes: `bars`, `line
 | `visualizer.card_height_percent` | `0.7` | How tall Bars and Lines are in the Now Playing card (0.1 to 1.0), as a share of the card's cover when they're drawn on it, or of the whole card when they're behind it. Only used with `now_playing_card` placement. |
 | `visualizer.card_over_cover` | `true` | On a Now Playing card with its cover above the controls, draw Bars and Lines on that cover. `false` draws them behind the whole card, dimmed so the text stays readable. A card with its cover beside the controls always draws them behind. |
 | `visualizer.opacity` | `1.0` | Transparency of the visualizer (0.0 to 1.0). |
-| `visualizer.bloom` | `true` | Bloom glow post-processing — bright bars, peak flashes, and the neon line core bleed a soft additive halo. Applies to all modes. |
+| `visualizer.bloom` | `true` | Bloom glow post-processing — bright bars, peak flashes, and the neon line core bleed a soft additive halo. Applies to all modes. New installs start with `false`. |
 | `visualizer.bloom_intensity` | `0.6` | Bloom glow strength (0.0 disables; up to 1.0 for maximum additive glow). |
 | `visualizer.beat_reactivity` | `1.0` | How strongly effects pump on the beat and bass drops (0.0 = static/loudness-only, 1.0 = full punch). Scales the bloom surge, neon glow flare, and bar brightness lift together. |
 | `visualizer.crt` | `0.0` | CRT/film composite post-process — chromatic aberration, scanlines, vignette, grain, and a beat zoom-punch under one master amount (0.0 disables; up to 1.0). |
@@ -530,7 +534,7 @@ Nokkvi features a high-performance GPU visualizer with four modes: `bars`, `line
 | `visualizer.bars.peak_height_ratio` | `35` | Peak indicator height as a percentage of bar width (10 to 100; ignored in LED mode). New installs start with `40`. |
 | `visualizer.bars.peak_fall_speed` | `5` | Peak fall velocity scale (1 = slow, 5 = default, 20 = fast; does not affect `fade` mode). |
 | `visualizer.bars.bar_depth_3d` | `0` | 3D isometric depth in pixels (0.0 disables; up to 20.0). New installs start with `2`. |
-| `visualizer.bars.flash_intensity` | `0.6` | Peak-flash bloom strength for Bars mode (0.0 disables; up to 1.0). Bars bloom toward the peak color on transients/beats. |
+| `visualizer.bars.flash_intensity` | `0.6` | Peak-flash bloom strength for Bars mode (0.0 disables; up to 1.0). Bars bloom toward the peak color on transients/beats. New installs start with `0`. |
 | `visualizer.bars.trails` | `0.0` | Motion trails — bars leave a fading after-image (0.0 disables; 1.0 = long comet trails). |
 | `visualizer.bars.echo` | `0.0` | Milkdrop-style zoom/rotate feedback — the bars spiral and tunnel into themselves, swirling with the bass/beat (0.0 disables; 1.0 = strong persistence). Takes over the display when on. |
 | `visualizer.bars.reflection` | `false` | Stand the bars on a waterline and mirror them in dark, rippling water below it; beats send ripples across. [Learn more &rarr;](/reference/visualizer/#reflection) |

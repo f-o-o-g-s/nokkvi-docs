@@ -708,7 +708,7 @@
     "description": "Milkdrop-style zoom/rotate feedback — the bars spiral and tunnel into themselves, swirling with the bass/beat (0.0 disables; 1.0 = strong persistence). Takes over the display when on."
   },
   "visualizer.bars.flash_intensity": {
-    "description": "Peak-flash bloom strength for Bars mode (0.0 disables; up to 1.0). Bars bloom toward the peak color on transients/beats."
+    "description": "Peak-flash bloom strength for Bars mode (0.0 disables; up to 1.0). Bars bloom toward the peak color on transients/beats. New installs start with `0`."
   },
   "visualizer.bars.gradient_mode": {
     "description": "Color mapping mode. [Learn more &rarr;](/reference/visualizer/#gradient-modes) New installs start with `\"drift\"`."
@@ -762,7 +762,7 @@
     "description": "How strongly effects pump on the beat and bass drops (0.0 = static/loudness-only, 1.0 = full punch). Scales the bloom surge, neon glow flare, and bar brightness lift together."
   },
   "visualizer.bloom": {
-    "description": "Bloom glow post-processing — bright bars, peak flashes, and the neon line core bleed a soft additive halo. Applies to all modes."
+    "description": "Bloom glow post-processing — bright bars, peak flashes, and the neon line core bleed a soft additive halo. Applies to all modes. New installs start with `false`."
   },
   "visualizer.bloom_intensity": {
     "description": "Bloom glow strength (0.0 disables; up to 1.0 for maximum additive glow)."

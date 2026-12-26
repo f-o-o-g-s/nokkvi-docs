@@ -626,6 +626,9 @@ for (const m of persistedSrc.matchAll(/^    same (\w+): [^=\n]+ = (.+),$/gm)) {
 }
 const shippedExprs = { ...persistedDefaults };
 Object.assign(shippedExprs, parseDefaultExprs(extractShippedBlock(viewColumnsSrc, 'impl ViewColumns ')));
+// [visualizer]'s own keys, then those of its bars.
+const shippedVizTop = parseDefaultExprs(extractShippedBlock(vizSrc, 'impl VisualizerConfig '));
+for (const [name, expr] of Object.entries(shippedVizTop)) shippedExprs[`visualizer.${name}`] = expr;
 const shippedBars = parseDefaultExprs(extractShippedBlock(vizSrc, 'impl VisualizerConfig ', 'BarsConfig'));
 for (const [name, expr] of Object.entries(shippedBars)) shippedExprs[`visualizer.bars.${name}`] = expr;
 if (!Object.keys(shippedBars).length || !persistedDefaults.pane_layout) {
