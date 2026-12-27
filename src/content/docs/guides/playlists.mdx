@@ -32,13 +32,13 @@ Three ways:
 
 1. **`+` button — Playlists view header** — drops you straight into a blank [editor](#editing-playlists) where you type the name and add tracks. There's no naming dialog first: the playlist isn't written to the server until your first Save (an empty name blocks it, and a double-click can't mint a duplicate). On a server that supports [smart playlists](/guides/smart-playlists/), the `+` is instead a small menu — **New Playlist** / **New Smart Playlist** / **Import .nsp File**.
 2. **Save the queue** — from the Queue view, press `Ctrl + S`. A dialog prompts for a name and lets you create a new playlist or append to an existing one. `Ctrl + S` is not affected by [Quick Add](#quick-add) — it always opens the dialog so you can name or pick a destination.
-3. **Add to Playlist** — right-click any track, album, or artist in any view → **Add to Playlist**. The dialog can create a new playlist or pick one to append to. With [Quick Add](#quick-add) on and a [default playlist](#default-playlist) set, the dialog is skipped and the songs append straight to the default.
+3. **Add to Playlist** — right-click any track, album, or artist in any view → **Add to Playlist**. The dialog can create a new playlist or pick one to append to. With [Quick Add](#quick-add) on and a [default playlist](#default-playlist) set, the menu also has an entry that adds straight to the default.
 
 The `Ctrl + S` and **Add to Playlist** dialogs each include a **Public** toggle that defaults to on; the `+` editor sets the same flag through its lock button (see below). Public playlists are visible to every Navidrome user; private ones are only visible to you (and admins). Both dialogs offer only *manual* playlists as append targets — [smart playlists](/guides/smart-playlists/) are rule-driven and can't be added to by hand. When you type a name that already exists, the dialog says so (*A playlist named "…" already exists*) but doesn't stop you — duplicate names are allowed.
 
 ## Default playlist
 
-A "pinned" playlist that [Quick Add](#quick-add) appends to. On its own, marking a default just remembers your choice and lights up the pin chip — it doesn't change any other behavior. Combined with Quick Add, it becomes a one-keystroke append target from any view.
+A "pinned" playlist that [Quick Add](#quick-add) appends to. On its own, marking a default just remembers your choice and lights up the pin chip — it doesn't change any other behavior. Combined with Quick Add, it's one click away in the right-click menus.
 
 ### Setting the default
 
@@ -68,19 +68,28 @@ A toast confirms the change in either direction.
 
 ### Where it lives
 
+Nokkvi remembers the playlist itself, not just its name. Rename it, here or in another app, and the chip, the menus and Settings show the new name once your playlists load again.
+
 Unlike most preferences, the default playlist is stored in Nokkvi's state database (`~/.local/state/nokkvi/app.redb`), not in `config.toml`. It sits alongside other fast-changing state like volume so switching defaults doesn't rewrite the config file. The two related toggles — `quick_add_to_playlist` and `queue_show_default_playlist` — *are* in `config.toml`.
 
 ## Quick add
 
-`quick_add_to_playlist` (Settings → Playback → **Quick Add to Playlist**) makes the right-click **Add to Playlist** action skip its dialog. With it on and a default set, songs append straight to the default and a toast confirms how many were added. With it off, or with no default configured, the dialog opens as usual.
+`quick_add_to_playlist` (Settings → Playback → **Quick Add to Playlist**) puts your default playlist in the right-click menus. With it on and a default set, every menu that has **Add to Playlist** shows two entries:
 
-This is the *only* feature the default playlist enables. Setting a default with Quick Add off is harmless — the chip just remembers your choice for later.
+- **Add to "Road Trip"** (your default's name, shortened if it's long) adds the songs right away. It only asks when some of them are [already there](#songs-the-playlist-already-has). A toast confirms how many were added.
+- **Add to Playlist…** opens the dialog, to pick another playlist or create one.
+
+With Quick Add off, or with no default set, there's only **Add to Playlist**, which opens the dialog.
+
+**Create Playlist from All Found**, in the right-click menu of [Similar and Top Songs results](/guides/queue/#similar-songs-and-top-songs), always opens the dialog.
+
+Quick Add is the *only* feature the default playlist enables. Setting a default with Quick Add off is harmless — the chip just remembers your choice for later.
 
 <Aside type="note" title="Quick Add needs both pieces">
-  Turning on Quick Add without a default does nothing — the dialog still opens. Set a default first, then enable Quick Add.
+  Turning on Quick Add without a default does nothing: the menus stay as they are. Set a default too, in either order.
 </Aside>
 
-To send something to a different playlist for once, toggle Quick Add off, do the add through the dialog, then toggle it back on. The default itself doesn't change.
+If the default was deleted, or is a [smart playlist](/guides/smart-playlists/), Nokkvi says so and opens the dialog instead.
 
 See [Configuration → Playlists](/reference/config/#playlists) for the underlying TOML keys.
 

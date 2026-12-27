@@ -459,7 +459,7 @@
     "description": "Sort mode for the Queue view (last applied; manual reorder works from any mode)."
   },
   "quick_add_to_playlist": {
-    "description": "Skip the \"Add to Playlist\" dialog and add directly to a remembered default playlist."
+    "description": "Offer the default playlist by name in right-click menus, above **Add to Playlist…**: one click adds to it without opening the dialog. Needs a default playlist. See [Quick add](/guides/playlists/#quick-add)."
   },
   "radio_now_playing_enabled": {
     "description": "Send a live now-playing update to ListenBrainz and Last.fm each time the radio track changes, refreshed every 30 seconds. No effect unless `radio_scrobbling_enabled` is on."
