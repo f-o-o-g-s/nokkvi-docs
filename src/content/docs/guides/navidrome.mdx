@@ -17,8 +17,8 @@ When you first launch Nokkvi, you'll be greeted with a login screen.
 2. **Username**: Your Navidrome username.
 3. **Password**: Your Navidrome password.
 
-<Aside type="note" title="Server version and smart playlists">
-  Most of Nokkvi works against any recent Navidrome. The one feature with a hard version gate is [smart playlists](/guides/smart-playlists/), which needs **Navidrome 0.61+** — on older servers those controls simply don't appear. A few advanced rule fields need 0.62, 0.63, or 0.64 — and 0.64 also unlocks a per-playlist refresh delay. Nokkvi flags any rule your server is too old to evaluate. See the [version floors](/reference/smart-playlist-rules/#navidrome-version-floors) for the details.
+<Aside type="note" title="Server version">
+  Most of Nokkvi works against any recent Navidrome. Two things have a hard version gate. [Smart playlists](/guides/smart-playlists/) need **Navidrome 0.61+**: on older servers those controls simply don't appear. [History](/guides/history/) and [Stats](/guides/stats/) need the play log of **Navidrome 0.64+**, unless they show your [ListenBrainz](/guides/history/#plays-from-listenbrainz) plays. A few advanced rule fields need 0.62, 0.63, 0.64, or 0.66 — and 0.64 also unlocks a per-playlist refresh delay. Nokkvi flags any rule your server is too old to evaluate. See the [version floors](/reference/smart-playlist-rules/#navidrome-version-floors) for the details.
 </Aside>
 
 ## Persistent Sessions
@@ -28,15 +28,15 @@ You type your password once. Nokkvi signs in with it and keeps a session instead
 What's saved, and where:
 
 - **`config.toml`**: the server URL and username of the account in use. A launch resumes that account's saved session; change either value to an account Nokkvi has no session for and you'll get the login screen.
-- **`app.redb`** (`~/.local/state/nokkvi/`): the list of [saved accounts](#saved-accounts) and one session for each. That's a JWT for Navidrome's own API (browsing, playlists) plus a second credential for the Subsonic API, which streaming, artwork, ratings and scrobbles go through.
+- **`app.redb`** (`~/.local/state/nokkvi/`): the list of [saved accounts](#saved-accounts) and one session for each. That's a JWT for Navidrome's own API (browsing, playlists) plus a second credential for the Subsonic API, which streaming, artwork, ratings and scrobbles go through. Each account's [listening record](/guides/stats/#heard-in-nokkvi) is in there too.
 
 Each time Nokkvi uses Navidrome's own API, Navidrome hands back a fresh JWT. Nokkvi keeps using the newest one and saves a fresh copy before the saved one gets close to running out, so a session you keep using doesn't expire. To use another server or user, see [Saved accounts](#saved-accounts) below.
 
 ### The Subsonic credential
 
-On today's Navidrome releases (up to 0.64.x) the Subsonic credential is the token and salt pair that Navidrome returns at login. That pair only works because Navidrome keeps your password stored in a form it can decrypt.
+Before Navidrome 0.65, the Subsonic credential is the token and salt pair that Navidrome returns at login. That pair only works because Navidrome keeps your password stored in a form it can decrypt.
 
-Navidrome's development version adds OpenSubsonic API keys as an alternative. They aren't in a release yet, but Nokkvi already supports them. On a server that offers API keys, Nokkvi:
+Navidrome 0.65 added OpenSubsonic API keys as an alternative. On a server that offers them, Nokkvi:
 
 - creates its own key and registers it on a player named **nokkvi (*your computer's name*)** in Navidrome, then uses that key instead of the token pair;
 - puts a fresh key on that player at every password login, which retires the old one;
@@ -86,7 +86,7 @@ If you switch between servers less often than every two days, raise `SessionTime
 ### Adding and removing
 
 - **Add**: pick **Add account…** at the bottom of the switcher. Your current session is kept, and an empty login form opens. Logging in from the login screen with a new server or username adds it too.
-- **Remove**: click the **X** on an account's row (in the switcher or on the login screen) and confirm. That forgets the account's saved session on this computer. Its queue is kept, so adding the account again brings the queue back. The account in use can't be removed: log out of it first.
+- **Remove**: click the **X** on an account's row (in the switcher or on the login screen) and confirm. That forgets the account's saved session on this computer. It also deletes the account's [listening record](/guides/stats/#heard-in-nokkvi). Its queue is kept, so adding the account again brings the queue back. The account in use can't be removed: log out of it first.
 - **Logout** (Settings → General → Account) ends the current account's session and, on servers with API keys, removes Nokkvi's key from the server. The account stays on the list as **password needed**.
 
 Removing an account does not remove Nokkvi's API key for it from the server. To take the key off as well, log out of that account before removing it, or delete its **nokkvi (…)** player under **Players & API keys** in Navidrome's web UI.
@@ -121,6 +121,8 @@ When that point is reached, Nokkvi tells Navidrome once, and Navidrome trusts it
   The 4-minute arm is fixed and independent of `scrobble_threshold`. Set the threshold to `0.90` and a 20-minute mix still scrobbles after 4 minutes of listening — not 18. The threshold only governs tracks short enough that its percentage is reached before the 4-minute mark.
 </Aside>
 
+Navidrome also logs each play with its time, and from 0.64 on Nokkvi can read that log. [History](/guides/history/) lists the plays and [Stats](/guides/stats/) adds them up.
+
 Each lap of a song on Repeat One counts as a play of its own, and so does a song played again from its start (its row clicked again, or Stop then Play).
 
 To get Last.fm API credentials, create an API account at [last.fm/api](https://www.last.fm/api/account/create). For ListenBrainz, generate a token from your [profile settings](https://listenbrainz.org/profile/).
@@ -148,6 +150,7 @@ While it's on, nothing you play is reported anywhere:
 - no now-playing updates to Navidrome
 - no [radio scrobbles](/guides/radio/#scrobbling)
 - no [Discord status](/guides/discord/)
+- nothing in [History](/guides/history/), and nothing in the [listening record](/guides/stats/#heard-in-nokkvi) nokkvi keeps on this PC
 - no rating reminders and no [song change notifications](/guides/notifications/)
 
 A few details:

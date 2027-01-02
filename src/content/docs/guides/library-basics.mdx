@@ -7,7 +7,7 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The Albums, Artists, Songs, Genres, Playlists, and Radio views share a common interaction model. This page documents the conventions once so the per-view guides only have to cover what's unique to each. The [lists](#lists) and the [player](#player) are here too.
+The Albums, Artists, Songs, Genres, Playlists, Radio, and [History](/guides/history/) views share a common interaction model. This page documents the conventions once so the per-view guides only have to cover what's unique to each. The [lists](#lists) and the [player](#player) are here too.
 
 For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Shortcuts](/reference/hotkeys/).
 
@@ -25,7 +25,7 @@ For an exhaustive list of every shortcut and how to rebind it, see [Keyboard Sho
 
 **With the mouse**, click a row to highlight it, and click it again for what `Enter` does, which is usually to play it. The keys act on the highlighted row.
 
-**Center on Playing.** When the playing track is already visible in the current results, `Shift + C` just centers it and leaves your search query alone. When it isn't visible, the search clears and the library pages forward until the track appears, then centers it. In the Queue and Radio the search stays, and nothing moves if it hides what's playing. There's also a Center on Playing button in the view header — hidden in the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) side panel (`Ctrl + E`) where the narrower 45% pane reclaims the space for sort, refresh, columns, and search; the keyboard shortcut still works there.
+**Center on Playing.** When the playing track is already visible in the current results, `Shift + C` just centers it and leaves your search query alone. When it isn't visible, the search clears and the library pages forward until the track appears, then centers it. In the Queue, Radio and History the search stays, and nothing moves if it hides what's playing. There's also a Center on Playing button in the view header — hidden in the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) side panel (`Ctrl + E`) where the narrower 45% pane reclaims the space for sort, refresh, columns, and search; the keyboard shortcut still works there.
 
 ## Navigation tabs
 
@@ -38,7 +38,7 @@ With the tabs showing, drag one, Harbour included, along the top bar or the side
 ![Dragging the Genres tab to the left on the top bar: Artists and Songs have stepped aside to make room](../../../assets/nav-tab-drag.webp)
 
 - A tab opens when you release the mouse button, so a drag never switches views. Press `Escape` while dragging to put the tab back.
-- The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7` open the first to seventh tab instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. Harbour isn't counted and stays on `8`. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
+- The number keys (`1`, `2`, `3`, …) stay with their views, wherever the tabs sit. Turn on **Settings → Interface → Number Keys Follow Tab Order** to make `1` to `7`, then `9` and `0`, open the tabs in the order shown instead. A tab you rebound to any other key keeps that key, and a number bound to something other than a tab keeps it. Harbour isn't counted and stays on `8`. In the config file it is [`number_keys_follow_tab_order`](/reference/config/#interface-settings).
 - The menu button, Settings and the playlist editor's tab stay where they are, and so do the Library Browser's tabs.
 - **Settings → Interface → Reset Tab Order** restores the original order, with Harbour last. In the config file it is [`nav_tab_order`](/reference/config/#interface-settings).
 - A [Navigation pane](/guides/layout/#panels) shows the same tabs in the same order, and dragging there moves them on the bars too.
@@ -116,7 +116,7 @@ A view draws its rows as a **list** or as [slots](#the-slot-list). A list has ro
 There are two ways to switch a view:
 
 - The **layout button** in its toolbar, just left of the columns button. It goes back and forth between Slots and List and shows an icon for the one you're in.
-- **Settings → Interface → Show as a List** has a badge for every view: Albums, Artists, Songs, Genres, Playlists, Similar, Radios and the Playlist Editor. The lit ones are lists. The playlist editor has no button of its own, and the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) has none with the Full toolbar, so switch those here.
+- **Settings → Interface → Show as a List** has a badge for every view: Albums, Artists, Songs, Genres, Playlists, Similar, Radios, History and the Playlist Editor. The lit ones are lists. [Stats](/guides/stats/) is always a scrolling page. The playlist editor has no button of its own, and the [Library Browser](/guides/queue/#library-browser-and-drag-and-drop) has none with the Full toolbar, so switch those here.
 
 In the config file it's [`library_lists`](/reference/config/#interface-settings).
 
@@ -134,7 +134,7 @@ In a narrow list, columns drop out so the names keep their room, with one line o
 
 ### Moving around
 
-The mouse wheel, a touchpad and the scrollbar move the list and leave the highlighted row where it is, so you can look around without losing your place. `Up` / `Down`, or `Backspace` / `Tab`, move the highlight and bring it back into view, and `Shift + C` centers what's playing (not in Playlists or the playlist editor).
+The mouse wheel, a touchpad and the scrollbar move the list and leave the highlighted row where it is, so you can look around without losing your place. `Up` / `Down`, or `Backspace` / `Tab`, move the highlight and bring it back into view, and `Shift + C` centers what's playing (not in Playlists, Stats or the playlist editor).
 
 Albums, Artists and Songs are as long as your whole library from the start, so you can drag the scrollbar straight to the end. Rows that are still on their way show their number until they arrive.
 
@@ -353,7 +353,7 @@ You don't need Settings to change any of this. The player's right-click menu has
 
 `/` focuses the search bar; `Escape` unfocuses it — the query text and filtered results stay. To actually clear a search, use the X button in the search bar, or switch view / change sort.
 
-Search is case-insensitive in every view. The fields each view's search hits vary — see the per-view page when in doubt. Each view searches its own primary field server-side: Albums by album name, Artists by artist name, Songs by track title, Genres by genre name, Playlists by name. The Queue and Radio are the exceptions — they filter client-side: the Queue across title, artist, album, and genre, and Radio across station name and stream URL. So, for example, typing an artist or album name into the Songs view matches song titles only; it won't surface that artist's or album's tracks.
+Search is case-insensitive in every view. The fields each view's search hits vary — see the per-view page when in doubt. Each view searches its own primary field server-side: Albums by album name, Artists by artist name, Songs by track title, Genres by genre name, Playlists by name. The Queue, Radio and History are the exceptions — they filter client-side: the Queue across title, artist, album, and genre, Radio across station name and stream URL, and History across title, artist and album. Stats has no search. So, for example, typing an artist or album name into the Songs view matches song titles only; it won't surface that artist's or album's tracks.
 
 ### Compact toolbar
 
@@ -377,13 +377,13 @@ The Full bar has one more way to save room: **Auto-hide Toolbar** (off by defaul
 
 `Left` and `Right` on their own seek in the playing track — see [Seek Backward / Seek Forward](/reference/hotkeys/#playback).
 
-Each view exposes its own set of sort modes — see the per-view guide. The dynamic column on the right side of the row often adapts to the current sort (e.g. showing release year, play count, or genre).
+Each view except History and Stats has its own set of sort modes — see the per-view guide. The dynamic column on the right side of the row often adapts to the current sort (e.g. showing release year, play count, or genre).
 
 On the Compact toolbar the sort name is only as wide as its label, right against the direction arrow, and its menu is still wide enough for every mode. On the Full toolbar the sort picker sizes itself to its widest option, so views with short sort lists (Radio's single Name, narrower picker sets) reclaim the spare space for the search field and the item count. The opened dropdown still spans the trigger so every option stays readable.
 
 ## Roulette
 
-Every library view's sort dropdown has a **Roulette** entry at the end, and `Ctrl + R` triggers the same spin from the keyboard. Picking it sets the list cruising like a slot-machine wheel — the viewport scrolls at a constant rate and keeps cycling indefinitely, with the Tab navigation SFX firing in time with the visible clicks. The wheel runs until you press `Enter`, which rolls the landing item and arms the decel walk: the click cadence audibly slows from cruise speed down to a final ~1 Hz slot-machine click over a few seconds, then the wheel plays whatever it landed on. Pressing Enter is what "throws" the wheel — the landing target isn't committed until that moment.
+Every library view's sort dropdown has a **Roulette** entry at the end (History and Stats have no sorting, so no Roulette either), and `Ctrl + R` triggers the same spin from the keyboard. Picking it sets the list cruising like a slot-machine wheel — the viewport scrolls at a constant rate and keeps cycling indefinitely, with the Tab navigation SFX firing in time with the visible clicks. The wheel runs until you press `Enter`, which rolls the landing item and arms the decel walk: the click cadence audibly slows from cruise speed down to a final ~1 Hz slot-machine click over a few seconds, then the wheel plays whatever it landed on. Pressing Enter is what "throws" the wheel — the landing target isn't committed until that moment.
 
 The decel ends in one of three fake-out shapes, picked randomly per spin: a clean settle (most common, lets the decel curve speak for itself), an overshoot bounce (one keyframe past the target, then back), or a false-settle two-step (a brief pause on target, an overshoot, then the real settle).
 
@@ -406,7 +406,7 @@ When a selection is active, **Enter** plays everything selected and **Shift + A*
 
 ### Optional checkbox column
 
-The columns button in each list view's toolbar has a **Select** toggle that adds a leading checkbox column plus a tri-state header checkbox. The row checkboxes mirror the same selection set as `Ctrl + Click` / `Shift + Click`, and the header toggles between *select all*, *clear*, and *partial* depending on the current state. Available on Albums, Artists, Genres, Playlists, Queue, Songs, and the Similar tab in the Library Browser. Radio doesn't expose it.
+The columns button in each list view's toolbar has a **Select** toggle that adds a leading checkbox column plus a tri-state header checkbox. The row checkboxes mirror the same selection set as `Ctrl + Click` / `Shift + Click`, and the header toggles between *select all*, *clear*, and *partial* depending on the current state. Available on Albums, Artists, Genres, Playlists, Queue, Songs, History, and the Similar tab in the Library Browser. Radio doesn't expose it.
 
 ## Stars and ratings
 
@@ -434,7 +434,8 @@ Right-click menus are grouped by dividers in one order everywhere: what plays no
 | **Instant Mix** | Replace the queue with songs like the item (or selection) and play them. See [Instant Mix](#instant-mix) |
 | **Add to Queue** | Append the focused item (or selection) to the queue |
 | **Add to Playlist** | Open a dialog to append to an existing playlist or create a new one. With [Quick Add](/guides/playlists/#quick-add) on, an entry above it adds straight to your default playlist |
-| **Add to Mix** | Drop the focused item (or selection) into the [Trawl](/guides/trawl/) crate as a seed. Available on Albums, Artists, Songs, Genres, Playlists, the Similar tab, and the Queue |
+| **Add to Mix** | Drop the focused item (or selection) into the [Trawl](/guides/trawl/) crate as a seed. Available on Albums, Artists, Songs, Genres, Playlists, History, Stats, the Similar tab, and the Queue |
+| **Show Plays** | Open [History](/guides/history/#show-plays) with the plays of that song alone. On song rows, the Queue, the Similar tab and the playing song's menu, with Navidrome 0.64 or newer. Artists in [Stats](/guides/stats/) have it too, for all their songs |
 | **Get Info** | Open a modal with full metadata. `Shift + I` is the keyboard equivalent |
 | **Similar Artists** | Open a popup of artists like the item's artist, from ListenBrainz and Deezer, including ones you don't have. On album, song and artist rows, the Queue and the Similar tab included. `Shift + R` is the keyboard equivalent. See [Similar artists](/guides/artists/#similar-artists) |
 | **Show in File Manager** | Open the OS file manager at the item's folder |

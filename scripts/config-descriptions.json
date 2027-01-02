@@ -108,7 +108,7 @@
     "description": "Autoplay: when at most one song is left after the playing one, add 10 songs like the last ones played so the music keeps going. Waits while Repeat is on; turning it off removes the songs it added that haven't played yet. It leaves out songs rated at or under the `skip_low_rated` cut (1 star by default). See [Autoplay](/guides/queue/#autoplay)."
   },
   "bit_perfect": {
-    "description": "Bit-perfect output mode for the Linux/PipeWire backend. Options: `off` (standard 48 kHz DSP path — EQ, software volume, and crossfade all apply), `strict` (untouched samples to the DAC at each track's native rate, hard-cut between every track), `relaxed` (untouched bodies, but crossfades adjacent tracks that share a sample rate and channel count using `crossfade_duration_secs` — only that few-second blend isn't bit-perfect). Strict and Relaxed bypass the EQ, software volume, limiter, and ReplayGain/AGC (volume moves to the PipeWire node) and switch off `crossfade_enabled`. Needs PipeWire rate-switching (`allowed-rates`) configured. See the [Audio guide](/guides/audio/#bit-perfect-output)."
+    "description": "Bit-perfect output mode for the Linux/PipeWire backend. Options: `off` (standard 48 kHz DSP path — EQ, software volume, and crossfade all apply), `strict` (untouched samples to the DAC at each track's native rate, hard-cut between every track), `relaxed` (untouched bodies, but crossfades adjacent tracks that share a sample rate and channel count using `crossfade_duration_secs` — only that few-second blend isn't bit-perfect). Songs with more than two channels are mixed down to stereo in every mode, and count as stereo here. Strict and Relaxed bypass the EQ, software volume, limiter, and ReplayGain/AGC (volume moves to the PipeWire node) and switch off `crossfade_enabled`. Needs PipeWire rate-switching (`allowed-rates`) configured. See the [Audio guide](/guides/audio/#bit-perfect-output)."
   },
   "close_to_tray": {
     "description": "When `show_tray_icon` is on, the window's close button hides Nokkvi into the tray instead of quitting. Ignored when the tray icon is disabled. The app menu's **Close to Tray** works either way while the tray icon is on."
@@ -230,17 +230,56 @@
   "harbour_expandable_shelves": {
     "description": "Harbour shelves open to browse their picks instead of playing in one press. See [Harbour](/guides/harbour/)."
   },
+  "history_list_columns": {
+    "description": "The columns History shows as a [list](/guides/library-basics/#lists), by name: `select`, `time`, `thumbnail`, `stars`, `artist`, `album`, `genre`, `duration`, `plays`, `love`. Its slots have the `history_show_*` keys. An empty list shows the names alone. New installs start with `[\"time\", \"thumbnail\", \"artist\", \"duration\", \"love\"]`."
+  },
+  "history_show_album": {
+    "description": "Show the album column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_duration": {
+    "description": "Show the duration column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_genre": {
+    "description": "Show the genre column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_love": {
+    "description": "Show the loved/heart column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_plays": {
+    "description": "Show the play count column in the history view's slots: how often the server's log has the song. Not offered with `history_source = \"listenbrainz\"`. For its list, see `history_list_columns`."
+  },
+  "history_show_runs": {
+    "description": "Show three or more plays of one album in a row as one row that opens, in the History view, slots and list alike. Also **Albums Played in a Row** in the History's columns menu. See [Albums in a row](/guides/history/#albums-in-a-row)."
+  },
+  "history_show_select": {
+    "description": "Show the multi-select checkbox column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_stars": {
+    "description": "Show the star rating column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_thumbnail": {
+    "description": "Show the thumbnail column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_show_time": {
+    "description": "Show the time played column in the history view's slots. For its list, see `history_list_columns`."
+  },
+  "history_source": {
+    "description": "Whose plays History and Stats show. Options: `server` (your Navidrome server's log), `listenbrainz` (your listens on ListenBrainz; needs the `listenbrainz_token` of the `[radio_scrobble]` table, and without one the server's log shows). Also **Plays From** in the menus of both views. See [Plays from ListenBrainz](/guides/history/#plays-from-listenbrainz)."
+  },
   "horizontal_volume": {
     "description": "Lay the volume sliders of the bar and the mini player flat instead of standing them up. The Now Playing card's slider always lies flat."
   },
   "icon_set": {
     "description": "Which icon family the UI renders its glyphs from. Options: `phosphor` (default — Phosphor glyphs at Regular weight, with the transport and rating glyphs forced to Fill so the play button and stars stay solid), `lucide` (the original thin stroked outlines the app first shipped)."
   },
+  "keep_listening_time": {
+    "description": "Keep Listening Time: remember how long each song and station played and whether you skipped it, for [Heard in nokkvi](/guides/stats/#heard-in-nokkvi) in Stats. Stays on this PC and works with scrobbling off. `false` keeps nothing new and deletes nothing. What plays in [Private Mode](/guides/navidrome/#private-mode) is never kept."
+  },
   "layout_rules": {
     "description": "Saved layouts the window's size switches to, one `\"<conditions>: <name>\"` string each, such as `\"w<=900: Narrow\"`. Conditions: `w` or `h` with `<=`, `<`, `>=` or `>` and a size in pixels, `portrait`, `landscape`, joined with `&`. The first rule that holds wins. See [Layout rules](/guides/layout/#layout-rules)."
   },
   "library_lists": {
-    "description": "The views drawn as a freely scrolling list instead of slots. A list of names: `albums`, `artists`, `songs`, `genres`, `playlists`, `similar`, `radios`, `playlist_editor`. Set from **Settings → Interface → Show as a List**, or with the layout button in a view's toolbar. The Queue has `queue_layout`. See [Lists](/guides/library-basics/#lists). New installs start with `[\"albums\", \"artists\", \"songs\", \"genres\", \"playlists\", \"similar\", \"radios\", \"playlist_editor\"]`, every view."
+    "description": "The views drawn as a freely scrolling list instead of slots. A list of names: `albums`, `artists`, `songs`, `genres`, `playlists`, `similar`, `radios`, `history`, `playlist_editor`. Set from **Settings → Interface → Show as a List**, or with the layout button in a view's toolbar. The Queue has `queue_layout`. See [Lists](/guides/library-basics/#lists). New installs start with `[\"albums\", \"artists\", \"songs\", \"genres\", \"playlists\", \"similar\", \"radios\", \"history\", \"playlist_editor\"]`, every view."
   },
   "library_page_size": {
     "description": "How many items to fetch per request. Options: `small` (100), `default` (500), `large` (1000), `massive` (5000)."
@@ -267,7 +306,7 @@
     "description": "Where lyric lines sit on the Queue cover and in Theater Mode. Options: `left` (every line starts at the left edge), `center` (each line centered), `right` (every line ends at the right edge). Each row of a wrapped line follows the setting, and so does the \"No lyrics for this track\" note."
   },
   "lyrics_backdrop_blur": {
-    "description": "Frost the cover art while lyrics display. Options: `off` (the cover stays sharp under the lyrics), `light` (a gentle soften — detail stays readable), `medium` (a true frosted-glass read — shapes survive, detail goes), `heavy` (melts the cover to a color wash). Blurred once per track and cached, never per frame."
+    "description": "Frost the cover art while lyrics display. Options: `off` (the cover stays sharp under the lyrics), `light` (a gentle soften — detail stays readable), `medium` (a true frosted-glass read — shapes survive, detail goes), `heavy` (melts the cover to a color wash). Blurred once per track and cached, never per frame. Not while the lyrics stand beside the cover in Theater Mode, where it stays sharp."
   },
   "lyrics_enabled": {
     "description": "Lyrics over the Queue cover art and in Theater Mode. `false` (Off): no lyrics, nothing looked up. `true` (On): lyrics for every song, or a \"No lyrics for this track\" note; synced lyrics follow the track line by line, plain lyrics drift with playback and scroll with the mouse wheel. `\"auto\"`: lyrics only for songs that have them; every song played while the Queue or Theater Mode is open is looked up, and the `L` hotkey or the player-bar button hides or shows them for the playing song only. See the [Lyrics guide](/guides/lyrics/)."
@@ -312,7 +351,7 @@
     "description": "One Strip: the top bar's tabs and the toolbar (sort, search, count) of the list under them share one line, and the list gets the room. Needs `nav_layout = \"top\"` and `toolbar_style = \"compact\"`. Two strips stay where no list sits right under the tabs: `track_info_display` set to `top_bar` or `top_bar_under`, a cover above the list (`always_vertical_*`, or `auto` in a tall, narrow window), anything but the main view's pane right under the tabs (a top bar across several panes side by side, a pinned view or a cover pane on top), and the layout editor. On the line the search rests as a magnifier and opens when you click it or press `/`. Where the line is short the tabs turn to icons and the toolbar's buttons fold into a ⋮ menu. A very short line drops the library picker, which comes back as the window widens. `false`: always two strips. Set from **Settings → Interface → Navigation → One Strip**, shown with Navigation Layout Top and the Compact toolbar. See [One Strip](/guides/library-basics/#one-strip)."
   },
   "nav_tab_order": {
-    "description": "The order of the tabs in the top bar, the sidebar, a Navigation pane and the Single View Button's menu, set by dragging a tab. Keys: `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radio`, plus `harbour`, which is left out while Harbour is last. Unknown keys are dropped and missing tabs go last; empty is the built-in order. See [Navigation tabs](/guides/library-basics/#navigation-tabs)."
+    "description": "The order of the tabs in the top bar, the sidebar, a Navigation pane and the Single View Button's menu, set by dragging a tab. Keys: `queue`, `albums`, `artists`, `songs`, `genres`, `playlists`, `radio`, `history`, `stats`, plus `harbour`, which is left out while Harbour is last. Unknown keys are dropped and missing tabs go last; empty is the built-in order. See [Navigation tabs](/guides/library-basics/#navigation-tabs)."
   },
   "nav_view_button": {
     "description": "Single View Button: One Strip's line shows one button with the current view's name (only its icon with `nav_display_mode = \"icons_only\"`) in place of the tabs. Click it for a menu of the views, Harbour included. The shorter line leaves more room for the toolbar's buttons. Only acts while the tabs and a list's toolbar share a line (`nav_one_strip`). Set from **Settings → Interface → Navigation → Single View Button**, shown under One Strip while that is on. See [Single View Button](/guides/library-basics/#single-view-button). New installs start with `true`."
@@ -321,7 +360,7 @@
     "description": "AGC target level (linear amplitude, not LUFS). Options: `quiet` (0.6), `normal` (1.0), `loud` (1.4). Applies only when `volume_normalization_mode = \"agc\"`."
   },
   "number_keys_follow_tab_order": {
-    "description": "`1` to `7` open the tab in that place of the order shown instead of a fixed view. Harbour isn't counted and keeps its own key. A number bound to something other than a tab keeps it, and a tab on any other key keeps that key."
+    "description": "`1` to `7`, then `9` and `0`, open the tab in that place of the order shown instead of a fixed view. Harbour isn't counted and keeps its own key. A number bound to something other than a tab keeps it, and a tab on any other key keeps that key."
   },
   "opacity_gradient": {
     "description": "Apply a subtle opacity fade to items that are not in the center of the list."
@@ -576,7 +615,7 @@
     "description": "Show a desktop notification with the cover when a new song starts. Options: `off`, `when_unfocused` (only while another window has the focus, or nokkvi is closed to the tray), `always`. Never in Private Mode. See [Song change notification](/guides/notifications/#song-change-notification)."
   },
   "songs_artwork_overlay": {
-    "description": "Show a text overlay on the large artwork column in the Songs view."
+    "description": "Show a text overlay on the large artwork column in the Songs, History and Stats views."
   },
   "songs_ascending": {
     "description": "Ascending order in the Songs view."
@@ -621,7 +660,10 @@
     "description": "Clicking an item highlights it in place; the list does not auto-scroll on playback changes."
   },
   "start_view": {
-    "description": "The view to show on startup. Options: `Queue`, `Albums`, `Artists`, `Songs`, `Genres`, `Playlists`, `Harbour`. Any unrecognized value (e.g. `Radios`, `Settings`) falls back to `Queue`."
+    "description": "The view to show on startup. Options: `Queue`, `Albums`, `Artists`, `Songs`, `Genres`, `Playlists`, `History`, `Stats`, `Harbour`. Any unrecognized value (e.g. `Radios`, `Settings`) falls back to `Queue`."
+  },
+  "stats_period": {
+    "description": "The kind of period Stats opens on. Options: `week`, `month`, `year`, `all_time`. Written when you pick one in the view's period bar. See [Stats](/guides/stats/#picking-a-period)."
   },
   "stream_format": {
     "description": "What queue songs stream as. Options: `original` (every song streams as its own file), `opus`, `mp3` (the server sends a smaller copy, capped at `stream_max_bitrate`, of lossless songs above the cap and of compressed songs more than a quarter above it). Under `opus` or `mp3`, formats nokkvi can't decode itself (APE, WavPack, DSD and the like) always get a copy, and songs with more than two channels always get an MP3 copy. A smaller copy never shows BIT-PERFECT, and MP3 can add a short gap between songs that run together. Applies from the next song. If your server's player settings for nokkvi force a format or bitrate, they win over this, and Settings → Playback → Streaming Quality says so. See the [Audio guide](/guides/audio/#streaming-quality)."
@@ -660,7 +702,10 @@
     "description": "How Theater Mode shows the player. Options: `auto_hide` (slides away 2.5 seconds after the last mouse or key activity, back on any movement), `always_shown`, `always_hidden` (hotkeys still work)."
   },
   "theater_cover_fit": {
-    "description": "How Theater Mode sizes the cover. Options: `native` (its own shape, with the backdrop beside it, which `cover_extend_edges` fills with the cover's stretched edges), `crop` (fills the window and cuts off what doesn't fit), `stretch` (fills it edge to edge). Separate from `artwork_column_mode` and `cover_pane_fit`. Also in Theater Mode's right-click menu. With the cover hidden in Theater Mode (`artwork_cover`) the panel always fills the window."
+    "description": "How Theater Mode sizes the cover. Options: `native` (its own shape, with the backdrop beside it, which `cover_extend_edges` fills with the cover's stretched edges), `crop` (fills the window and cuts off what doesn't fit), `stretch` (fills it edge to edge). Separate from `artwork_column_mode` and `cover_pane_fit`. Also in Theater Mode's right-click menu. With the cover hidden in Theater Mode (`artwork_cover`) the panel always fills the window. While lyrics stand beside it (`theater_lyrics`) the cover is always a square."
+  },
+  "theater_lyrics": {
+    "description": "Where Theater Mode puts a song's lyrics. Options: `beside_cover` (the cover moves to the left and the words stand on the right, over a slow light in the cover's colors; MilkDrop fills the window behind both), `on_cover` (the cover keeps the whole window with the words on it, as it always does in a window too small or too narrow for the two, or with the cover hidden). Also in Theater Mode's right-click menu, while lyrics are on and the cover isn't hidden. See the [Theater Mode guide](/guides/theater-mode/#lyrics)."
   },
   "theater_window_fullscreen": {
     "description": "When `true`, entering Theater Mode also makes the window fullscreen and leaving restores the previous window mode. When `false`, only the layout changes."

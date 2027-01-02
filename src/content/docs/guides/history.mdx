@@ -1,0 +1,95 @@
+---
+title: History
+description: Every play your Navidrome server logged, newest first, with a calendar, search, and the plays of a single song.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The History view lists every play your Navidrome server has logged for your account, newest first, under a heading for each day. Plays of songs that are no longer in your library aren't listed. Open it with `9` or its tab. New plays show up by themselves, including those from other apps that report to the same server.
+
+![The History view as a list: under Today, short rows with the time, cover, title, artist, length and heart, then In Rainbows as one row that reads 10 songs in a row, until 07:33; Yesterday and December 31 follow. Weird Fishes/Arpeggi is highlighted, and under its cover on the right it says 89 plays, when the first one was, and the three plays before this one](../../../assets/history-view.webp)
+
+<Aside type="note" title="Needs Navidrome 0.64 or newer">
+  Navidrome has logged single plays since 0.59, and 0.64 is the first version that lets apps read the log. It goes back to when your server got 0.59 or newer, whatever a song's play count says. Navidrome's `EnableScrobbleHistory` setting turns the log off. Radio isn't in it, and neither is what you play in [Private Mode](/guides/navidrome/#private-mode). With a ListenBrainz token, History can show [your ListenBrainz listens](#plays-from-listenbrainz) instead.
+</Aside>
+
+For navigation, multi-select, ratings and the shared right-click actions, see [Library Basics](/guides/library-basics/). History is a [list](/guides/library-basics/#lists) on a new install, like the other views. It always has the newest play on top, so there's nothing to sort, and the [library picker](/guides/multi-library/) doesn't narrow it.
+
+## Playing from it
+
+- `Enter` on a play starts there and goes on down the list, older plays after it, up to 500 of them. A song you played twice comes twice. With [Enter / Click Behavior](/reference/config/#playback-settings) on anything but playing all, it plays just that song. Under [Show Plays](#show-plays) a song plays once.
+- `Enter` on a day's heading folds the day away, and opens it again. `Shift + Enter` folds the day you're in from any of its rows, except on an [album row](#albums-in-a-row), where it opens or closes the album. So does a click on the heading's arrow.
+- **Right-click a heading** to play, shuffle, queue or mix that day, or add it to a playlist. Each song is in there once, in the order you played them. `Shift + A` on the heading, or dragging it, takes the day too.
+
+Play rows have the usual song menu.
+
+## Albums in a row
+
+An album you play through fills the list with its songs. In the columns menu, set **Albums Played in a Row** to **One Row**, and three or more plays of one album in a row, within a day, become one row: the album, how many songs, and until when.
+
+- `Shift + Enter` or a click on its arrow opens it to the single plays.
+- `Enter` plays the songs in that row, in the order you played them.
+- Its right-click menu acts on all of its songs, like a day's.
+- While you search and under [Show Plays](#show-plays), every play has a row of its own.
+
+In the config file it's [`history_show_runs`](/reference/config/#general-settings).
+
+## Finding a play
+
+- **Search** (`/`) narrows the list to plays whose title, artist or album matches. Clear it and you're back where you were, or at the play you went to in the results.
+- **Jump to a Day**, the calendar button in the toolbar, shows a month with each day shaded by how much you played. Pick a day with plays and the list goes there. While you search, only the days with a match are lit.
+
+![The calendar open from the History toolbar over the list: a month with its days shaded by how much was played, one day picked, and its date and number of plays along the bottom](../../../assets/history-calendar.webp)
+
+In the calendar, the arrow keys move by a day or a week, `Page Up` and `Page Down` by a month, `Shift + Page Up` and `Shift + Page Down` by a year, and `Enter` goes to the day.
+
+`Shift + C`, or the **Center on Playing** button, goes to the latest play of the song that's playing. A search stays: when it hides the song, a message says so.
+
+## Show Plays
+
+**Show Plays**, in a song's right-click menu, opens History with the plays of that song alone. It's in every view with songs, in the Queue, in the Similar and Top Songs tabs, and in the menu of the playing song on the player. In [Stats](/guides/stats/), artists have it too.
+
+![History with the plays of one song: a bar reads Plays of Let It Happen, the list under it has only that song under the days it was played, and the panel on the right tells how many plays there are and when the first was](../../../assets/history-show-plays.webp)
+
+Beside the list you see how often you played it and, if that's more than once, when the first time was. Click the **Plays of …** bar or press `Escape` to leave it. If you picked it in History, you're back where you were, search included, or at the play you went to. If you came from Stats, `Escape` takes you back there. The menu entry needs Navidrome 0.64 or newer.
+
+## The panel beside the list
+
+The [artwork column](/guides/artwork/#the-artwork-column), or a [Browsing Art](/guides/layout/#panels) pane, shows the cover of the highlighted play with the album, how many plays the song has, the date of the first, and up to three plays before this one. On a day's heading it shows the day, and on an album row the album and from when to when you played it. To hide that text, untick Songs under **Settings → Interface → Text Overlay On Artwork**.
+
+## Columns
+
+The columns button in the toolbar has **Select**, **Time Played**, **Thumbnail**, **Stars**, **Artist**, **Album**, **Genre**, **Duration**, **Plays** and **Love**. Artist is there only in a [list](/guides/library-basics/#lists): slots always show the artist under the title. **Plays** counts the plays in the server's log, so it can be lower than the play count in Songs, which also has the plays from before the log.
+
+What's on until you change it:
+
+| | A new install | An older setup |
+| :-- | :-- | :-- |
+| **List** | Time Played, Thumbnail, Artist, Duration, Love | Time Played, Thumbnail, Stars, Artist, Duration, Love |
+| **Slots** | Time Played, Thumbnail, Duration, Love | Time Played, Thumbnail, Duration, Love |
+
+In the config file they're [`history_list_columns`](/reference/config/#interface-settings) and the [`history_show_*`](/reference/config/#general-settings) keys.
+
+## Plays from ListenBrainz
+
+If you use [ListenBrainz](https://listenbrainz.org/), History can show your listens there instead of the server's log. They go back to your very first one, and they cover everything that reports to your ListenBrainz account, not just your server.
+
+1. Put your ListenBrainz user token in **Settings → Playback → Radio Scrobbling → ListenBrainz Token** (see [Radio → Connecting a service](/guides/radio/#connecting-a-service)). Radio scrobbling itself can stay off.
+2. In History's columns menu, pick **ListenBrainz** under **Plays From**.
+
+A few things work differently there:
+
+- New listens show up when you open History or refresh it (`R`), not by themselves.
+- The list loads more as you scroll down. Search covers what's loaded so far, and the calendar jumps to any day.
+- Nokkvi looks each listen up in your library. One you don't have shows its title and artist and can't be played.
+- There's no Plays column, the play counts beside the list only show once every listen is loaded, and [Show Plays](#show-plays) still uses the server's log.
+
+[Stats](/guides/stats/#stats-from-listenbrainz) shares the choice. In the config file it's [`history_source`](/reference/config/#interface-settings).
+
+## Where it's kept
+
+Nokkvi keeps a copy of the server's log under `~/.cache/nokkvi/history/`, one file per account, so the view opens at once. Deleting it is harmless: it's read from the server again. Logging out or removing the account deletes it too.
+
+---
+
+Next: [Stats](/guides/stats/), what all those plays add up to.

@@ -181,6 +181,8 @@ export default defineConfig({
             { label: "Genres", slug: "guides/genres" },
             { label: "Playlists", slug: "guides/playlists" },
             { label: "Radio", slug: "guides/radio" },
+            { label: "History", slug: "guides/history" },
+            { label: "Stats", slug: "guides/stats" },
           ],
         },
         {

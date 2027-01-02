@@ -14,6 +14,8 @@ const NOKKVI = process.env.NOKKVI_PATH
 const FILES = {
   toml: 'data/src/types/toml_settings.rs',
   enums: 'data/src/types/player_settings.rs',
+  historyEnums: 'data/src/types/history.rs',
+  statsEnums: 'data/src/types/stats/period.rs',
   visualizer: 'data/src/types/visualizer_config.rs',
   credentials: 'data/src/credentials.rs',
   views: 'data/src/types/toml_views.rs',
@@ -430,7 +432,10 @@ const listColumnsSrc = read(FILES.listColumns);
 
 const listColumns = parseListColumns(listColumnsSrc);
 const libraryListNames = parseLibraryListNames(read(FILES.libraryLists));
-const enums = { ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc) };
+const enums = {
+  ...parseEnums(enumSrc), ...parseEnums(vizSrc), ...parseEnums(eqSrc),
+  ...parseEnums(read(FILES.historyEnums)), ...parseEnums(read(FILES.statsEnums)),
+};
 const fns = { ...parseSimpleFns(vizSrc), ...parseSimpleFns(tomlSrc) };
 // eqSrc carries EQ_BAND_COUNT (used by `eq_gains: [0.0; EQ_BAND_COUNT]`).
 const consts = { ...parseConsts(enumSrc), ...parseConsts(vizSrc), ...parseConsts(tomlSrc), ...parseConsts(eqSrc), ...parseConsts(paneLayoutSrc) };

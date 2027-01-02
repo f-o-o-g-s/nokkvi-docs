@@ -5,7 +5,7 @@ description: A now-playing layout that fills the window with the cover, the visu
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Theater Mode hides the library, the toolbar and the navigation, and fills the window with what's playing: the cover art, the visualizer drawn over it, and the lyrics. The player is still there, but it slides away after a few idle seconds and slides back the moment you move the mouse.
+Theater Mode hides the library, the toolbar and the navigation, and fills the window with what's playing: the cover art, the visualizer drawn over it, and the lyrics beside it. The player is still there, but it slides away after a few idle seconds and slides back the moment you move the mouse.
 
 ## Entering and leaving
 
@@ -13,7 +13,7 @@ Theater Mode hides the library, the toolbar and the navigation, and fills the wi
 | :--- | :--- |
 | `F11` ([rebindable](/reference/hotkeys/#views) as `toggle_theater`) | `F11` again, or `Escape` |
 | The expand icon in the bottom-right corner of the Queue cover, a Now Playing [pane](/guides/layout/#panels), or a Browsing Art pane showing the playing song (it appears when you hover the cover) | The exit icon. With the card it's in the window's bottom-right corner, or above the card's right end in a narrow or upright window, where the card covers that corner. With a bar it's always above the bar's right end |
-| Right-click the Queue cover, or a Now Playing, Visualizer, Lyrics or Browsing Art (showing the playing song) [pane](/guides/layout/#panels) → **Enter Theater Mode** | Right-click the cover → **Exit Theater Mode** |
+| Right-click the Queue cover, or a Now Playing, Visualizer, Lyrics or Browsing Art (showing the playing song) [pane](/guides/layout/#panels) → **Enter Theater Mode** | Right-click anywhere but the player → **Exit Theater Mode** |
 | `nokkvi theater` from a script or keybind ([CLI](/guides/cli/#misc)) | `nokkvi theater` again |
 
 Theater Mode always shows the **playing** track, whichever view you entered it from. During [radio](/guides/radio/) it shows the station's art (or the radio tower). With nothing playing and an empty queue the panel is blank.
@@ -24,10 +24,10 @@ It is never remembered across restarts, and it can't be entered from the login s
 
 It's the [player](/guides/library-basics/#player) you have everywhere else, with every control working:
 
-- **The [Now Playing card](/guides/library-basics/#the-now-playing-card)** stands at the bottom, in the middle, over the cover. It's larger on a bigger screen, so you can use it from further away. Its right-click menu has the settings for its looks.
+- **The [Now Playing card](/guides/library-basics/#the-now-playing-card)** stands at the bottom of the window, in the middle. It's larger on a bigger screen, so you can use it from further away. With the [lyrics beside the cover](#lyrics) it moves over the lower part of the cover, clear of the words, and leaves out its own small cover. Its right-click menu has the settings for its looks.
 - **The player bar and the mini player** run along the whole bottom of the window.
 
-![Theater Mode with the Now Playing card up: the cover of Moby's Play fills the height of the window with its edges stretched to both sides, and the lyrics run down its middle with the current line in teal. The card stands at the bottom in the middle with the song, stars, heart, seek bar, buttons, volume, mode keys and a small cover, in the same teal](../../../assets/theater-card.webp)
+![Theater Mode with the Now Playing card up: the cover of Moby's Play on the left with the card over its lower part, showing the song, stars, heart, mode keys, seek bar, buttons and volume. The lyrics stand on the right with the current line in teal, over a dark teal light with thin glowing threads](../../../assets/theater-card.webp)
 
 When it shows is the **Theater Controls** setting (Settings → Interface → Theater):
 
@@ -45,9 +45,11 @@ Playback keys work as normal and keep you in Theater Mode: play/pause, seek (`Le
 
 Keys aimed at the list you can't see leave Theater Mode **without** acting, so nothing happens to a row you didn't see: `Tab`, `Enter`, `Up` and `Down` with the player bar or the mini player, rating and love keys, Similar Artists (`Shift + R`), queue edits (including `Shift + D`), sort keys, and the Settings edit keys.
 
-Keys that go somewhere leave Theater Mode and then do their thing: the view keys (`1`–`8`, backtick), `/` (lands you in the search box), the library browser, center-on-playing, the layout editor (`Ctrl + L`), Trawl, Roulette, refresh, save queue, and Find Similar / Top Songs for the playing track. If what the key toggles is already open behind Theater Mode (backtick while you entered from Settings, the browser key with the split view open), it just leaves and shows it to you.
+Keys that go somewhere leave Theater Mode and then do their thing: the view keys (the numbers, backtick), `/` (lands you in the search box), the library browser, center-on-playing, the layout editor (`Ctrl + L`), Trawl, Roulette, refresh, save queue, and Find Similar / Top Songs for the playing track. If what the key toggles is already open behind Theater Mode (backtick while you entered from Settings, the browser key with the split view open), it just leaves and shows it to you.
 
 ## What it shows
+
+### The cover
 
 How the cover fills the window is the **Theater Cover Fit** setting (Settings → Interface → Theater):
 
@@ -55,7 +57,7 @@ How the cover fills the window is the **Theater Cover Fit** setting (Settings �
 - **Crop to Fill**: the cover fills the window and the parts that don't fit are cut off.
 - **Stretch**: the cover fills the window edge to edge, stretched to its shape.
 
-The same three are in Theater Mode's right-click menu under **Cover Fit**, followed at Native by Extend Cover Edges, so you can switch without leaving. Theater Cover Fit is its own setting: the views' artwork column and the panes' Cover Pane Fit don't change it. Extend Cover Edges is one setting for Theater Mode and the panes.
+The same three are in Theater Mode's right-click menu under **Cover Fit**, followed at Native by Extend Cover Edges, so you can switch without leaving. Theater Cover Fit is its own setting: the views' artwork column and the panes' Cover Pane Fit don't change it. Extend Cover Edges is one setting for Theater Mode and the panes. While the lyrics stand [beside the cover](#lyrics) it's always a square, so the menu leaves these rows out.
 
 <Tabs syncKey="extend-cover-edges">
   <TabItem label="Extend Cover Edges on">
@@ -66,7 +68,34 @@ The same three are in Theater Mode's right-click menu under **Cover Fit**, follo
   </TabItem>
 </Tabs>
 
-Lyrics grow with the window in Theater Mode, up to two and a half times their size on the Queue cover. On a 1080p window they're about twice the size.
+### Lyrics
+
+With [lyrics](/guides/lyrics/) on, a song that has them moves the cover to the left and puts the words on the right, over a slow light in the cover's colors. The light drifts while music plays and stands still while paused. When the next song has lyrics too, the cover stays where it is (unless finding them takes more than a few seconds) and the light turns into the new cover's colors. When it has none, or you turn lyrics off (`L`), the cover goes back to filling the window.
+
+The **Theater Lyrics** setting (Settings → Interface → Theater) says where the words go:
+
+- **Beside the Cover** (default): as above.
+- **On the Cover**: the cover keeps the whole window and the words lie on it, dimming it like on the Queue.
+
+Both are in Theater Mode's right-click menu too, while lyrics are on and the cover isn't hidden.
+
+<Tabs>
+  <TabItem label="Beside the Cover">
+    ![Theater Mode with the cover of Moby's Play on the left and the lyrics of Porcelain on the right, the current line in teal, over a dark teal light with thin glowing threads](../../../assets/theater-lyrics-beside.webp)
+  </TabItem>
+  <TabItem label="On the Cover">
+    ![The same moment with the lyrics on the cover: it fills the height of the window, dimmed, its edges stretched to both sides, and the words run down its middle](../../../assets/theater-lyrics-on-cover.webp)
+  </TabItem>
+  <TabItem label="With MilkDrop">
+    ![The same moment with MilkDrop on: a teal aurora over a dark sea fills the window behind the cover and the lyrics](../../../assets/theater-lyrics-milkdrop.webp)
+  </TabItem>
+</Tabs>
+
+The visualizer goes along: Bars, Lines and Scope play on the cover, also when their [placement](/reference/visualizer/#placement) is the bottom band, and [MilkDrop](/guides/milkdrop/) fills the window behind the cover and the words in place of the light.
+
+The words need room beside the cover. In a window under 1100 pixels wide or about 630 high, or one that isn't at least 1.4 times as wide as it is high, they go on the cover whatever the setting says. With the cover [hidden](#hiding-the-cover) they run down the middle of the window.
+
+Lyrics grow with the window, up to two and a half times their size on the Queue cover. On a 1080p window they're about one and a half times the size beside the cover, and twice the size on it. [Text Size](/guides/lyrics/#text-size) multiplies that.
 
 ### Hiding the cover
 
@@ -94,6 +123,7 @@ Theater Mode changes the layout, not the window. To also make the window fullscr
 | :--- | :--- | :--- |
 | Theater Cover Fit | [`theater_cover_fit`](/reference/config/#theater) | Native |
 | Extend Cover Edges | [`cover_extend_edges`](/reference/config/#artwork-column) | On |
+| Theater Lyrics | [`theater_lyrics`](/reference/config/#theater) | Beside the Cover |
 | Theater Controls | [`theater_controls`](/reference/config/#theater) | Auto-hide |
 | Theater Fills the Screen | [`theater_window_fullscreen`](/reference/config/#theater) | Off |
 | Cover Art | [`artwork_cover`](/reference/config/#artwork-column) | Show |

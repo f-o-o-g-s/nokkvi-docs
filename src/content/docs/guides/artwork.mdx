@@ -29,7 +29,7 @@ Older servers still work: they version covers by the entity's `updated_at` inste
 
 ## The Artwork Column
 
-The large artwork column sits alongside most library views — Albums, Songs, Queue, Artists, Genres, Playlists, Radios, and the Similar tab in the Library Browser (it also appears in the playlist editor). It shows the cover for whichever row is centered, falling back to a 3×3 collage in Genres or Playlists when the focused item spans multiple albums. On the Radios view it shows the [station's artwork](/guides/radio/#artwork).
+The large artwork column sits alongside most library views — Albums, Songs, Queue, Artists, Genres, Playlists, Radios, [History](/guides/history/#the-panel-beside-the-list), [Stats](/guides/stats/), and the Similar tab in the Library Browser (it also appears in the playlist editor). It shows the cover for whichever row is centered, falling back to a 3×3 collage in Genres or Playlists when the focused item spans multiple albums. On the Radios view it shows the [station's artwork](/guides/radio/#artwork).
 
 A playlist's own cover can be set or reset from the [editor's edit-bar thumbnail](/guides/playlists/#the-cover) once the playlist has been saved.
 
@@ -128,6 +128,6 @@ Leave this at its default of `false`. Turning it on makes Navidrome encode every
 
 ## Updating Artwork
 
-If you update a cover in Navidrome and want Nokkvi to reflect the change, right-click the artwork column in the Albums, Songs, or Queue view (or a Browsing Art or Now Playing pane) and select **Refresh Artwork**. This evicts the cached image and fetches the latest version from the server. On **Navidrome 0.64+** you rarely need it: a replaced cover [shows up by itself](#on-navidrome-064) the next time the row comes into view.
+If you update a cover in Navidrome and want Nokkvi to reflect the change, right-click the artwork column in the Albums, Songs, Queue, or History view (or a Browsing Art or Now Playing pane) and select **Refresh Artwork**. This evicts the cached image and fetches the latest version from the server. On **Navidrome 0.64+** you rarely need it: a replaced cover [shows up by itself](#on-navidrome-064) the next time the row comes into view.
 
 Radio stations work differently — right-click a station in the [Radios list](/guides/radio/#artwork) and choose **Refresh Artwork** to forget its remembered stream art and re-capture it.

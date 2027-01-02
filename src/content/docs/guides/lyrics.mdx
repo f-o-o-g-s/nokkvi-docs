@@ -1,11 +1,11 @@
 ---
 title: Lyrics
-description: Lyrics over the playing cover, on the Queue, in Theater Mode or in a pane of their own. Synced and plain, where they come from, how to add your own, and how they stay readable.
+description: Lyrics over the playing cover on the Queue, beside it in Theater Mode, or in a pane of their own. Synced and plain, where they come from, how to add your own, and how they stay readable.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Nokkvi shows lyrics over the playing song's cover: on the Queue view, in Theater Mode, and in a [pane layout](/guides/layout/)'s Lyrics pane. **Synced** lyrics follow the playing track line by line. **Plain** (untimed) lyrics from your server display too, drifting with playback instead of pretending to a timing they don't have. Nothing is faked either way.
+Nokkvi shows lyrics over the playing song's cover on the Queue view, beside the cover in [Theater Mode](/guides/theater-mode/#lyrics), and in a [pane layout](/guides/layout/)'s Lyrics pane. **Synced** lyrics follow the playing track line by line. **Plain** (untimed) lyrics from your server display too, drifting with playback instead of pretending to a timing they don't have. Nothing is faked either way.
 
 ## Turning it on
 
@@ -28,7 +28,7 @@ The choice is saved as [`lyrics_enabled`](/reference/config/#playback-settings) 
 
 ## Where lyrics show
 
-Lyrics render on the Queue view's now-playing cover and in [Theater Mode](/guides/theater-mode/), where the text grows with the window. In a [pane layout](/guides/layout/#panels) they show in one place at a time: a **Lyrics** pane if there is one, else a **Now Playing** pane, else a **Browsing Art** pane while it shows the playing song, else the Queue's cover. In the [Gallery](/guides/layout/#gallery) layout of a new install that's the big cover, while you're in the Queue. A Queue in a pane beside other panes is the list alone, so put one of those panes beside it to keep the lyrics on screen.
+Lyrics render on the Queue view's now-playing cover and in [Theater Mode](/guides/theater-mode/#lyrics), where the cover moves to the left to make room for them and the text grows with the window. **Theater Lyrics** puts them on the cover there instead. In a [pane layout](/guides/layout/#panels) they show in one place at a time: a **Lyrics** pane if there is one, else a **Now Playing** pane, else a **Browsing Art** pane while it shows the playing song, else the Queue's cover. In the [Gallery](/guides/layout/#gallery) layout of a new install that's the big cover, while you're in the Queue. A Queue in a pane beside other panes is the list alone, so put one of those panes beside it to keep the lyrics on screen.
 
 A Lyrics pane sits over the frosted cover. Beside a Now Playing pane, which already shows the cover, it drops the cover for a plain backdrop. Right-click a Lyrics pane for its [alignment](#alignment), word highlight, [other lines](#other-lines) and [cover blur](#cover-blur).
 
@@ -89,9 +89,9 @@ Standard LRC works as you'd expect: `[mm:ss.xx]` timestamps, several timestamps 
 
 **A plain sheet** has no line known to be current, so none is highlighted. A flat band of full-brightness lines carries the eye instead, with the same falloff outside it, and the column drifts from the first line to the last in step with playback progress. There's no easing: a seek moves the sheet in one step, the way a seek moves the progress bar. If the track's length isn't known the sheet simply holds still.
 
-Legibility is worked for, not assumed: every glyph carries a soft dark halo and a scrim dims the art behind the words, so lines read over any cover — white ink over white printed type included. With [crossfade](/guides/audio/#configuring-crossfade) on, the outgoing track's sheet dissolves out as the next one fades in, and the next sheet is prefetched near the end of the current track so sequential transitions never show a blank gap. The over-cover [visualizer](/reference/visualizer/) keeps playing beneath the words instead of yielding to them.
+Legibility is worked for, not assumed: every glyph carries a soft dark halo and a scrim dims the art behind the words, so lines read over any cover — white ink over white printed type included. With [crossfade](/guides/audio/#configuring-crossfade) on, the outgoing track's sheet dissolves out as the next one fades in, and the next sheet is prefetched near the end of the current track so sequential transitions never show a blank gap. The over-cover [visualizer](/reference/visualizer/) keeps playing beneath the words instead of yielding to them. Beside the cover in Theater Mode the words have a clear background of their own, so nothing dims the cover, and the old sheet makes way at once.
 
-**Scrolling a plain sheet.** Drift is a guess, so you can override it: roll the mouse wheel over the cover and the sheet moves two lines a notch, then keeps drifting from wherever you left it. It stops cleanly at the first and last line, and the scroll resets when the track changes.
+**Scrolling a plain sheet.** Drift is a guess, so you can override it: roll the mouse wheel over the cover (over the words, when they stand beside it in Theater Mode) and the sheet moves two lines a notch, then keeps drifting from wherever you left it. It stops cleanly at the first and last line, and the scroll resets when the track changes.
 
 Apart from that one gesture the overlay is hands-off. Clicks, the right-click artwork menu, and the wheel over a synced sheet all pass through to the panel beneath, exactly as if the lyrics weren't there.
 
@@ -108,11 +108,11 @@ If sharp art behind the words is still too busy, **Lyrics: Cover Blur** (Setting
 | `medium` | A true frosted-glass read — shapes survive, detail goes |
 | `heavy` | Melts the cover to a color wash |
 
-The blur is computed once per track on a downscaled copy and cached — it's a one-shot job, not a per-frame effect, so it costs nothing while playing.
+The blur is computed once per track on a downscaled copy and cached — it's a one-shot job, not a per-frame effect, so it costs nothing while playing. In Theater Mode it only applies with the lyrics [on the cover](/guides/theater-mode/#lyrics); beside them the cover is always sharp.
 
 ## Alignment
 
-**Lyrics: Alignment** (Settings → Playback) sets where the lines sit across the cover, wherever the lyrics show. Set [`lyrics_alignment`](/reference/config/#playback-settings):
+**Lyrics: Alignment** (Settings → Playback) sets where the lines sit across the cover (or across their own column, beside the cover in Theater Mode), wherever the lyrics show. Set [`lyrics_alignment`](/reference/config/#playback-settings):
 
 | Value | Lines |
 | :---- | :---- |
@@ -124,7 +124,7 @@ A line too long for one row wraps, and its second row follows the same alignment
 
 ## Text size
 
-**Lyrics: Text Size** (Settings → Playback) makes lyric text bigger or smaller, from **50%** to **200%** in 5% steps. Lyrics already grow with a bigger panel or window; this setting multiplies that size, so 50% fits more lines on a small cover and 200% is for reading across the room. Set [`lyrics_text_size`](/reference/config/#playback-settings), a number from `0.5` to `2.0`.
+**Lyrics: Text Size** (Settings → Playback) makes lyric text bigger or smaller, from **50%** to **200%** in 5% steps. Lyrics already grow with a bigger panel or window (beside the cover in Theater Mode, with the width they have there); this setting multiplies that size, so 50% fits more lines on a small cover and 200% is for reading across the room. Set [`lyrics_text_size`](/reference/config/#playback-settings), a number from `0.5` to `2.0`.
 
 It applies everywhere lyrics show: the Queue cover, Theater Mode and the Lyrics, Now Playing and Browsing Art panes. The line spacing, the glyph halo and the word-by-word highlight grow with the text, and at large sizes a long line can wrap onto more rows instead of being cut off. To make the rest of the window bigger as well, use the [Interface Scale](/guides/text-and-fonts/).
 

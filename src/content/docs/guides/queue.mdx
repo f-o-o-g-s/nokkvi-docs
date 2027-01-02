@@ -146,7 +146,7 @@ When you play a playlist, the queue toolbar leads with it: the playlist's cover 
 
 On the [Compact toolbar](/guides/library-basics/#compact-toolbar) (the default), a small cover, the name and a chevron start the strip, before the sort label and song count, and the three are one button. Click it for the playlist's menu:
 
-- **Save Queue as Playlist** opens the save-as-playlist dialog, the same one `Ctrl + S` opens.
+- **Save Queue as Playlist** opens the save-as-playlist dialog, the same one `Ctrl + S` opens. A large queue has to finish loading before it can be saved.
 - **Edit Playlist** opens the playlist for editing: the [track editor](/guides/playlists/#editing-playlists) for a regular playlist, the [rules editor](/guides/smart-playlists/#the-rules-editor) for a smart one.
 - **Push to server** and **Pull from server**, when your server supports [queue sync](#queue-sync).
 
@@ -170,7 +170,7 @@ Nokkvi can save your whole queue to the Navidrome server and pull it back later 
 
 A single **sync** button, a two-way (up-and-down) arrows icon, appears in the queue header once your server supports it. On the Compact toolbar with a playlist playing, the two rows are in [the playlist's menu](#playing-from-a-playlist) instead, with the same lines under them. Clicking the sync button opens a small menu with two rows; each spells out what it replaces, so the direction is unmistakable before you commit:
 
-- **Push to server** — *Replaces the queue saved on the server.* Saves the current queue as a full replace: the server holds one saved queue per user, and each push overwrites the previous one. Pushing an *empty* queue is refused rather than wiping the saved copy, so you can't clear it by accident. A toast confirms `Pushed N tracks to server`.
+- **Push to server** — *Replaces the queue saved on the server.* Saves the current queue as a full replace: the server holds one saved queue per user, and each push overwrites the previous one. Pushing an *empty* queue is refused rather than wiping the saved copy, so you can't clear it by accident. While a large queue is still loading, Nokkvi asks you to try again when it's done. A toast confirms `Pushed N tracks to server`.
 - **Pull from server** — *Replaces your local queue.* Swaps your local queue for the server's saved one. It doesn't change whether you're playing or paused: if you were listening, playback continues from the saved track and position; if you were paused, you stay paused and pressing Play picks up from that spot. A toast confirms `Pulled N tracks from server`, or reports `No saved queue on server` when nothing was ever pushed.
 
 Choosing a row runs it and closes the menu; click elsewhere or press `Escape` to dismiss the menu without doing anything.
@@ -187,7 +187,7 @@ Queue sync rides the OpenSubsonic `indexBasedQueue` extension, which Navidrome a
 
 ### From the command line
 
-`nokkvi queue-push` and `nokkvi queue-pull` do the same thing headless, for a window-manager keybind or a script. They enforce the same rules as the sync menu — `queue-push` refuses an empty queue, and both report `unsupported` when the server lacks the extension or `unavailable` during radio. The network round trip is asynchronous, so the command returns as soon as the request is dispatched; a later failure surfaces as an in-window toast. See the [CLI reference](/guides/cli/#queue-and-modes) for the full verb table.
+`nokkvi queue-push` and `nokkvi queue-pull` do the same thing headless, for a window-manager keybind or a script. They enforce the same rules as the sync menu — `queue-push` refuses an empty queue, and both report `unsupported` when the server lacks the extension or `unavailable` during radio. `queue-push` also reports `unavailable` while a large queue is still loading. The network round trip is asynchronous, so the command returns as soon as the request is dispatched; a later failure surfaces as an in-window toast. See the [CLI reference](/guides/cli/#queue-and-modes) for the full verb table.
 
 ## Sort modes
 

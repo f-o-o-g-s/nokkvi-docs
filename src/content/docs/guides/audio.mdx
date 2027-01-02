@@ -102,7 +102,7 @@ If you're using both crossfade and AGC mode, you may hear a brief loudness misma
 
 ## Bit-Perfect Output
 
-Bit-perfect output sends each track to your DAC exactly as it was decoded — no equalizer, no software volume, no limiter, no ReplayGain. The output device follows each track's native sample rate, so a 96 kHz hi-res file plays back at 96 kHz instead of being resampled to nokkvi's usual 48 kHz. It's off by default; reach for Strict or Relaxed (below) if you have a wired DAC and want the signal untouched.
+Bit-perfect output sends each track to your DAC exactly as it was decoded — no equalizer, no software volume, no limiter, no ReplayGain. The output device follows each track's native sample rate, so a 96 kHz hi-res file plays back at 96 kHz instead of being resampled to nokkvi's usual 48 kHz. It's off by default; reach for Strict or Relaxed (below) if you have a wired DAC and want the signal untouched. The one exception is a song with more than two channels (5.1, say): it's mixed down to stereo here too.
 
 It's a Linux/PipeWire feature: volume moves onto the PipeWire node, so it only engages on nokkvi's native PipeWire output — the cpal fallback stays on the normal path. The full-precision decode that makes it lossless applies to all playback anyway; bit-perfect just stops anything from touching the samples afterward.
 
@@ -110,7 +110,7 @@ There are three modes. The Bit-Perfect button on the player (or in its ⋮ menu)
 
 - **Off** — the standard path. EQ, software volume, and [crossfade](#gapless-playback--crossfade) all apply.
 - **Strict** — untouched samples to the DAC, hard-cut between every track. Nothing ever touches the audio.
-- **Relaxed** — the same untouched bodies, but it crossfades between adjacent tracks that share a sample rate *and* channel count, using your [`crossfade_duration_secs`](/reference/config/#playback-settings). Only that few-second blend isn't bit-perfect; a cross-rate change still hard-cuts. A good middle ground if Strict's hard cuts feel too abrupt.
+- **Relaxed** — the same untouched bodies, but it crossfades between adjacent tracks that share a sample rate *and* channel count (surround counts as stereo), using your [`crossfade_duration_secs`](/reference/config/#playback-settings). Only that few-second blend isn't bit-perfect; a cross-rate change still hard-cuts. A good middle ground if Strict's hard cuts feel too abrupt.
 
 Strict and Relaxed are mutually exclusive with the standalone [Crossfade](#gapless-playback--crossfade) mode — switching to either turns Crossfade off (Relaxed brings its own same-rate crossfade instead).
 
@@ -120,7 +120,7 @@ Strict and Relaxed are mutually exclusive with the standalone [Crossfade](#gaple
 
 PipeWire only re-clocks a device on a fresh open. Nokkvi tears its sink fully down and reopens it on every rate change, so a track plays at its native rate in either direction — a step *up* to 96 kHz and a step *down* to 44.1 kHz both re-clock the device. The exception is when something holds the card open across that gap: a hard-cut crossfade that spans the rate change, or another app streaming to the same DAC. Then the device stays at its current rate and PipeWire high-quality resamples to it. For native switching to work at all, the rates you want have to be in PipeWire's `default.clock.allowed-rates` (a system-level setting, outside nokkvi); otherwise the device stays put and PipeWire resamples.
 
-Bit-perfect mode reads your sound card's *real* clock — from `/proc/asound`, not the rate nokkvi requested — and shows an honest status in the metadata strip or the mini player: `BIT-PERFECT` when the device is clocked at the track's rate, `RESAMPLED` when something forced a different one, or `UNVERIFIED` when the clock can't be read (Bluetooth, which re-encodes, or an idle device). During a Relaxed crossfade the badge drops while the blend plays — that overlap isn't bit-perfect — and returns once the next track settles. See [Track Info Display](/reference/track-info-display/#bit-perfect-status-badge) for the full legend, and for where to look when the Now Playing card stands in for the player bar.
+Bit-perfect mode reads your sound card's *real* clock — from `/proc/asound`, not the rate nokkvi requested — and shows an honest status in the metadata strip or the mini player: `BIT-PERFECT` when the device is clocked at the track's rate, `RESAMPLED` when something forced a different one, or `UNVERIFIED` when the clock can't be read (Bluetooth, which re-encodes, or an idle device). During a Relaxed crossfade the badge drops while the blend plays — that overlap isn't bit-perfect — and returns once the next track settles. A song with more than two channels never has the badge, since it's mixed down to stereo. See [Track Info Display](/reference/track-info-display/#bit-perfect-status-badge) for the full legend, and for where to look when the Now Playing card stands in for the player bar.
 
 ## Streaming Quality
 
@@ -179,7 +179,7 @@ For the technically curious:
 
 **Mixing and output** use [rodio](https://github.com/RustAudio/rodio). On Linux, audio is delivered to PipeWire as a native stream — minimal latency, integrated with the system mixer, and routable to any output via tools like `pavucontrol`.
 
-**Internal format** is stereo 48 kHz; other sample rates get resampled — unless [bit-perfect mode](#bit-perfect-output) is on, which follows each track's native rate instead. A `dynamic_content` peak limiter (`LimitSettings::dynamic_content()`) sits at the end of every chain to catch clipping from EQ boosts, ReplayGain pre-amp, or AGC overshoot before mixing; bit-perfect streams skip it along with the rest of the DSP.
+**Internal format** is stereo 48 kHz. Songs with more than two channels (5.1, say) are mixed down to stereo with every channel in it but the LFE, which the standard mix (ITU-R BS.775) leaves out. Other sample rates get resampled — unless [bit-perfect mode](#bit-perfect-output) is on, which follows each track's native rate instead. A `dynamic_content` peak limiter (`LimitSettings::dynamic_content()`) sits at the end of every chain to catch clipping from EQ boosts, ReplayGain pre-amp, or AGC overshoot before mixing; bit-perfect streams skip it along with the rest of the DSP.
 
 **ReplayGain implementation**: values come from the Subsonic API as a single resolved dB value per track (Navidrome reads the file tags during scan and converts them; nokkvi never parses tags itself) and are applied as a static `amplify()` factor to each stream. Because the gain is computed offline and constant per track, both sides of a crossfade are already at target — no convergence artifacts.
 

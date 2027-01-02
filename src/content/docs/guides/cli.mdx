@@ -37,8 +37,8 @@ The CLI is an alternative to [MPRIS](/guides/mpris/). MPRIS covers the standard 
 | `add-to-queue` | — | Add the focused list item to the queue — the in-app Shift+A |
 | `instant-mix` | — | Replace the queue with an [Instant Mix](/guides/library-basics/#instant-mix) like the focused list item (or the ticked rows, as one mix) and play it, the same as `Ctrl + M`. Prints `{"building":bool}`: false when the focused row has nothing to mix from or a mix is already being built. The mix plays once it's ready |
 | `remove-from-queue` | — | Remove the centered queue song — Ctrl+D; errors `not_in_queue_view` outside the queue view |
-| `queue-push` | — | Save the queue to the server — the sync menu's **Push** row. Errors `empty_queue`; `unsupported` if the server lacks the `indexBasedQueue` extension; `unavailable` during radio. See [Queue sync](/guides/queue/#queue-sync) |
-| `queue-pull` | — | Restore the server's saved queue without starting playback — the sync menu's **Pull** row. Same guards as `queue-push`, minus the empty-queue check |
+| `queue-push` | — | Save the queue to the server — the sync menu's **Push** row. Errors `empty_queue`; `unsupported` if the server lacks the `indexBasedQueue` extension; `unavailable` during radio or while a large queue is still loading. See [Queue sync](/guides/queue/#queue-sync) |
+| `queue-pull` | — | Restore the server's saved queue without starting playback — the sync menu's **Pull** row. Same guards as `queue-push`, minus the empty-queue and loading checks |
 
 ### View
 
@@ -75,7 +75,7 @@ These are pure reads — they print JSON and change nothing.
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
 | `status` | — | Print playback state, the track as `title` and `artist` (for a [radio station](/guides/radio/), the stream's own, or the station's name as the title when the stream names none), `station` (the playing station's name, null otherwise), album, position, duration, volume, the three modes plus `autoplay`, whether Theater Mode is on (`theater`), which [player](/guides/library-basics/#player) it is (`player`: `card`, `bar` or `mini-player`), where it is (`bar`: `docked`, or `over-cover` while [Over the Cover](/guides/library-basics/#over-the-cover) has it on one; a [pane](/guides/layout/#panels) of its own counts as `docked`) and the cover it's over (`bar_host`: `queue-artwork`, `now-playing`, `browsing-art`, `visualizer` or `lyrics`, null otherwise), the visualizer mode (`visualizer`), the MilkDrop preset on screen (`preset`, or null) and the stream that plays as JSON: `codec`, `bitrate` (the decoder's live kbps), `sample_rate`, `delivery` (`sized`, `unsized` or `live`), `origin` (`file` for the song's own file, `transcode`, or `unknown`), `seekable`, and `seek_kind` (`range`, `reopen` or `none`); plus `account`, the account in use as `user@host` (null on the login screen), and `private`, whether [Private Mode](/guides/navidrome/#private-mode) is on |
-| `selection` | — | Print the focused view's centered item as JSON: view, kind, name, artist, rating, starred; kind is null when nothing is selectable |
+| `selection` | — | Print the focused view's centered item as JSON: view, kind, name, artist, rating, starred; kind is null when nothing is selectable, and rating and starred are null in Stats, whose rows don't show them |
 
 ### Accounts
 
@@ -84,7 +84,7 @@ Both verbs work on the login screen and inside a session. See [Saved accounts](/
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
 | `accounts` | — | Print the saved accounts as JSON: `current` (the account in use as `user@host`, or null), `screen` (`login` or `home`), `busy` (true while a login or switch is running) and `accounts`, one entry each with `account` (`user@host`), `username`, `server` (its URL), `current` and `password_needed`. Never a token or a password |
-| `switch-account` | `<user@server>` | Switch to a saved account, named the way `accounts` lists it (`foogs@music.example.com`). Prints `{"account":…,"switch":…}`, where `switch` says what was started: `resuming` (its saved session is being resumed), `password-needed` (the login form is open, filled in for it) or `current` (it's already the account in use). Run `accounts` afterwards to see where it ended up. Errors: `not_found` (the reply lists the saved accounts), `invalid_args` (not `user@server`), `ambiguous` (the same host is saved over both http and https: give the full URL, `user@https://host`), `busy` (a login or switch is already running) |
+| `switch-account` | `<user@server>` | Switch to a saved account, named the way `accounts` lists it (`foogs@music.example.com`). Prints `{"account":…,"switch":…}`, where `switch` says what was started: `resuming` (its saved session is being resumed), `password-needed` (the login form is open, filled in for it) or `current` (it's already the account in use). A window closed to the tray opens again when the login form needs you, also when the server turns the saved session down. Run `accounts` afterwards to see where it ended up. Errors: `not_found` (the reply lists the saved accounts), `invalid_args` (not `user@server`), `ambiguous` (the same host is saved over both http and https: give the full URL, `user@https://host`), `busy` (a login or switch is already running) |
 
 ### Playing track
 
@@ -92,8 +92,8 @@ These act on whatever's currently playing and exit `1` with a `no_playing_track`
 
 | Verb | Arg | Action |
 | :--- | :--- | :--- |
-| `love` | — | Toggle Navidrome star on the playing track |
-| `rate` | `<delta-or-abs>` | Adjust the playing track rating — see [Rating syntax](#rating-syntax) |
+| `love` | — | Toggle Navidrome star on the playing track. Prints `{"loved":true}` or `{"loved":false}`, or `{"loved":null}` when Nokkvi has to ask the server for the song's heart first (a song just queued from [History](/guides/history/), [Stats](/guides/stats/) or a mix) |
+| `rate` | `<delta-or-abs>` | Adjust the playing track rating — see [Rating syntax](#rating-syntax). Prints `{"rating":4}`, or `null` for the rating where `love` would, when you step it with `+N` or `-N` |
 
 ### Misc
 
@@ -166,7 +166,7 @@ To confirm each change with a desktop notification — useful when you've bound 
 
 ### View names
 
-`switch-view` accepts one of: `albums`, `queue`, `songs`, `artists`, `genres`, `playlists`, `radios`, `harbour`, `settings`. Anything else errors with the full list in the message.
+`switch-view` accepts one of: `albums`, `queue`, `songs`, `artists`, `genres`, `playlists`, `radios`, `history`, `stats`, `harbour`, `settings`. Anything else errors with the full list in the message.
 
 ```bash
 nokkvi switch-view albums

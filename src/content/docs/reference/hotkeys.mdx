@@ -23,6 +23,8 @@ Switch between the different screens of the application.
 | Playlists | `6` | Navidrome playlists |
 | Radios | `7` | Radio stations |
 | Harbour | `8` | Home view — discovery shelves and whole-library search |
+| History | `9` | Every play your server logged. See [History](/guides/history/) |
+| Stats | `0` | What your plays add up to. See [Stats](/guides/stats/) |
 | Settings | `` ` `` (Backtick) | Open the settings panel |
 | Theater Mode | `F11` | Show only the now-playing cover, visualizer and lyrics; the player slides in when the mouse moves. See [Theater Mode](/guides/theater-mode/) |
 | Switch Account | `Shift+U` | Open the account switcher: your saved servers and users. See [Saved accounts](/guides/navidrome/#saved-accounts) |
@@ -30,7 +32,7 @@ Switch between the different screens of the application.
 | Zoom Out | `Ctrl+-` | Draw the whole window 10% smaller, down to 50% |
 | Reset Zoom | `Ctrl+0` | Draw the window at its normal size again (100%) |
 
-`1` to `7` open those views wherever their tabs sit. In a [pane layout](/guides/layout/), a view with a pane of its own takes the keyboard there instead. With **Settings → Interface → Number Keys Follow Tab Order** on, they open the first to seventh tab instead (Harbour isn't counted and stays on `8`), in the order you [dragged them](/guides/library-basics/#navigation-tabs), and each tab's row in **Settings → Hotkeys** says which number opens it.
+The number keys open those views wherever their tabs sit. In a [pane layout](/guides/layout/), a view with a pane of its own takes the keyboard there instead. With **Settings → Interface → Number Keys Follow Tab Order** on, `1` to `7`, then `9` and `0`, open the tabs one after the other instead (Harbour isn't counted and stays on `8`), in the order you [dragged them](/guides/library-basics/#navigation-tabs), and each tab's row in **Settings → Hotkeys** says which number opens it.
 
 ## Playback
 
@@ -50,11 +52,11 @@ Switch between the different screens of the application.
 | Toggle Equalizer | `Q` | Open or close the equalizer |
 | Open Trawl | `T` | Open the [Trawl](/guides/trawl/) mix-builder modal (works in any view except Settings) |
 | Toggle Crossfade | `F` | Enable or disable gapless crossfading between tracks (enabling it turns off bit-perfect) |
-| Toggle Lyrics | `L` | Show or hide [lyrics](/guides/lyrics/) over the Queue cover art; in Auto, for the playing song only |
+| Toggle Lyrics | `L` | Show or hide [lyrics](/guides/lyrics/); in Auto, for the playing song only |
 | Toggle Bit-Perfect | `B` | Cycle bit-perfect output: off → strict → relaxed (turns off crossfade) |
-| Private Mode | `Ctrl + P` | Stop reporting what you play (scrobbles, play counts, now playing, Discord) until you turn it off or quit. See [Private Mode](/guides/navidrome/#private-mode) |
-| Seek Backward | `Left` | Jump back by the [Seek Step](/reference/config/#behavior-settings) (5s default, 1–60s). Hold to scrub — or step the focused [Trawl](/guides/trawl/#editing-the-controls-from-the-keyboard) control to its previous value |
-| Seek Forward | `Right` | Jump ahead by the Seek Step. Hold to scrub — or step the focused Trawl control to its next value |
+| Private Mode | `Ctrl + P` | Stop reporting what you play (scrobbles, play counts, now playing, Discord), and keep nothing of it in the [listening record](/guides/stats/#heard-in-nokkvi), until you turn it off or quit. See [Private Mode](/guides/navidrome/#private-mode) |
+| Seek Backward | `Left` | Jump back by the [Seek Step](/reference/config/#behavior-settings) (5s default, 1–60s). Hold to scrub — or step the focused [Trawl](/guides/trawl/#editing-the-controls-from-the-keyboard) control to its previous value, or move inside a part of [Stats](/guides/stats/#getting-around) |
+| Seek Forward | `Right` | Jump ahead by the Seek Step. Hold to scrub — or step the focused Trawl control to its next value, or move inside a part of Stats |
 
 ## Navigation
 
@@ -68,7 +70,7 @@ These move through the items of the view you're in, the same way in a [list](/gu
 | Activate / Enter | `Enter` | Play or open the focused item |
 | Focus Navigation | `Menu` | Highlight the view tabs, or the [Single View Button](/guides/library-basics/#single-view-button), which then names each view in turn: the arrows move along them, `Enter` opens one, `Escape` goes back to the list. This is how a TV remote's Menu button reaches the other views. With Nav Layout set to None, or a [Navigation pane](/guides/layout/#panels) on screen, there's no bar to highlight, and a message says so |
 | Shuffle Play | `Ctrl + Enter` | Shuffle-play the focused item or selection (forced shuffle, ignores the Enter setting) — or, in the [Trawl](/guides/trawl/#keyboard) modal, play the mix (replaces the queue) |
-| Expand / Collapse | `Shift + Enter` | Expand / collapse the focused item inline (albums, artists, playlists, genres) |
+| Expand / Collapse | `Shift + Enter` | Expand / collapse the focused item inline (albums, artists, playlists, genres), or a day or an album in [History](/guides/history/#playing-from-it) |
 | Search | `/` | Focus the search bar in the current view |
 | Center on Playing | `Shift + C` | Scroll the list to the currently playing track |
 | Library Browser | `Ctrl + E` | Toggle the library browser beside the Queue (the keyboard must be in the Queue) |
@@ -113,7 +115,7 @@ For the [pane layout](/guides/layout/).
 | Next Sort Mode | `Shift + Right` | Cycle the sort mode forward — or step the focused Trawl control to its next value |
 | Sort Asc / Desc | `Page Up` | Toggle ascending / descending sort |
 | Refresh View | `R` | Reload the current view's data from the server |
-| Roulette | `Ctrl + R` | Spin the wheel and play a random item from the current view |
+| Roulette | `Ctrl + R` | Spin the wheel and play a random item from the current view (not in History or Stats) |
 
 ## Global
 
@@ -186,6 +188,23 @@ Pickers and the calendar:
 | Calendar — previous / next month | `Page Up` / `Page Down` |
 | Calendar — pick the focused day | `Enter` |
 
+## History, Stats and Your Year
+
+These are fixed, except in Your Year, where `Enter` is whatever you have on Activate and your list up and down keys turn the pages too. The calendar is the one behind **Jump to a Day** in [History](/guides/history/#finding-a-play) and **Choose Days** in [Stats](/guides/stats/#picking-a-period).
+
+| Action | Shortcut |
+| :--- | :--- |
+| Calendar: move by a day / a week | `Left` / `Right`, `Up` / `Down` |
+| Calendar: previous / next month | `Page Up` / `Page Down` |
+| Calendar: previous / next year | `Shift + Page Up` / `Shift + Page Down` |
+| Calendar: pick the day | `Enter` |
+| History: leave [Show Plays](/guides/history/#show-plays) (back to Stats if you came from there) | `Escape` |
+| [Your Year](/guides/stats/#your-year): next page | `Right`, `Page Down` or `Enter` |
+| Your Year: previous page | `Left` or `Page Up` |
+| Your Year: first / last page | `Home` / `End` |
+| Your Year: save the picture (on the last page) | `Enter` |
+| Your Year: close | `Escape` |
+
 ---
 
 ## Customizing Shortcuts
@@ -237,6 +256,8 @@ Each action maps to a `snake_case` key under `[hotkeys]`:
 | Genres view | `switch_to_genres` |
 | Playlists view | `switch_to_playlists` |
 | Radios view | `switch_to_radios` |
+| History view | `switch_to_history` |
+| Stats view | `switch_to_stats` |
 | Harbour view | `switch_to_harbour` |
 | Settings | `switch_to_settings` |
 | Theater Mode | `toggle_theater` |

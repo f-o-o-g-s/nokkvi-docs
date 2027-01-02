@@ -1,0 +1,91 @@
+---
+title: Stats
+description: What your plays add up to by week, month, year or all time, Your Year as a page-by-page recap, and how much you really heard.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The Stats view adds up your plays: how many, which songs, artists, albums and genres, and when you listen. Open it with `0` or its tab.
+
+![The Stats view for 2026: the period bar, tiles with 4,950 plays, about 371 hours, 289 songs, 31 artists and more, a chart of the plays by month, and the most played songs with a bar each. A song is highlighted, and its cover is on the right](../../../assets/stats-view.webp)
+
+It counts the plays in your Navidrome server's log, the same ones [History](/guides/history/) lists, so it needs **Navidrome 0.64 or newer** (unless the numbers come [from ListenBrainz](#stats-from-listenbrainz)) and goes back as far as that log does.
+
+## Picking a period
+
+The bar at the top has **Week**, **Month**, **Year** and **All Time**, and arrows to the one before or after. Weeks start on Sunday. Stats opens on the kind you picked last ([`stats_period`](/reference/config/#interface-settings)). If that period has no plays yet, as on January 1, it opens on the newest one that does.
+
+For days of your own, click the period's name or the calendar button, **Choose Days**, and pick the first and the last day. The arrows then move by that many days.
+
+## What's on the page
+
+- **Tiles**: plays, estimated hours, songs, artists, albums, new artists, days in a row, and your busiest day. The plays are compared with the period before. While a period is still running, that's up to the same day in the one before. There's no comparison when the log doesn't go back that far.
+- **Plays by Day, Month or Year**: a chart. Point at a bar for its number. Click it, then click again, to open History there.
+- **Most Played**: your top 10 **Songs**, **Artists**, **Albums** or **Genres**. The button under them (**Show 100**, or as many as there are) lists up to 100.
+- **When You Listen**: a grid of the week's hours, brighter where you played more.
+- **New Artists**: up to five artists you played for the first time in this period. The server's play counts are checked too, so an artist you played before the log began isn't new.
+- **[Heard in nokkvi](#heard-in-nokkvi)**: how long you really listened, and what you skip.
+
+![Further down the Stats page: the When You Listen grid, a row for each weekday and a column for each hour, brightest in the evenings, and the New Artists under it](../../../assets/stats-hours.webp)
+
+**Estimated hours** adds up the lengths of the songs in the log. The log only knows that a song was played, not how much of it, hence the "~".
+
+### Getting around
+
+- `Up` / `Down` (or `Tab` / `Backspace`) move from part to part. `Left` / `Right` move inside one: along the periods, the tiles, the bars, the tabs and the hours. On the rows of the lists they seek, as everywhere else.
+- `Enter`, or a second click on a highlighted row, opens a song's plays in History, and an artist, album or genre in its own view. An artist the Artists view doesn't list, such as a guest on one song, opens in History too. `Escape` brings you back to the same place in Stats.
+- The tiles lead somewhere too, with `Enter` or a second click: **Plays** and **Busiest day** to History, **Songs**, **Artists** and **Albums** to that list, **New artists** to theirs.
+- Right-click a row for its usual menu, so you can play or queue it from here. Artists have **Show Plays** instead of Get Info. Right-click the heading of Most Played, New Artists or Most Skipped for everything listed under it.
+
+## Your Year
+
+**Your 2026**, the button at the end of the period bar, goes through a year of listening page by page over the whole window:
+
+1. the year in numbers, with a square for each day and your most played album's cover
+2. the album of each month
+3. the artists of your year
+4. the songs of your year
+5. when you listened
+6. a picture of it all, to save
+
+![Your Year, the album of each month: twelve covers, one for each month of 2026, each with the album's name](../../../assets/your-year-months.webp)
+
+`Right`, `Page Down`, `Enter` or a click go on, `Left`, `Page Up` or a click in the left quarter of the window go back, and `Escape` closes it. `Home` and `End` go to the first and the last page. On the last page, `Enter` is **Save Image…**.
+
+On the last page, **Save Image…** saves the picture as a PNG (2160×2700) wherever you choose. It isn't sent anywhere.
+
+![The last page of Your Year: the picture to save, with the year's plays and hours, the album of each month, a square for each day, and the top artists and songs, beside the Save Image button](../../../assets/your-year-picture.webp)
+
+The button offers the year you're looking at. In any other period it offers last year, or this year from December on. An unfinished year says "So far". A year needs at least 30 plays. With fewer, you get the newest earlier year that has enough, or else the running one. When there's no room for the button, **Recap** in the toolbar's menu has it.
+
+## Heard in nokkvi
+
+The server only logs that you played a song. Nokkvi also keeps a record of its own: how long each song and station really played, and whether you skipped it. This part of the page shows:
+
+- the time you **really heard**, without pauses and the parts you jumped over
+- how many songs you **heard to the end**, and how many you **skipped**
+- the time you listened to **radio**
+- **Most Skipped**: up to five songs you skipped twice or more in this period
+
+A skip means you went on to another song before 90% of it had played.
+
+<Aside type="note" title="The record stays on this PC">
+  It's kept for each account in `~/.local/state/nokkvi/app.redb` and sent nowhere. It starts the day you first use a Nokkvi that has it, and it doesn't know what you hear in other apps. That's why the hours here differ from the estimated hours in the tiles.
+</Aside>
+
+- It's kept with scrobbling off too, but Stats only shows it once there are plays in the server's log (or on ListenBrainz, when that's the source). What you play in [Private Mode](/guides/navidrome/#private-mode) is never in it.
+- **Settings → Playback → Scrobbling → Keep Listening Time** ([`keep_listening_time`](/reference/config/#scrobbling)) turns it off. Nothing new is kept then, and what's there stays.
+- **Clear This Record…** at the end of the page deletes it, after asking. The server's log and your ListenBrainz listens aren't touched.
+- [Removing an account](/guides/navidrome/#adding-and-removing) deletes its record too. Logging out doesn't.
+
+## Stats from ListenBrainz
+
+With a ListenBrainz token set, **Plays From** in the toolbar's menu switches Stats to the numbers ListenBrainz works out for you. It's the same choice as [in History](/guides/history/#plays-from-listenbrainz), where the setup is described.
+
+- There are this and last week, month and year, and all time. Weeks start on Monday, and days are in UTC.
+- The tiles are plays, songs, artists and albums. The running year isn't compared with the one before. Genres, new artists, estimated hours, days in a row and the busiest day need the server's log.
+- ListenBrainz counts now and then, not live. The page says when it last did.
+- Songs, artists and albums you don't have are listed too, faintly.
+- **Your Year** for a finished year comes from the yearly summary ListenBrainz makes in January. It has no album of each month and no grid of hours. Until there is one, Your Year uses the server's log, if that has at least 30 plays of the year, and says so.
+
+**Heard in nokkvi** is the same with either.

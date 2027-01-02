@@ -78,7 +78,7 @@ Nokkvi reads the `Artist - Title` from the stream's [ICY metadata](#now-playing)
 
 Credentials live in **Settings → Playback → Radio Scrobbling**, and each service's row shows whether it's connected. Set up either or both — scrobbling fires for whichever you've connected.
 
-- **ListenBrainz** — open `ListenBrainz Token`, then paste a user token from your [ListenBrainz profile](https://listenbrainz.org/profile/). `Verify ListenBrainz` checks it works. To disconnect, open `ListenBrainz Token` again, leave the field empty and click **Submit** (`Enter` does nothing on an empty field).
+- **ListenBrainz** — open `ListenBrainz Token`, then paste a user token from your [ListenBrainz profile](https://listenbrainz.org/profile/). `Verify ListenBrainz` checks it works. To disconnect, open `ListenBrainz Token` again, leave the field empty and click **Submit** (`Enter` does nothing on an empty field). With a token set, [History](/guides/history/#plays-from-listenbrainz) and [Stats](/guides/stats/#stats-from-listenbrainz) can show your ListenBrainz listens too.
 - **Last.fm** — open `Last.fm API Credentials` and paste an API key + secret from [last.fm/api](https://www.last.fm/api/account/create), then run `Connect Last.fm` to authorize Nokkvi in your browser. `Disconnect Last.fm` clears the stored session.
 
 These credentials are separate from any Last.fm/ListenBrainz keys configured on Navidrome for library scrobbling — radio uses your own client-side credentials, not the server's.
@@ -94,7 +94,7 @@ These credentials are separate from any Last.fm/ListenBrainz keys configured on 
 </Aside>
 
 - **No queue integration** — radio streams aren't queued. Merely navigating to the Queue view leaves the radio playing; playing anything from the queue (or any library view) stops the stream and switches back to queue playback.
-- **No server-side play counts** — radio plays don't go through Navidrome, so they never bump play counts on your server. They *can* scrobble straight to ListenBrainz/Last.fm instead — see [Scrobbling](#scrobbling) above.
+- **No server-side play counts** — radio plays don't go through Navidrome, so they never bump play counts on your server and aren't in its play log, which [History](/guides/history/) shows. How long you listened to radio is in Stats, under [Heard in nokkvi](/guides/stats/#heard-in-nokkvi). They *can* scrobble straight to ListenBrainz/Last.fm instead — see [Scrobbling](#scrobbling) above.
 - **No favorites or playlists** — you can't star a station or add it to a playlist.
 - **No expansion** — radio rows are flat; there's no expand-to-tracklisting. (Rows *do* show artwork now — see [Artwork](#artwork).)
 - **Session-only playback** — the stream stops when you close Nokkvi and doesn't auto-resume.
